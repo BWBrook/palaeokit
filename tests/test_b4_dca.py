@@ -11,7 +11,7 @@ from oracle_runner import run_steps
 from palaeokit._dca import _turnover_scores
 
 
-CASES = json.loads((Path(__file__).resolve().parents[1] / "oracles/ordination/b4-dca.r.json").read_text())["cases"]
+CASES = json.loads((Path(__file__).resolve().parents[1] / "oracles/ordination/b4-dca.r.json").read_text(encoding="utf-8"))["cases"]
 VEGAN_RESIDUAL = 5e-6
 
 

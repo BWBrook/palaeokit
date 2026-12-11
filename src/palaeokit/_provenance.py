@@ -407,6 +407,33 @@ def _compare_replayed_record(record, current, mapped, found):
         found.append((["record", "conventions"], "missing convention", math.inf))
 
 
+def _align_sign_arbitrary_axes(operation, expected, actual):
+    """Align sign-arbitrary PCoA eigenvector columns while keeping positive_gram and eigenvalues untouched."""
+    if operation != "pcoa":
+        return actual
+    exp_scores, act_scores = expected.get("scores"), actual.get("scores")
+    if not (isinstance(exp_scores, dict) and isinstance(act_scores, dict)):
+        return actual
+    exp_cols, act_cols = exp_scores.get("columns"), act_scores.get("columns")
+    if not (isinstance(exp_cols, dict) and isinstance(act_cols, dict)):
+        return actual
+    aligned = dict(act_cols)
+    changed = False
+    for name, act_col in act_cols.items():
+        exp_col = exp_cols.get(name)
+        if not (isinstance(exp_col, list) and isinstance(act_col, list) and len(exp_col) == len(act_col) and exp_col):
+            continue
+        if all(isinstance(v, (int, float)) for v in exp_col + act_col):
+            a = np.asarray(exp_col, float)
+            b = np.asarray(act_col, float)
+            if float(np.max(np.abs(a + b))) < float(np.max(np.abs(a - b))):
+                aligned[name] = [-v for v in act_col]
+                changed = True
+    if not changed:
+        return actual
+    return {**actual, "scores": {**act_scores, "columns": aligned}}
+
+
 def _historical_runtime_fields(expected, actual, archived, runtime):
     """Compare named software labels to their own environments, preserving every scientific field."""
     actual = actual.copy()
@@ -487,6 +514,7 @@ def replay(directory: str, rtol: float = 1e-9, atol: float = 1e-12):
                 actual = {k: v for k, v in actual.items() if k != "record"}
             if cross_version:
                 actual = _historical_runtime_fields(expected, actual, archived, runtime)
+            actual = _align_sign_arbitrary_axes(record["operation"], expected, actual)
             _compare(expected, actual, [], rtol, atol, found)
             status = "matched"
         if cross_version:

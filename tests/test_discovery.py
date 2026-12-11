@@ -10,11 +10,11 @@ import palaeokit as pk
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERIES = sorted({(operation, query) for path in sorted((ROOT / "tests/fixtures/discovery").glob("*.json"))
-                  for operation, queries in json.loads(path.read_text()).items() for query in queries})
+                  for operation, queries in json.loads(path.read_text(encoding="utf-8")).items() for query in queries})
 
 
 def released_in_cycle_1():
-    block = re.search(r"```inventory\n(.*?)```", (ROOT / "docs/cycle-1-plan.md").read_text(), re.S).group(1)
+    block = re.search(r"```inventory\n(.*?)```", (ROOT / "docs/cycle-1-plan.md").read_text(encoding="utf-8"), re.S).group(1)
     return {name for line in block.strip().splitlines() for name in line.split(":")[1].split()}
 
 

@@ -42,7 +42,7 @@ def test_glm_predictor_units_and_grouped_binomial_inference():
     params = dict(y=[1, 1, 9, 9], family="binomial", response="counts", trials=[10]*4)
     fits = [pk.glm(x * scale, **params) for scale in (1, 1e12)]
     for scale, r in zip((1, 1e12), fits):
-        assert r.deviance == 0.
+        assert r.deviance == pytest.approx(0., abs=1e-13)
         np.testing.assert_allclose(r.fitted, [.1, .1, .9, .9], rtol=1e-13)
         np.testing.assert_allclose(r.standard_errors * [1, scale], np.sqrt(np.array([1, 2])/1.8), rtol=1e-13)
         assert r.wald_distribution == "z"

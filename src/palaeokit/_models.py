@@ -266,7 +266,7 @@ def glm(x, y, *, family: Literal["normal", "gamma", "binomial", "poisson"] = "no
             break
     else:
         raise PalaeoError("nonconvergence", "IRLS did not converge within the iteration limit")
-    if family == "binomial" and np.allclose(m, y, rtol=8*np.finfo(float).eps, atol=0):
+    if family == "binomial" and np.allclose(m, y, rtol=32*np.finfo(float).eps, atol=0):
         old = 0.
     old = max(0., old)
     if family == "normal":

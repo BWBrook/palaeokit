@@ -24,7 +24,7 @@ class MissingData(Exception):
 
 def all_cases():
     for path in sorted(ORACLES.rglob("*.json")):
-        spec = json.loads(path.read_text())
+        spec = json.loads(path.read_text(encoding="utf-8"))
         for case in spec.get("cases", []):
             yield path.relative_to(ORACLES).as_posix(), spec, case
 

@@ -24,14 +24,14 @@ def _builder():
 
 
 def planned_inventory():
-    block = re.search(r"```inventory\n(.*?)```", (ROOT / "docs/cycle-2-plan.md").read_text(), re.S).group(1)
+    block = re.search(r"```inventory\n(.*?)```", (ROOT / "docs/cycle-2-plan.md").read_text(encoding="utf-8"), re.S).group(1)
     return {line.split(":")[0]: line.split(":")[1].split() for line in block.strip().splitlines()}
 
 
 def test_generated_index_is_current():
     text, _, _, unknown = _builder().build()
     assert not unknown, f"oracle files name unregistered operations: {unknown}"
-    assert (ROOT / "src/palaeokit/_index.py").read_text() == text, "run: uv run python scripts/build_index.py"
+    assert (ROOT / "src/palaeokit/_index.py").read_text(encoding="utf-8") == text, "run: uv run python scripts/build_index.py"
 
 
 @pytest.mark.parametrize("defect", ["missing_tuple", "unapproved_cap"])
@@ -100,7 +100,7 @@ def test_bespoke_evidence_points_at_real_tests():
         for node in spec.get("pytest", []):
             file, _, function = node.partition("::")
             assert (ROOT / file).is_file(), f"{path}: {file} does not exist"
-            assert re.search(rf"^def {re.escape(function.split('[')[0])}\(", (ROOT / file).read_text(), re.M), f"{path}: {node}"
+            assert re.search(rf"^def {re.escape(function.split('[')[0])}\(", (ROOT / file).read_text(encoding="utf-8"), re.M), f"{path}: {node}"
 
 
 def test_independent_classes_require_independent_sources():
@@ -155,7 +155,7 @@ def test_result_tiers_follow_the_selected_option(monkeypatch):
         ("calibration/wapls.r.json", "rioja-wapls-3-loo", "cross-checked"),
         ("calibration/wapls.exact.json", "wapls-one-component-equals-wa-inverse", "verified"),
     ):
-        cases = json.loads((ROOT / "oracles" / file).read_text())["cases"]
+        cases = json.loads((ROOT / "oracles" / file).read_text(encoding="utf-8"))["cases"]
         case = next(c for c in cases if c["id"] == case_id)
         assert run_steps(case)["r"].record.maturity == expected
     for name in ("richness", "shannon", "simpson", "pcoa", "rarefy", "count_homogeneity", "permanova",

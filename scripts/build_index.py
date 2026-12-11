@@ -20,7 +20,7 @@ COMPATIBILITY_COUNTS = {"read_table": 16, "distance": 24, "mann_whitney": 18, "c
 
 
 def oracle_files():
-    return [(path, json.loads(path.read_text())) for path in sorted(ORACLES.rglob("*.json"))]
+    return [(path, json.loads(path.read_text(encoding="utf-8"))) for path in sorted(ORACLES.rglob("*.json"))]
 
 
 def literal_values(annotation):
@@ -139,7 +139,7 @@ def main():
     text, rows, gaps, unknown = build()
     from palaeokit._registry import load_all, option_key
     registry = load_all()
-    plan = (ROOT / "docs/cycle-1-plan.md").read_text()
+    plan = (ROOT / "docs/cycle-1-plan.md").read_text(encoding="utf-8")
     inventory = re.search(r"```inventory\n(.*?)```", plan, re.S).group(1)
     original = {op for line in inventory.strip().splitlines() for op in line.split(":",1)[1].split()}
     counts = Counter(row["maturity"] for row in rows.values())
@@ -172,11 +172,11 @@ def main():
                       "amended_variant_cap_passed": not unexpected_over_cap, "unexpected_over_cap": unexpected_over_cap,
                       "unknown": unknown}, indent=1))
     if "--check" in sys.argv:
-        if INDEX_PATH.read_text() != text:
+        if INDEX_PATH.read_text(encoding="utf-8") != text:
             print("Stale index: run scripts/build_index.py")
             return 1
     else:
-        INDEX_PATH.write_text(text)
+        INDEX_PATH.write_text(text, encoding="utf-8", newline="\n")
     return int(bool(unknown or gaps or counts["experimental"] or uncovered_valid or unexpected_over_cap))
 
 

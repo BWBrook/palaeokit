@@ -112,7 +112,7 @@ def test_tree_path_matrices_identity_and_degrees():
 
 def test_ape_tree_path_matrices():
     path = Path(__file__).resolve().parents[1] / "oracles/phylogenetics/b4-read_newick.r.json"
-    for case in json.loads(path.read_text())["cases"]:
+    for case in json.loads(path.read_text(encoding="utf-8"))["cases"]:
         tree = pk.read_newick(**case["steps"][0]["args"])
         np.testing.assert_allclose(tree.patristic(), case["ape"]["cophenetic"], rtol=1e-13, atol=1e-14,
                                    err_msg=case["id"])
