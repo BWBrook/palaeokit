@@ -15,10 +15,13 @@ BUNDLES = Path(__file__).parent / "fixtures" / "v1.0.0-bundles"
 
 @pytest.mark.parametrize("name", ["seeded-lineage", "landmarks-2d", "maturity-upgrade", "stochastic-mc"])
 def test_replay_released_v1_bundle(name):
+    import scipy
+
     bundle = BUNDLES / name
     manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["package"] == "palaeokit 1.0.0"
-    result = pk.replay(bundle)
+    rtol = 1e-8 if scipy.__version__ != manifest["environment"].get("scipy") else 1e-9
+    result = pk.replay(bundle, rtol=rtol)
     assert result.ok, result.differences
     assert set(result.step_ids) == set(manifest["steps"])
     assert all(old != new for old, new in result.step_ids.items())

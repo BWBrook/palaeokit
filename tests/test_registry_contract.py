@@ -39,7 +39,7 @@ def test_index_check_rejects_an_uncovered_tuple_or_new_cap_breach(defect, tmp_pa
     builder = _builder()
     text, rows, gaps, unknown = builder.build()
     path = tmp_path / "index.py"
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8", newline="\n")
     monkeypatch.setattr(builder, "INDEX_PATH", path)
     monkeypatch.setattr(builder.sys, "argv", ["build_index.py", "--check"])
     if defect == "missing_tuple":
