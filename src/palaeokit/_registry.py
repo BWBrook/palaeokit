@@ -46,6 +46,8 @@ class Operation:
     stochastic: bool
     files: tuple
     module: str
+    unreachable: tuple = ()
+    text: object = None
 
 
 def _hash_array(array):
@@ -125,6 +127,17 @@ def component_regime(count, n):
     return "one" if count == 1 else "saturated" if count == n - 1 else "intermediate"
 
 
+def effective_variant(name, parameter, value, arguments):
+    if name == "pgls" and parameter == "lambda_" and value in (0, 1):
+        return int(value)
+    if name == "glm" and parameter == "link" and value is None:
+        from ._models import _LINKS
+        return _LINKS[arguments.get("family", "normal")][0]
+    if name == "turnover" and parameter == "correction" and value is None and arguments.get("method") == "three_timer":
+        return "adjacent"
+    return value
+
+
 def maturity_of(name, arguments=None, result=None):
     from ._index import INDEX
     entry = INDEX.get(name, {})
@@ -133,11 +146,9 @@ def maturity_of(name, arguments=None, result=None):
     selected = dict(arguments)
     if name == "wapls":
         selected["components"] = component_regime(arguments["components"], len(result.training))
-    if name == "turnover" and selected["method"] == "three_timer" and selected["correction"] is None:
-        selected["correction"] = "adjacent"
-    key = tuple(option_key(selected[p]) for p in entry["parameters"])
+    key = tuple(option_key(effective_variant(name, p, selected[p], selected)) for p in entry["parameters"])
     classes = entry["variants"].get(key, ())
-    if len(classes) >= 2 and entry["edge_checked"]:
+    if len(set(classes) - {"definition"}) >= 2 and entry["edge_checked"]:
         return "verified"
     return "cross-checked" if classes else "experimental"
 
@@ -192,19 +203,22 @@ def _ordered_payload(value):
     return encode_floats(value)
 
 
-def operation(*, domain, summary, keywords=(), conventions=(), variants=(), plot=None, files=()):
+def operation(*, domain, summary, keywords=(), conventions=(), variants=(), plot=None, files=(),
+              unreachable=(), text=None):
     """Register a function as a palaeokit operation.
 
     The wrapper resolves arguments, reads file arguments to bytes, records the seed used on stochastic
     paths, attaches the automatic record to the returned value and
-    re-raises its warnings through the warnings module.
+    re-raises its warnings through the warnings module. A text predicate identifies inline file
+    contents. Each unreachable mapping identifies a partial variant assignment refused by the kernel.
     """
 
     def decorate(function):
         signature = inspect.signature(function)
         stochastic = "seed" in signature.parameters
         info = Operation(function.__name__, None, function, domain, summary, tuple(keywords), tuple(conventions),
-                         tuple(variants), plot, stochastic, tuple(files), function.__module__.rsplit(".", 1)[-1])
+                         tuple(variants), plot, stochastic, tuple(files), function.__module__.rsplit(".", 1)[-1],
+                         tuple(unreachable), text)
 
         @functools.wraps(function)
         def wrapper(*args, **kwargs):
@@ -232,7 +246,9 @@ def operation(*, domain, summary, keywords=(), conventions=(), variants=(), plot
                 reject_masked(value)
             for name in info.files:
                 value = arguments[name]
-                if isinstance(value, (str, os.PathLike)):
+                if isinstance(value, str) and info.text is not None and info.text(value):
+                    arguments[name] = FileBytes(value.encode("utf-8"))
+                elif isinstance(value, (str, os.PathLike)):
                     try:
                         with open(value, "rb") as handle:
                             data = FileBytes(handle.read())
@@ -322,13 +338,20 @@ def find(query: str, limit: int = 8):
     'coniss'
     """
     from ._index import INDEX
-    words = [word for word in "".join(ch if ch.isalnum() else " " for ch in query.lower()).split() if len(word) > 1]
+    def tokens(text):
+        return "".join(ch if ch.isalnum() else " " for ch in text.lower()).split()
+
+    words = [word for word in tokens(query) if len(word) > 1]
+    phrase = " " + " ".join(words) + " "
     scored = []
     for name, entry in INDEX.items():
-        text = f"{name.replace('_', ' ')} {entry['summary']} {' '.join(entry['keywords'])} {entry['domain']}".lower()
-        tokens = text.split()
-        score = sum(3 * (word == name or word in name.split("_")) + (word in tokens) +
-                    0.5 * any(token.startswith(word[:5]) for token in tokens) for word in words)
+        vocabulary = tokens(f"{name} {entry['summary']} {' '.join(entry['keywords'])} {entry['domain']}")
+        score = sum(3 * (word == name or word in name.split("_")) + (word in vocabulary) +
+                    0.5 * any(token.startswith(word[:5]) for token in vocabulary) for word in words)
+        for keyword in entry["keywords"]:
+            parts = tokens(keyword)
+            if len(parts) > 1 and " " + " ".join(parts) + " " in phrase:
+                score += 3
         if score > 0:
             scored.append((-score, name))
     names = [name for _, name in sorted(scored)[:limit]]

@@ -1,0 +1,208 @@
+{
+ "class": "r",
+ "operation": "phylo_rma",
+ "source": {
+  "generator": "references/r/b4-geometry/cycle2_phylo_oracles.R",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "ape": "5.8.1",
+   "phytools": "2.5.2"
+  },
+  "note": "Brownian phytools::phyl.RMA slope and intercept, with trait means from phytools::phyl.vcv.",
+  "upstream_file": "phylogenetics/phylo_rma.r.json",
+  "upstream_sha256": "ffed34bf0d7abfb6eca1d69a0017f2e66b64fc0f6a7fc9a1771aa9d7a95f4c70",
+  "adapter": "scripts/harvest_b4_geometry.py",
+  "generator_sha256": "33cd6f31074c601c06bd01c5e288ab994a7bdefaadf1be5f621104d19e8cddc0"
+ },
+ "cases": [
+  {
+   "id": "phytools-phyl-rma-n12-lambdadefault",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((E:0.02,J:0.02):0,(B:0.01,A:0.01):0.01):1.04,(D:0.75,(I:0.07,L:0.07):0.69):0.31):0.03,((C:0.07,(H:0.02,G:0.02):0.05):0.26,(K:0.15,F:0.15):0.18):0.76);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.174,
+        1.855,
+        1.64,
+        2.594,
+        0.725,
+        0.818,
+        0.394,
+        -1.313,
+        0.913,
+        0.996,
+        -0.715,
+        1.213
+       ],
+       "y": [
+        -0.028,
+        0.185,
+        1.334,
+        1.948,
+        0.943,
+        -0.456,
+        -0.407,
+        -1.453,
+        0.759,
+        0.474,
+        0.139,
+        1.347
+       ]
+      },
+      "samples": [
+       "F",
+       "K",
+       "G",
+       "H",
+       "C",
+       "L",
+       "I",
+       "D",
+       "A",
+       "B",
+       "J",
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "phylo_rma",
+     "args": {
+      "tree": "@t",
+      "traits": "@m"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 0.6169910015493454,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    },
+    {
+     "path": "r.intercept",
+     "value": -0.2866387209174712,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    },
+    {
+     "path": "r.means.0",
+     "value": 0.49679277930900784,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    },
+    {
+     "path": "r.means.1",
+     "value": 0.01987795355087642,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "phytools-phyl-rma-unit-lengths-lambdadefault",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A,B),C),(D,E)),((F,G),H));"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "phylo_rma",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.240627925969554,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.45290279358984753,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    },
+    {
+     "path": "r.means.0",
+     "value": 1.81434034416826,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    },
+    {
+     "path": "r.means.1",
+     "value": 2.703824091778203,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, solve in R)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "domain and taxon alignment refusals"
+ },
+ "cases": [
+  {
+   "operation": "incidence_richness",
+   "id": "insufficient_samples",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "incidence_richness",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "operation": "she",
+   "id": "empty_samples",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "she",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "operation": "sad_fit",
+   "id": "insufficient_taxa",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "op": "sad_fit",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "insufficient_taxa"
+  },
+  {
+   "operation": "diversity_test",
+   "id": "sample_count",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "diversity_test",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "sample_count"
+  },
+  {
+   "operation": "taxonomic_distinctness",
+   "id": "taxon_mismatch",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "taxonomic_distinctness",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "taxonomy": {}
+     }
+    }
+   ],
+   "raises": "taxon_mismatch"
+  }
+ ]
+}

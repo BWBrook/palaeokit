@@ -1,0 +1,190 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle2_ordination_phylo_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "stats": "4.6.2",
+      "vegan": "2.7.6"
+    },
+    "note": "vegan::decorana, two successive axes on a 12-site assemblage with and without four nonlinear rescaling cycles."
+  },
+  "cases": [
+    {
+      "id": "vegan-decorana-stretch-FALSE",
+      "steps": [
+        {
+          "id": "a",
+          "op": "counts",
+          "args": {
+            "x": [
+              [11, 2, 0, 0, 1, 4],
+              [9, 3, 2, 0, 0, 4],
+              [7, 4, 6, 2, 0, 1],
+              [4, 8, 5, 3, 1, 0],
+              [2, 4, 9, 5, 2, 1],
+              [0, 5, 5, 7, 6, 3],
+              [1, 2, 3, 5, 9, 6],
+              [1, 0, 2, 1, 7, 9],
+              [0, 1, 0, 2, 8, 6],
+              [2, 0, 0, 4, 3, 7],
+              [2, 1, 1, 6, 2, 7],
+              [4, 0, 3, 7, 3, 2]
+            ],
+            "samples": ["site1", "site2", "site3", "site4", "site5", "site6", "site7", "site8", "site9", "site10", "site11", "site12"],
+            "taxa": ["taxon1", "taxon2", "taxon3", "taxon4", "taxon5", "taxon6"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "dca",
+          "args": {
+            "x": "@a",
+            "rescale": false
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.scores",
+          "value": [
+            [0.82976665182467368, 1.0398281201025048],
+            [0.89810226257387882, 0.66112436380151685],
+            [0.99427795382125039, -0.071093235391824036],
+            [0.86598635262152912, -0.64492199386219373],
+            [0.41517573788208645, -0.65632010888818471],
+            [-0.20684528639816749, -0.60849149868323671],
+            [-0.62850640476486486, -0.16083125944561846],
+            [-0.90067810751935495, 0.28419086255173592],
+            [-1.1099321735593701, 0.047832719325340958],
+            [-0.68496713918406849, 0.47236483101399518],
+            [-0.4309248788420923, 0.22459706640597946],
+            [-0.051229206097840242, 0.059141107733978557]
+          ],
+          "rtol": 0,
+          "atol": 0.00040000000000000002,
+          "reason": "vegan iterative eigen residual criterion 5e-6; absolute turnover-score tolerance allows accumulated nonlinear rescaling and bin assignments",
+          "compare": "column_sign"
+        },
+        {
+          "path": "z.species_scores",
+          "value": [
+            [1.668236337354265, 1.6584982776324266],
+            [1.277369972258076, -1.6138110735790299],
+            [0.85586708027998848, -1.1137051074166313],
+            [-0.46937252948444413, -0.45226354188700663],
+            [-1.577409535376165, -0.34155023025936077],
+            [-1.0980325967981934, 1.0106493713264542]
+          ],
+          "rtol": 0,
+          "atol": 0.00040000000000000002,
+          "reason": "vegan iterative eigen residual criterion 5e-6; absolute turnover-score tolerance allows accumulated nonlinear rescaling and bin assignments",
+          "compare": "column_sign"
+        },
+        {
+          "path": "z.eigenvalues",
+          "value": [0.34152080580603605, 0.20489825365023095],
+          "rtol": 0,
+          "atol": 1.0000000000000001e-05,
+          "reason": "vegan iterative eigenvector tolerance 5e-6"
+        },
+        {
+          "path": "z.gradient_lengths",
+          "value": [2.1042101273806204, 1.6961482289906895],
+          "rtol": 0,
+          "atol": 0.00040000000000000002,
+          "reason": "turnover-site score precision"
+        }
+      ]
+    },
+    {
+      "id": "vegan-decorana-stretch-TRUE",
+      "steps": [
+        {
+          "id": "a",
+          "op": "counts",
+          "args": {
+            "x": [
+              [11, 2, 0, 0, 1, 4],
+              [9, 3, 2, 0, 0, 4],
+              [7, 4, 6, 2, 0, 1],
+              [4, 8, 5, 3, 1, 0],
+              [2, 4, 9, 5, 2, 1],
+              [0, 5, 5, 7, 6, 3],
+              [1, 2, 3, 5, 9, 6],
+              [1, 0, 2, 1, 7, 9],
+              [0, 1, 0, 2, 8, 6],
+              [2, 0, 0, 4, 3, 7],
+              [2, 1, 1, 6, 2, 7],
+              [4, 0, 3, 7, 3, 2]
+            ],
+            "samples": ["site1", "site2", "site3", "site4", "site5", "site6", "site7", "site8", "site9", "site10", "site11", "site12"],
+            "taxa": ["taxon1", "taxon2", "taxon3", "taxon4", "taxon5", "taxon6"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "dca",
+          "args": {
+            "x": "@a",
+            "rescale": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.scores",
+          "value": [
+            [0.66479458417293147, -0.76927124304749295],
+            [0.73608995794685139, -0.45739513808514926],
+            [0.83402544700328263, 0.13475171508920825],
+            [0.72774216500510436, 0.60074237404085429],
+            [0.36750922534044772, 0.55624180427397929],
+            [-0.16319519844877106, 0.47580191407646988],
+            [-0.53921854760738652, 0.084016575151021011],
+            [-0.77816808701973861, -0.29160359972759031],
+            [-0.96452000984289965, -0.1117762451827814],
+            [-0.5556962107971547, -0.44409739252746594],
+            [-0.32467156628292015, -0.22867658335671248],
+            [-0.018361574149741045, -0.073515262504988854]
+          ],
+          "rtol": 0,
+          "atol": 0.00040000000000000002,
+          "reason": "vegan iterative eigen residual criterion 5e-6; absolute turnover-score tolerance allows accumulated nonlinear rescaling and bin assignments",
+          "compare": "column_sign"
+        },
+        {
+          "path": "z.species_scores",
+          "value": [
+            [1.3494416278780195, -1.2158340747135732],
+            [1.0547439411076818, 1.4682096558382423],
+            [0.73694753209105635, 0.950498683048561],
+            [-0.26143641910827387, 0.26455006990771934],
+            [-1.4535609783968022, 0.18710528204032495],
+            [-0.8833705738410017, -0.89905803668059447]
+          ],
+          "rtol": 0,
+          "atol": 0.00040000000000000002,
+          "reason": "vegan iterative eigen residual criterion 5e-6; absolute turnover-score tolerance allows accumulated nonlinear rescaling and bin assignments",
+          "compare": "column_sign"
+        },
+        {
+          "path": "z.eigenvalues",
+          "value": [0.3397916621833813, 0.2028883997813333],
+          "rtol": 0,
+          "atol": 1.0000000000000001e-05,
+          "reason": "vegan iterative eigenvector tolerance 5e-6"
+        },
+        {
+          "path": "z.gradient_lengths",
+          "value": [1.7985454568461823, 1.3700136170883472],
+          "rtol": 0,
+          "atol": 0.00040000000000000002,
+          "reason": "turnover-site score precision"
+        }
+      ]
+    }
+  ],
+  "operation": "dca"
+}

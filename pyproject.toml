@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "palaeokit"
-version = "1.0.0"
+version = "1.1.0"
 description = "Ecology and palaeontology statistics on data that knows what it is: verified, composable, reproducible"
 readme = "README.md"
 license = "MIT"
@@ -40,7 +40,7 @@ dev = ["pytest>=8", "matplotlib>=3.8", "mcp>=2.3,<3"]
 packages = ["src/palaeokit"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/palaeokit", "/README.md", "/LICENSE", "/LICENSE-CONTENT", "/THIRD_PARTY.md", "/docs/conventions.md", "/docs/adding-operations.md"]
+include = ["/src/palaeokit", "/README.md", "/CITATION.cff", "/LICENSE", "/LICENSE-CONTENT", "/THIRD_PARTY.md", "/docs/conventions.md", "/docs/adding-operations.md", "/docs/cycle-2-plan.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "src/palaeokit"]

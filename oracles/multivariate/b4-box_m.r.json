@@ -1,0 +1,304 @@
+{
+ "operation": "box_m",
+ "class": "r",
+ "source": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "biotools": "4.3",
+   "heplots": "1.8.7"
+  },
+  "note": "chi-square, df, p and log determinants from biotools::boxM and heplots::boxM; M recovered from heplots's chi-square; the F approximation (Box 1949; both branches covered) is evaluated in base R",
+  "generator": "scripts/harvest_b4_comparators.py",
+  "upstream_generator": "cycle2_mva_oracles.R",
+  "upstream_generator_sha256": "0c031ff726ffda3f06dd48de94de92680e7103d933d852e58500f32ba62aff9c",
+  "upstream_sha256": "3c08e94d9aa653756737ba6f83cc0fb24accb6c89794c8582d237001c49af988"
+ },
+ "cases": [
+  {
+   "id": "two-groups-p2",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        5.76,
+        2.62
+       ],
+       [
+        1.72,
+        1.24
+       ],
+       [
+        1.96,
+        0.6
+       ],
+       [
+        4.42,
+        1.13
+       ],
+       [
+        1.56,
+        2.07
+       ],
+       [
+        3.25,
+        2.98
+       ],
+       [
+        4.6080000000000005,
+        5.274
+       ],
+       [
+        3.24,
+        3.192
+       ],
+       [
+        10.206,
+        2.8440000000000003
+       ],
+       [
+        3.36,
+        2.544
+       ],
+       [
+        1.62,
+        4.122
+       ],
+       [
+        2.472,
+        1.524
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "box_m",
+     "args": {
+      "x": "@m",
+      "groups": [
+       "s",
+       "s",
+       "s",
+       "s",
+       "s",
+       "s",
+       "t",
+       "t",
+       "t",
+       "t",
+       "t",
+       "t"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.chi_square",
+     "value": 2.366695768954622,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "double-precision arithmetic",
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.4998643021866723,
+     "rtol": 1e-08,
+     "atol": 0,
+     "reason": "independent F, chi-square and normal tail implementations (R nmath, scipy cephes)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 3.021313747601645,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    }
+   ]
+  },
+  {
+   "id": "three-groups-p3-unequal",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.48,
+        -1.34,
+        1.19
+       ],
+       [
+        2.93,
+        -0.97,
+        -0.07
+       ],
+       [
+        -0.48,
+        0.37,
+        0.59
+       ],
+       [
+        -0.86,
+        -0.61,
+        0.07
+       ],
+       [
+        2.18,
+        -1.05,
+        -0.17
+       ],
+       [
+        0.16,
+        -0.37,
+        0.14
+       ],
+       [
+        0.81,
+        -2.67,
+        0.72
+       ],
+       [
+        0.33,
+        0.4,
+        -0.48
+       ],
+       [
+        0.53,
+        1.94,
+        -0.23
+       ],
+       [
+        0.64,
+        -1.6,
+        -0.39
+       ],
+       [
+        0.26,
+        -0.81,
+        -0.53
+       ],
+       [
+        -0.21,
+        -0.53,
+        -1.57
+       ],
+       [
+        0.901,
+        1.9379999999999997,
+        -2.057
+       ],
+       [
+        1.802,
+        -0.204,
+        -2.21
+       ],
+       [
+        -3.9439999999999995,
+        -1.9889999999999999,
+        -0.714
+       ],
+       [
+        1.054,
+        -2.737,
+        -0.663
+       ],
+       [
+        -1.309,
+        1.615,
+        -0.017
+       ],
+       [
+        -2.618,
+        2.8049999999999997,
+        -1.309
+       ],
+       [
+        -1.428,
+        -0.595,
+        -1.9889999999999999
+       ],
+       [
+        3.111,
+        -0.408,
+        0.9689999999999999
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "box_m",
+     "args": {
+      "x": "@m",
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.chi_square",
+     "value": 26.57906679543233,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df",
+     "value": 12,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "double-precision arithmetic",
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.008879844096756543,
+     "rtol": 1e-08,
+     "atol": 0,
+     "reason": "independent F, chi-square and normal tail implementations (R nmath, scipy cephes)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 36.024019916360444,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    }
+   ]
+  }
+ ]
+}

@@ -19,6 +19,16 @@ dataset inventory. URLs and observed versions may change.
 | [scikit-bio PERMANOVA](https://scikit.bio/docs/latest/generated/skbio.stats.distance.permanova.html) | Interface accepts a grouping factor, permutations and seed. | Do not infer support for all experimental designs or PAST options. |
 | [MCP tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) | Documents tool discovery and structured inputs/outputs. | Possible later transport, independent of scientific core. |
 
+## Cycle 2 ordination
+
+DCA uses the segment detrending and nonlinear gradient rescaling of Hill and
+Gauch (1980), with the stability work of Oksanen and Minchin (1997). The
+DECORANA settings for segment counts, local variance smoothing and detrending
+order are recorded in [the conventions](conventions.md#ordination-clustering-and-phylogenetics).
+The numerical comparisons use frozen `vegan::decorana` outputs.
+[Hill and Gauch (1980)](https://doi.org/10.1007/BF00048870) ·
+[Oksanen and Minchin (1997)](https://doi.org/10.2307/3237336)
+
 ## Open evidence work
 
 The initial reconnaissance found twelve readable case pages and fifteen linked

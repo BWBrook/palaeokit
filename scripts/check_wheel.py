@@ -8,6 +8,7 @@ The uv cache must already contain the build backend and dependencies for the run
 import hashlib
 import json
 import os
+import shutil
 import stat
 import subprocess
 import sys
@@ -81,7 +82,7 @@ def archives(wheel, sdist, version):
         wheel_ok = (len(names) == len(set(names)) and set(names) == source_files | metadata_files
                     and not any(stat.S_ISLNK(member.external_attr >> 16) for member in z.infolist()))
     prefix = f"palaeokit-{version}/"
-    docs = {"docs/conventions.md", "docs/adding-operations.md"}
+    docs = {"docs/conventions.md", "docs/adding-operations.md", "docs/cycle-2-plan.md"}
     files = {prefix + s for s in docs | {"PKG-INFO", ".gitignore", "pyproject.toml", "README.md", "LICENSE", "LICENSE-CONTENT", "THIRD_PARTY.md"}}
     files.update(prefix + "src/" + s for s in source_files)
     with tarfile.open(sdist, "r:gz") as t:
@@ -103,6 +104,9 @@ def extras_suite():
     import palaeokit
     import pytest
 
+    if shutil.which("Rscript") is not None:
+        raise RuntimeError("The installed-wheel test environment must exclude Rscript")
+
     package = Path(palaeokit.__file__).resolve().parent
     code = pytest.main(["-c", str(ROOT / "pyproject.toml"), "-q", str(ROOT / "tests"), str(package)])
     origins = {name: sys.modules[name].__file__ for name in ("matplotlib", "mcp", "palaeokit")}
@@ -111,7 +115,8 @@ def extras_suite():
     loaded = [m for name, m in sys.modules.items() if name.startswith("palaeokit.") and getattr(m, "__file__", None)]
     if any(not Path(m.__file__).resolve().is_relative_to(package) for m in loaded):
         raise RuntimeError("The extras suite imported palaeokit source from outside the installed wheel")
-    print(json.dumps({"origins": origins, "mcp": metadata.version("mcp"), "matplotlib": metadata.version("matplotlib")}))
+    versions = {name: metadata.version(name) for name in ("numpy", "scipy", "mcp", "matplotlib")}
+    print(json.dumps({"origins": origins, **versions}))
     return code
 
 
@@ -134,9 +139,12 @@ def main():
             return python
 
         python = install("minimal", wheel)
-        timer = "import time; t=time.perf_counter(); import palaeokit; print((time.perf_counter()-t)*1000)"
-        timings = [float(sh(python, "-I", "-c", timer, cwd=scratch).stdout) for _ in range(5)]
+        timer = ("import time,sys,json; t=time.perf_counter(); import palaeokit; ms=(time.perf_counter()-t)*1000; "
+                 "print(json.dumps([ms,sorted(set(sys.modules)&{'numpy','scipy','matplotlib','mcp'})]))")
+        imports = [json.loads(sh(python, "-I", "-c", timer, cwd=scratch).stdout) for _ in range(5)]
+        timings = [ms for ms, loaded in imports]
         report["cold_import_ms"] = {"first": timings[0], "max_of_five_fresh_interpreters": max(timings)}
+        report["eager_imports"] = sorted({name for _, loaded in imports for name in loaded})
         metadata_check = ("import importlib.metadata as m, json; "
                           "print(json.dumps(sorted(d.metadata['Name'].lower() for d in m.distributions())))")
         installed = json.loads(sh(python, "-I", "-c", metadata_check, cwd=scratch).stdout)
@@ -157,8 +165,8 @@ def main():
                                  "installed_modules": json.loads(lines[-1]) if lines and suite.returncode == 0 else {}}
         a = report["artifacts"]
         report["gate_passed"] = (a["wheel_members_match"] and a["sdist_members_match"]
-                                 and max(a["wheel_bytes"], a["sdist_bytes"]) < 500_000
-                                 and installed == ["numpy", "palaeokit", "scipy"] and max(timings) < 300
+                                 and a["wheel_bytes"] < 500_000 and a["sdist_bytes"] < 650_000
+                                 and installed == ["numpy", "palaeokit", "scipy"] and max(timings) < 300 and not report["eager_imports"]
                                  and core["version"] == version and Path(core["file"]).resolve().is_relative_to(scratch / "minimal")
                                  and not core["forbidden_imported"] and core["plot_refusal"] == "matplotlib_missing"
                                  and suite.returncode == 0 and report["extras_suite"]["wall_s"] < 120)

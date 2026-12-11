@@ -1,0 +1,200 @@
+{
+ "class": "r",
+ "source": {
+  "generator": "references/r/b4_models_and_series_oracles.R",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "divDyn": "0.8.3"
+  },
+  "note": "divDyn::subtrialSQS(excludeDominant = TRUE) on one bin, one row per specimen, singleton = 'occ', fcorr = 'good'; seed 6122026"
+ },
+ "cases": [
+  {
+   "id": "divDyn-subtrialSQS-excludeDominant-under",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        10,
+        8,
+        5,
+        3,
+        2,
+        1,
+        1
+       ],
+       [
+        6,
+        4,
+        3,
+        3,
+        2,
+        1,
+        0,
+        0
+       ]
+      ],
+      "samples": [
+       "a",
+       "b"
+      ],
+      "taxa": [
+       "t1",
+       "t2",
+       "t3",
+       "t4",
+       "t5",
+       "t6",
+       "t7",
+       "t8"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": [
+       0.3,
+       0.5
+      ],
+      "approximation": "under",
+      "trials": 40000,
+      "exclude_dominant": true,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.curve.richness.0",
+     "value": 2.356675,
+     "rtol": 0,
+     "atol": 0.03788152815198372,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    },
+    {
+     "path": "r.curve.richness.1",
+     "value": 4.00305,
+     "rtol": 0,
+     "atol": 0.04301138808487506,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    },
+    {
+     "path": "r.curve.richness.2",
+     "value": 2.3669,
+     "rtol": 0,
+     "atol": 0.034310367704725744,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    },
+    {
+     "path": "r.curve.richness.3",
+     "value": 4.202375,
+     "rtol": 0,
+     "atol": 0.022850336984875624,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    }
+   ],
+   "operation": "sqs"
+  },
+  {
+   "id": "divDyn-subtrialSQS-excludeDominant-over",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        10,
+        8,
+        5,
+        3,
+        2,
+        1,
+        1
+       ],
+       [
+        6,
+        4,
+        3,
+        3,
+        2,
+        1,
+        0,
+        0
+       ]
+      ],
+      "samples": [
+       "a",
+       "b"
+      ],
+      "taxa": [
+       "t1",
+       "t2",
+       "t3",
+       "t4",
+       "t5",
+       "t6",
+       "t7",
+       "t8"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": [
+       0.3,
+       0.5
+      ],
+      "approximation": "over",
+      "trials": 40000,
+      "exclude_dominant": true,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.curve.richness.0",
+     "value": 3.353575,
+     "rtol": 0,
+     "atol": 0.037780460279814125,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    },
+    {
+     "path": "r.curve.richness.1",
+     "value": 4.9918,
+     "rtol": 0,
+     "atol": 0.042965161679283236,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    },
+    {
+     "path": "r.curve.richness.2",
+     "value": 3.360525,
+     "rtol": 0,
+     "atol": 0.03456159670029955,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    },
+    {
+     "path": "r.curve.richness.3",
+     "value": 5.20455,
+     "rtol": 0,
+     "atol": 0.022922693378987422,
+     "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+    }
+   ],
+   "operation": "sqs"
+  }
+ ],
+ "operation": "sqs"
+}

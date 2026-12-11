@@ -1,0 +1,39 @@
+{
+ "class": "edge",
+ "operation": "neighbor_joining",
+ "source": {
+  "derivation": "Adversarial input and the expected scientific refusal.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "neighbor_joining-wrong_kind",
+   "steps": [
+    {
+     "id": "a",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "neighbor_joining",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  }
+ ]
+}

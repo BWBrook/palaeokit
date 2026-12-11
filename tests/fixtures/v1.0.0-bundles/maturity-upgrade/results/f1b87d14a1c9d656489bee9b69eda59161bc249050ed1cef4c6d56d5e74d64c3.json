@@ -1,0 +1,127 @@
+{
+ "operation": "mann_whitney",
+ "test": "Mann-Whitney U test (Wilcoxon rank-sum)",
+ "alternative": "greater",
+ "method": "normal",
+ "correct": false,
+ "statistic": 3.0,
+ "p_value": 0.9255426634106172,
+ "z": -1.4433756729740645,
+ "probability_superiority": 0.1875,
+ "rank_biserial": -0.625,
+ "ties": 0,
+ "n": 8,
+ "groups": {
+  "index_name": "group",
+  "index": [
+   "x",
+   "y"
+  ],
+  "columns": {
+   "n": [
+    4,
+    4
+   ],
+   "mean": [
+    3.75,
+    7.0
+   ],
+   "sd": [
+    2.753785273643051,
+    2.581988897471611
+   ],
+   "median": [
+    3.5,
+    7.0
+   ],
+   "min": [
+    1.0,
+    4.0
+   ],
+   "max": [
+    7.0,
+    10.0
+   ]
+  }
+ },
+ "values": {
+  "index_name": "observation",
+  "index": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "columns": {
+   "group": [
+    "x",
+    "x",
+    "x",
+    "x",
+    "y",
+    "y",
+    "y",
+    "y"
+   ],
+   "value": [
+    1.0,
+    2.0,
+    5.0,
+    7.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0
+   ]
+  }
+ },
+ "assumptions": [
+  "independent observations within and between samples",
+  "a location (median) interpretation needs both distributions to share a shape; otherwise the test concerns P(X > Y)"
+ ],
+ "warnings": [],
+ "diagnostics": [
+  {
+   "code": "method_used",
+   "message": "p-value from the normal approximation, tie-corrected variance, no continuity correction",
+   "details": {}
+  }
+ ],
+ "record": {
+  "id": "f1b87d14a1c9d656489bee9b69eda59161bc249050ed1cef4c6d56d5e74d64c3",
+  "operation": "mann_whitney",
+  "package": "palaeokit 1.0.0",
+  "maturity": "experimental",
+  "args": {
+   "x": [
+    1.0,
+    2.0,
+    5.0,
+    7.0
+   ],
+   "y": [
+    4.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "alternative": "greater",
+   "method": "normal",
+   "correct": false
+  },
+  "conventions": [
+   "U = sum of x ranks - n_x(n_x+1)/2 with mid-ranks for ties (R wilcox.test's W)",
+   "exact: permutation distribution of U without ties; two-sided p = min(1, 2 min(P(U<=u), P(U>=u)))",
+   "normal: z = (U - n_x n_y/2 - c)/sigma with the tie-corrected variance; continuity correction c = 0.5 sign (R correct=TRUE) unless correct=False",
+   "auto: exact when there are no ties and both samples have fewer than 50 values (R's rule), else normal",
+   "effect size: probability of superiority U/(n_x n_y) and rank-biserial 2U/(n_x n_y) - 1"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {}
+ }
+}

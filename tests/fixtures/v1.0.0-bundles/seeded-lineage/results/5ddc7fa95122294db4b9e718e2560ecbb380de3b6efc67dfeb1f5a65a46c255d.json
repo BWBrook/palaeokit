@@ -1,0 +1,378 @@
+{
+ "operation": "permanova",
+ "statistic": 91.7604516411575,
+ "pseudo_f": 91.7604516411575,
+ "r_squared": 0.9582291026050173,
+ "p_value": 0.1,
+ "exact": true,
+ "permutations": 20,
+ "n": 6,
+ "ss_total": 0.9486819861840887,
+ "ss_within": 0.03962729790536404,
+ "ss_between": 0.9090546882787247,
+ "df_between": 1,
+ "df_within": 4,
+ "groups": [
+  "A",
+  "A",
+  "B",
+  "B",
+  "A",
+  "B"
+ ],
+ "group_labels": [
+  "A",
+  "B"
+ ],
+ "group_sizes": {
+  "A": 3,
+  "B": 3
+ },
+ "strata": null,
+ "samples": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6"
+ ],
+ "metric": "bray_curtis",
+ "permuted": [
+  0.23836938873200408,
+  0.2986790495831034,
+  91.7604516411575,
+  0.3978522724327904,
+  0.5636630653919482,
+  0.7215967128373132,
+  0.4331892839080237,
+  0.796564070002426,
+  0.3690744122275595,
+  1.006159108316918,
+  1.006159108316918,
+  0.3690744122275595,
+  0.796564070002426,
+  0.4331892839080237,
+  0.7215967128373132,
+  0.5636630653919482,
+  0.3978522724327904,
+  91.7604516411575,
+  0.2986790495831034,
+  0.23836938873200408
+ ],
+ "permutation": {
+  "mode": "exact",
+  "requested": 999,
+  "draws": 20,
+  "space_size": 20,
+  "count_extreme": 2,
+  "denominator": 20,
+  "seed": null,
+  "bit_generator": null,
+  "numpy_version": "2.5.4",
+  "tie_tolerance": 1.4901161193847656e-08,
+  "scheme": "free",
+  "tail_probability_interval": null,
+  "interval_status": "not_applicable_exact_enumeration",
+  "confidence": 0.95,
+  "reporting_alpha": 0.05,
+  "monte_carlo_unresolved": null,
+  "indices": [
+   [
+    0,
+    1,
+    3,
+    4,
+    2,
+    5
+   ],
+   [
+    0,
+    1,
+    2,
+    4,
+    3,
+    5
+   ],
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    0,
+    1,
+    2,
+    3,
+    5,
+    4
+   ],
+   [
+    0,
+    2,
+    1,
+    4,
+    3,
+    5
+   ],
+   [
+    0,
+    2,
+    1,
+    3,
+    4,
+    5
+   ],
+   [
+    0,
+    2,
+    1,
+    3,
+    5,
+    4
+   ],
+   [
+    0,
+    3,
+    1,
+    2,
+    4,
+    5
+   ],
+   [
+    0,
+    3,
+    1,
+    2,
+    5,
+    4
+   ],
+   [
+    0,
+    4,
+    1,
+    2,
+    5,
+    3
+   ],
+   [
+    1,
+    2,
+    0,
+    4,
+    3,
+    5
+   ],
+   [
+    1,
+    2,
+    0,
+    3,
+    4,
+    5
+   ],
+   [
+    1,
+    2,
+    0,
+    3,
+    5,
+    4
+   ],
+   [
+    1,
+    3,
+    0,
+    2,
+    4,
+    5
+   ],
+   [
+    1,
+    3,
+    0,
+    2,
+    5,
+    4
+   ],
+   [
+    1,
+    4,
+    0,
+    2,
+    5,
+    3
+   ],
+   [
+    2,
+    3,
+    0,
+    1,
+    4,
+    5
+   ],
+   [
+    2,
+    3,
+    0,
+    1,
+    5,
+    4
+   ],
+   [
+    2,
+    4,
+    0,
+    1,
+    5,
+    3
+   ],
+   [
+    3,
+    4,
+    0,
+    1,
+    5,
+    2
+   ]
+  ],
+  "statistics": [
+   0.23836938873200408,
+   0.2986790495831034,
+   91.7604516411575,
+   0.3978522724327904,
+   0.5636630653919482,
+   0.7215967128373132,
+   0.4331892839080237,
+   0.796564070002426,
+   0.3690744122275595,
+   1.006159108316918,
+   1.006159108316918,
+   0.3690744122275595,
+   0.796564070002426,
+   0.4331892839080237,
+   0.7215967128373132,
+   0.5636630653919482,
+   0.3978522724327904,
+   91.7604516411575,
+   0.2986790495831034,
+   0.23836938873200408
+  ],
+  "statuses": [
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite",
+   "finite"
+  ],
+  "infinite_count": 0,
+  "index_semantics": "distance_matrix_reordering_fixed_groups"
+ },
+ "dispersion": {
+  "distances": [
+   0.01851851851851909,
+   0.09912854030501121,
+   0.012254901960785245,
+   0.11274509803921572,
+   0.08061002178649217,
+   0.10049019607843133
+  ],
+  "squared_distances": [
+   0.0003429355281207344,
+   0.009826467503002232,
+   0.00015018262206845806,
+   0.012711457131872364,
+   0.006497975612418743,
+   0.010098279507881577
+  ],
+  "group_mean_distances": {
+   "A": 0.06608569353667415,
+   "B": 0.07516339869281076
+  },
+  "negative_squared_count": 0,
+  "truncated_sample_ids": [],
+  "threshold": 1.4901161193847656e-08,
+  "eigenvalues": [
+   0.9281424160960059,
+   0.0217913912022831,
+   0.00022010705468746423,
+   9.67928554148259e-17,
+   2.1585730026662874e-17,
+   -0.0014719281688876072
+  ],
+  "discarded_eigenvalues": [
+   9.67928554148259e-17,
+   2.1585730026662874e-17
+  ],
+  "retained_positive_axes": 3,
+  "retained_negative_axes": 1,
+  "type": "centroid",
+  "bias_adjust": false,
+  "sqrt_dist": false,
+  "add": false
+ },
+ "warnings": [
+  {
+   "code": "negative_eigenvalues",
+   "message": "Centroid dispersion retains signed negative-eigenvalue coordinates; no correction applied",
+   "details": {
+    "threshold": 1.4901161193847656e-08
+   }
+  }
+ ],
+ "diagnostics": [
+  {
+   "code": "location_and_dispersion",
+   "message": "PERMANOVA responds to differences in dispersion as well as location; dispersion is descriptive here (see permdisp)",
+   "details": {}
+  }
+ ],
+ "record": {
+  "id": "5ddc7fa95122294db4b9e718e2560ecbb380de3b6efc67dfeb1f5a65a46c255d",
+  "operation": "permanova",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+   },
+   "groups": "group",
+   "strata": null,
+   "permutations": 999,
+   "exchangeable": false,
+   "seed": null
+  },
+  "conventions": [
+   "squared distances q: SS_total = sum_{i<j} q / n; SS_within = sum_groups sum_{i<j in group} q / n_g; SS_between = SS_total - SS_within (exactly rounded sums)",
+   "pseudo-F = (SS_between/(G-1)) / (SS_within/(n-G)); R^2 = SS_between/SS_total; signed values kept for semimetrics",
+   "exact enumeration of the M distinct group allocations (observed once, p = b/M) when M - 1 <= permutations and M <= 10,000; otherwise p = (b+1)/(B+1) from B seeded uniform permutations (PCG64)",
+   "ties count as exceedances when F_perm >= F_obs - sqrt(machine epsilon) (vegan adonis2's tolerance)",
+   "a permuted allocation with zero residual and positive between-group variation is F = +inf and counts as extreme",
+   "strata: samples are permuted only within blocks; the statistic is unchanged",
+   "dispersion: vegan betadisper centroid convention (bias.adjust=FALSE, sqrt.dist=FALSE, add=FALSE) over the full double-centred eigensystem, axes with |lambda| > max(sqrt(eps), sqrt(eps)*lambda_1); negative squared distances are truncated to zero"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+  }
+ }
+}

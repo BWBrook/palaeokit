@@ -1,0 +1,60 @@
+{
+ "class": "edge",
+ "operation": "pic",
+ "source": {
+  "derivation": "Adversarial input and the expected scientific refusal.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "pic-nonbinary_tree",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pic",
+     "args": {
+      "tree": "@t",
+      "traits": "@m"
+     }
+    }
+   ],
+   "raises": "nonbinary_tree"
+  }
+ ]
+}

@@ -8,6 +8,15 @@ authorship and terms. No open redistribution licence is asserted for them.
 This repository bundles no PAST software, manual or case-study pages. It tracks
 two small example datasets with attribution (below) and fetches the rest.
 
+## Numerical comparators
+
+The MIT implementations of detrended correspondence analysis, PAM clustering
+and REDFIT use published mathematical methods. Their R comparators, vegan,
+cluster and dplR, are GPL-licensed. The only material taken from these packages
+is their frozen numerical output in `oracles/`. The comparator source code
+stays with the original packages. Each fixture names the generator and package
+version needed to reproduce its measurements.
+
 ## PAST
 
 - PAST 5.4 (Mac App Store build 1.0.12): Øyvind Hammer, Natural History Museum,
@@ -69,4 +78,4 @@ synthetic grouping labels.
 The PAST manual, the scraped case-study pages and images, the original
 case-study ZIP and the 15 untracked datasets were held in an earlier private
 copy of the history. They were removed before the repository was published.
-Commit hashes quoted in older notes and run receipts refer to that earlier history; `docs/commit-map.txt` maps each old hash to the matching commit here.
+Commit hashes quoted in older notes and run receipts refer to that earlier history; `docs/commit-map.txt` (preserved at tag `archive-sprint15-pre-rebase`) maps each old hash to the matching commit here.

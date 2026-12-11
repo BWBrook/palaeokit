@@ -1,0 +1,110 @@
+{
+ "class": "r",
+ "operation": "disparity",
+ "source": {
+  "generator": "references/r/b4-geometry/cycle2_morph_oracles.R",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "geomorph": "4.1.2"
+  },
+  "note": "Only geomorph::morphol.disparity group Procrustes variance, converted from divisor n to n-1. Uses the named geomorph row of the source case.",
+  "upstream_file": "morphometrics/disparity.r.json",
+  "upstream_sha256": "c80170a296f33d9cccbffad149fa9e33c0d3da74d1ac4dbe31122e4430bfbf29",
+  "adapter": "scripts/harvest_b4_geometry.py",
+  "generator_sha256": "c3e60658e1f7488cbc71ad0ab880b789c017bd65027e29514cf36d0cf73207fe"
+ },
+ "cases": [
+  {
+   "id": "base-sum_variance",
+   "steps": [
+    {
+     "id": "r",
+     "op": "disparity",
+     "args": {
+      "x": [
+       [
+        -2.0224,
+        -0.3061
+       ],
+       [
+        0.9114,
+        1.592
+       ],
+       [
+        -0.0618,
+        0.204
+       ],
+       [
+        -0.9169,
+        -0.1452
+       ],
+       [
+        -1.725,
+        -1.6172
+       ],
+       [
+        -0.5209,
+        -1.0307
+       ],
+       [
+        0.2238,
+        -1.1409
+       ],
+       [
+        1.2186,
+        0.9178
+       ],
+       [
+        1.7769,
+        2.077
+       ],
+       [
+        1.0681,
+        3.5354
+       ],
+       [
+        0.4754,
+        1.5638
+       ],
+       [
+        3.0034,
+        1.8679
+       ],
+       [
+        1.2334,
+        -0.74
+       ]
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.sum_variance",
+     "value": [
+      2.24397831952381,
+      2.735733020333334
+     ],
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "geomorph morphol.disparity Procrustes variance x N/(N - 1)"
+    }
+   ]
+  }
+ ]
+}

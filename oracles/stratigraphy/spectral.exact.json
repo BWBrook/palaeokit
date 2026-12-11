@@ -1,0 +1,468 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "finite transforms and published analytical definitions",
+  "generator": "scripts/reference_cycle2_spectral.py"
+ },
+ "cases": [
+  {
+   "operation": "redfit",
+   "id": "spectral-balanced-one-tone",
+   "steps": [
+    {
+     "op": "redfit",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       -1,
+       -1,
+       1,
+       1,
+       -1,
+       -1,
+       1
+      ],
+      "rho": 0.0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.frequency",
+     "value": [
+      0,
+      0.125,
+      0.25,
+      0.375,
+      0.5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "The repeated four-point pattern has zero mean and linear trend, with all 8 units of spectral density at 1/4. White noise spreads it over five bins, with chi-square(2)/2 tail -ln(.05)."
+    },
+    {
+     "path": "r.power",
+     "value": [
+      0,
+      0,
+      8,
+      0,
+      0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "The repeated four-point pattern has zero mean and linear trend, with all 8 units of spectral density at 1/4. White noise spreads it over five bins, with chi-square(2)/2 tail -ln(.05)."
+    },
+    {
+     "path": "r.tau",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "The repeated four-point pattern has zero mean and linear trend, with all 8 units of spectral density at 1/4. White noise spreads it over five bins, with chi-square(2)/2 tail -ln(.05)."
+    },
+    {
+     "path": "r.df",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "The repeated four-point pattern has zero mean and linear trend, with all 8 units of spectral density at 1/4. White noise spreads it over five bins, with chi-square(2)/2 tail -ln(.05)."
+    },
+    {
+     "path": "r.ar1",
+     "value": [
+      1.6,
+      1.6,
+      1.6,
+      1.6,
+      1.6
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "The repeated four-point pattern has zero mean and linear trend, with all 8 units of spectral density at 1/4. White noise spreads it over five bins, with chi-square(2)/2 tail -ln(.05)."
+    },
+    {
+     "path": "r.critical",
+     "value": [
+      4.7931716376863855,
+      4.7931716376863855,
+      4.7931716376863855,
+      4.7931716376863855,
+      4.7931716376863855
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "The repeated four-point pattern has zero mean and linear trend, with all 8 units of spectral density at 1/4. White noise spreads it over five bins, with chi-square(2)/2 tail -ln(.05)."
+    }
+   ]
+  },
+  {
+   "operation": "fourier_spectrum",
+   "id": "spectral-dft-parseval",
+   "steps": [
+    {
+     "op": "fourier_spectrum",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       -1,
+       -1,
+       1,
+       1,
+       -1,
+       -1,
+       1
+      ],
+      "method": "dft"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.power",
+     "value": [
+      0,
+      0,
+      8,
+      0,
+      0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier orthogonality puts all energy at 1/4. Real Fourier endpoints each have one Gaussian degree of freedom."
+    },
+    {
+     "path": "r.df",
+     "value": [
+      1,
+      2,
+      2,
+      2,
+      1
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier orthogonality puts all energy at 1/4. Real Fourier endpoints each have one Gaussian degree of freedom."
+    },
+    {
+     "path": "r.peak_frequency",
+     "value": 0.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier orthogonality puts all energy at 1/4. Real Fourier endpoints each have one Gaussian degree of freedom."
+    }
+   ]
+  },
+  {
+   "operation": "fourier_spectrum",
+   "id": "spectral-odd-reflection-line-test",
+   "steps": [
+    {
+     "op": "fourier_spectrum",
+     "id": "r",
+     "args": {
+      "x": [
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "method": "mtm"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.line_f.0",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "An antisymmetric series has zero harmonic intercept at DC: even tapers have zero data coefficient and odd tapers have zero DC response."
+    }
+   ]
+  },
+  {
+   "operation": "time_frequency",
+   "id": "spectral-stft-one-contributor",
+   "steps": [
+    {
+     "op": "time_frequency",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       0,
+       -1,
+       0,
+       1,
+       0,
+       -1,
+       0
+      ],
+      "method": "stft",
+      "window": 4
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.power",
+     "value": [
+      [
+       0.25,
+       0.25,
+       0.25
+      ],
+      [
+       0.25,
+       0.25,
+       0.25
+      ],
+      [
+       0.25,
+       0.25,
+       0.25
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "With a periodic four-point Hann taper the three windows each contain a single signed unit at index 2. Dividing by taper sum 2 gives power 1/4 at every frequency."
+    },
+    {
+     "path": "r.frequency",
+     "value": [
+      0,
+      0.25,
+      0.5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "With a periodic four-point Hann taper the three windows each contain a single signed unit at index 2. Dividing by taper sum 2 gives power 1/4 at every frequency."
+    }
+   ]
+  },
+  {
+   "operation": "time_frequency",
+   "id": "spectral-period-four-morlet",
+   "steps": [
+    {
+     "op": "time_frequency",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       -1
+      ],
+      "scales": [
+       3.8720532367775644
+      ],
+      "wavelet": "morlet",
+      "rho": 0.5,
+      "confidence": 0.6321205588285577
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.period",
+     "value": [
+      4
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.ar1",
+     "value": [
+      0.6857142857142857
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.critical",
+     "value": [
+      0.6857142857142857
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.coi",
+     "value": [
+      0.0,
+      0.7304721685851844,
+      1.4609443371703688,
+      2.1914165057555532,
+      2.1914165057555532,
+      1.4609443371703688,
+      0.7304721685851844,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    }
+   ]
+  },
+  {
+   "operation": "time_frequency",
+   "id": "spectral-period-four-paul",
+   "steps": [
+    {
+     "op": "time_frequency",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       -1
+      ],
+      "scales": [
+       2.864788975654116
+      ],
+      "wavelet": "paul",
+      "rho": 0.5,
+      "confidence": 0.6321205588285577
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.period",
+     "value": [
+      4
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.ar1",
+     "value": [
+      0.6857142857142857
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.critical",
+     "value": [
+      0.6857142857142857
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.coi",
+     "value": [
+      0.0,
+      1.974614639181496,
+      3.949229278362992,
+      5.923843917544488,
+      5.923843917544488,
+      3.949229278362992,
+      1.974614639181496,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    }
+   ]
+  },
+  {
+   "operation": "time_frequency",
+   "id": "spectral-period-four-dog",
+   "steps": [
+    {
+     "op": "time_frequency",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       -1
+      ],
+      "scales": [
+       1.0065842420897408
+      ],
+      "wavelet": "dog",
+      "rho": 0.5,
+      "confidence": 0.6826894921370859
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.period",
+     "value": [
+      4
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.ar1",
+     "value": [
+      0.6857142857142857
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.critical",
+     "value": [
+      0.6857142857142857
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    },
+    {
+     "path": "r.coi",
+     "value": [
+      0.0,
+      2.80992589241629,
+      5.61985178483258,
+      8.42977767724887,
+      8.42977767724887,
+      5.61985178483258,
+      2.80992589241629,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Torrence-Compo Fourier period 4 gives cos(2pi/4)=0. Sample variance 8/7 times AR(1) background 3/5 gives 24/35; confidence chosen to make chi-square quantile equal its df."
+    }
+   ]
+  }
+ ]
+}

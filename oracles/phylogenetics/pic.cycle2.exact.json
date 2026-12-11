@@ -1,0 +1,158 @@
+{
+ "class": "exact",
+ "operation": "pic",
+ "source": {
+  "derivation": "Arithmetic daughter means are (0.5,1) and (2.5,3). Each daughter's corrected branch variance is 1+1/2. Within-pair contrast variances equal 2.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "pic-three-nodes-False",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/four.nwk",
+       "sha256": "78e7340f0a60e40673aaceefda004cc18ab74da8216522bb85c4a177a38b316a"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pic",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.contrasts.x",
+     "value": [
+      -1.1547005383792517,
+      -0.7071067811865475,
+      -0.7071067811865475
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.contrasts.y",
+     "value": [
+      -1.1547005383792517,
+      -1.414213562373095,
+      -2.82842712474619
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  },
+  {
+   "id": "pic-three-nodes-True",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/unit.nwk",
+       "sha256": "01a23706f5158260b1d74b2fbef81071f6a8a9c23767d006e5ea205b3d63bcbc"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pic",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.contrasts.x",
+     "value": [
+      -1.1547005383792517,
+      -0.7071067811865475,
+      -0.7071067811865475
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.contrasts.y",
+     "value": [
+      -1.1547005383792517,
+      -1.414213562373095,
+      -2.82842712474619
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

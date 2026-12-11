@@ -1,0 +1,228 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "elementary Cartesian geometry, finite permutation enumeration and analytical distributions",
+  "generator": "oracles/morphometrics/cycle2_geometry.py"
+ },
+ "cases": [
+  {
+   "id": "calibrated-tps-landmarksFalse",
+   "operation": "read_tps",
+   "derivation": "Read labelled square/rectangle and apply supplied calibration, omitting the repeated closing vertex.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "read_tps",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/shape/calibrated.tps",
+       "sha256": "a1dbaf4c90a703e5e741c85426c2366b66361f0c674d5f4cb05f2bc3d0cfa6aa"
+      },
+      "kind": "landmarks",
+      "apply_scale": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "calibrated-tps-landmarksTrue",
+   "operation": "read_tps",
+   "derivation": "Read labelled square/rectangle and apply supplied calibration, omitting the repeated closing vertex.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "read_tps",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/shape/calibrated.tps",
+       "sha256": "a1dbaf4c90a703e5e741c85426c2366b66361f0c674d5f4cb05f2bc3d0cfa6aa"
+      },
+      "kind": "landmarks",
+      "apply_scale": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.25,
+        0.0
+       ],
+       [
+        0.25,
+        0.25
+       ],
+       [
+        0.0,
+        0.25
+       ]
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "calibrated-tps-outlinesFalse",
+   "operation": "read_tps",
+   "derivation": "Read labelled square/rectangle and apply supplied calibration, omitting the repeated closing vertex.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "read_tps",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/shape/calibrated.tps",
+       "sha256": "a1dbaf4c90a703e5e741c85426c2366b66361f0c674d5f4cb05f2bc3d0cfa6aa"
+      },
+      "kind": "outlines",
+      "apply_scale": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "calibrated-tps-outlinesTrue",
+   "operation": "read_tps",
+   "derivation": "Read labelled square/rectangle and apply supplied calibration, omitting the repeated closing vertex.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "read_tps",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/shape/calibrated.tps",
+       "sha256": "a1dbaf4c90a703e5e741c85426c2366b66361f0c674d5f4cb05f2bc3d0cfa6aa"
+      },
+      "kind": "outlines",
+      "apply_scale": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.5,
+       0.0
+      ],
+      [
+       0.5,
+       0.25
+      ],
+      [
+       0.0,
+       0.25
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "landmark3-record",
+   "operation": "read_tps",
+   "derivation": "LM3 carries a scaled right tetrahedron of centroid size three.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "read_tps",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/shape/tetrahedron.tps",
+       "sha256": "49422ab3cef389785db61b29feb0cee5efff2834ea38d7a672b1e7065884ae7d"
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.dimensions",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.centroid_sizes.centroid_size",
+     "value": [
+      3
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  }
+ ]
+}

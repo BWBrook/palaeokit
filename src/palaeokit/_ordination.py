@@ -42,11 +42,15 @@ def selected_subspace_info(eigenvalues, k, eigenvalue_tolerance):
            conventions=("Gower double centring of -d^2/2; coordinates = eigenvectors * sqrt(eigenvalue)",
                         "positive axes only; negative eigenvalues are reported, never corrected (no Cailliez or Lingoes)",
                         "axis proportions are of positive inertia, not of total variance",
-                        "PAST's transformation exponent c = 2 corresponds to this convention"),
-           plot="ordination:plot")
-def pcoa(x, dimensions: int = 2):
+                        "PAST's transformation exponent c = 2 corresponds to this convention",
+                        "these defaults describe exponent=2 and correction=none; Lingoes or Cailliez can be requested after distance exponentiation"),
+           variants=("correction",), plot="ordination:plot")
+def pcoa(x, dimensions: int = 2, *, exponent: float = 2.0,
+         correction: Literal["none", "lingoes", "cailliez"] = "none"):
     """Principal coordinates analysis of a `Distance`.
 
+    Gower centring applies the supplied exponent to distances. Lingoes adds a constant to
+    squared effective distances and Cailliez to effective distances, both off the diagonal.
     Returns `scores` (samples by `dimensions` axes), the full `eigenvalues` spectrum,
     `axis_positive_inertia`, the Gram matrix over all positive axes (`positive_gram`, which is
     sign- and rotation-free), and negative-eigenvalue diagnostics. A cutoff that would split a
@@ -66,8 +70,10 @@ def pcoa(x, dimensions: int = 2):
     if n <= dimensions:
         raise PalaeoError("insufficient_samples", "More retained samples than ordination dimensions are required",
                           retained=n, dimensions=dimensions)
-    square_guard(n, 6, "PCoA distance and eigen matrices")
-    squared = distances**2
+    option(correction, ("none", "lingoes", "cailliez"), "correction")
+    square_guard(n, 16 if correction == "cailliez" else 6, "PCoA distance and eigen matrices")
+    from ._ordination_extensions import corrected_distances
+    squared, additive_constant = corrected_distances(distances, exponent, correction)
     centred = -0.5 * (squared - squared.mean(axis=0)[None, :] - squared.mean(axis=1)[:, None] + squared.mean())
     try:
         eigenvalues, eigenvectors = np.linalg.eigh(centred)
@@ -99,6 +105,7 @@ def pcoa(x, dimensions: int = 2):
         "scores": axis_table(coordinates, table.samples, "PCo"), "eigenvalues": eigenvalues,
         "axis_positive_inertia": eigenvalues[:dimensions] / positive_total, "dimensions": dimensions,
         "metric": table.metric, "samples": table.samples, "positive_gram": positive_gram,
+        "exponent": exponent, "correction": correction, "additive_constant": additive_constant,
         "eigenvalue_tolerance": tolerance, "negative_eigenvalues": negative,
         "negative_inertia_magnitude": negative_magnitude,
         "negative_to_positive_inertia": negative_magnitude / positive_total, "identifiability": subspace,
@@ -180,10 +187,13 @@ def check_dimensions(dimensions, available, op, eigenvalues=None, tolerance=None
                         "scores = U * S (= centred data times loadings); loadings are unit-length eigenvectors",
                         "explained = eigenvalue / sum of all eigenvalues (total variance)",
                         "each axis is oriented so that its largest-magnitude loading is positive",
-                        "constant columns are refused (or dropped on request) under correlation scaling"),
-           variants=("matrix", "constant"), plot="ordination:plot")
+                        "constant columns are refused (or dropped on request) under correlation scaling",
+                        "mode=within fits group-centred residuals with the usual N-1 PCA denominator; between fits equally weighted group centroids",
+                        "supplementary variables report Pearson correlations with observation scores"),
+           variants=("matrix", "constant", "mode"), plot="ordination:plot")
 def pca(x, dimensions: int | None = None, *, matrix: Literal["covariance", "correlation"],
-        constant: Literal["error", "drop"] = "error", counts_reason: str | None = None):
+        constant: Literal["error", "drop"] = "error", counts_reason: str | None = None,
+        mode: Literal["pooled", "within", "between"] = "pooled", groups=None, supplementary=None):
     """Principal components analysis by singular value decomposition.
 
     `matrix` must be named: "covariance" analyses centred values (use it when variables share a unit and
@@ -192,6 +202,11 @@ def pca(x, dimensions: int | None = None, *, matrix: Literal["covariance", "corr
     `Transformed` and `Abundance` tables. Raw `Counts` are refused unless `counts_reason` says why, because
     PCA on raw counts is dominated by abundant taxa; transform with `hellinger()` first. Works when there
     are fewer samples than variables and when the table is rank-deficient: only non-null axes are kept.
+
+    Within-group fits subtract group means for eigenanalysis, between-group fits use equally
+    weighted group means. Both project the original observations on the fitted axes. A separate
+    supplementary Measurements table supplies correlations with the scores. Sphericity and
+    (for correlation PCA) KMO are reported where the fitting covariance is nonsingular.
 
     Under correlation scaling a constant column has no defined correlation, so it is refused unless
     `constant="drop"`, which drops it and records that. Under covariance scaling constant columns are kept
@@ -210,6 +225,22 @@ def pca(x, dimensions: int | None = None, *, matrix: Literal["covariance", "corr
     option(matrix, ("covariance", "correlation"), "matrix")
     option(constant, ("error", "drop"), "constant")
     table, values, diagnostics = linear_table(x, "pca", counts_reason)
+    option(mode, ("pooled", "within", "between"), "mode")
+    original = values
+    effective_n = len(values)
+    if mode != "pooled":
+        from ._data import group_labels
+        if groups is None:
+            raise PalaeoError("missing_groups", "Grouped PCA requires group labels")
+        labels = group_labels(groups, table, len(table))
+        levels, inverse = np.unique(labels, return_inverse=True)
+        if len(levels) < 2:
+            raise PalaeoError("too_few_groups", "Grouped PCA requires at least two groups")
+        means = np.stack([values[inverse == j].mean(axis=0) for j in range(len(levels))])
+        values = values - means[inverse] if mode == "within" else means
+        effective_n = len(table) - len(levels) + 1 if mode == "within" else len(levels)
+    elif groups is not None:
+        raise PalaeoError("invalid_option", "Select within or between mode when supplying groups")
     n, p = values.shape
     if n < 2:
         raise PalaeoError("insufficient_samples", "PCA needs at least two samples", retained=n)
@@ -225,6 +256,7 @@ def pca(x, dimensions: int | None = None, *, matrix: Literal["covariance", "corr
     if dropped and constant == "drop":
         keep = ~is_constant
         values, columns = values[:, keep], [c for c, k in zip(columns, keep) if k]
+        original = original[:, keep]
         warnings.append({"code": "constant_columns_dropped", "message": f"{len(dropped)} constant column(s) dropped before PCA",
                          "details": {"columns": dropped}})
     else:
@@ -249,6 +281,13 @@ def pca(x, dimensions: int | None = None, *, matrix: Literal["covariance", "corr
     eigenvalue_tolerance = singular_tolerance**2 / (n - 1)
     k = check_dimensions(dimensions, rank, "pca", eigenvalues, eigenvalue_tolerance)
     loadings, scores = orient(vt[:k].T, u[:, :k] * s[:k])
+    if mode != "pooled":
+        center = original.mean(axis=0) if mode == "within" else center
+        scores = ((original-center) / scale) @ loadings
+    from ._ordination_extensions import adequacy, supplementary_correlations
+    extras = adequacy(work, eigenvalues, rank, matrix, effective_n)
+    if supplementary is not None:
+        extras["supplementary_correlations"] = supplementary_correlations(supplementary, table.samples, scores, "PC")
     total = float(eigenvalues.sum())
     role = "variable" if isinstance(table, Measurements) else "taxon"
     if rank < m:
@@ -261,7 +300,7 @@ def pca(x, dimensions: int | None = None, *, matrix: Literal["covariance", "corr
         "eigenvalues": eigenvalues, "explained": eigenvalues / total, "singular_values": s,
         "total_variance": total, "rank": rank, "dimensions": k, "matrix": matrix,
         "center": dict(zip(columns, center.tolist())), "scale": dict(zip(columns, scale.tolist())),
-        "dropped_columns": tuple(dropped), "samples": table.samples, "metadata": table.metadata},
+        "dropped_columns": tuple(dropped), "samples": table.samples, "metadata": table.metadata, "mode": mode, **extras},
         warnings=warnings, diagnostics=diagnostics, headline=("explained",))
 
 

@@ -1,0 +1,182 @@
+{
+ "operation": "dca",
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_dca_exact.py",
+  "derivation": "Effective frequencies are squared column sums divided by sums of squares. Downweight taxa below one fifth of the largest frequency. With two taxa the centred space is one-dimensional. Before or after any nonlinear stretching the only axis explains the full chi-square inertia."
+ },
+ "cases": [
+  {
+   "id": "two-taxa-downweighted-rescale-False",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "dca",
+     "args": {
+      "x": "@x",
+      "dimensions": 1,
+      "downweight": true,
+      "rescale": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.taxon_weights",
+     "value": [
+      1.0,
+      0.8677685950413223
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    },
+    {
+     "path": "d.eigenvalues",
+     "value": [
+      0.5767646251029936
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    },
+    {
+     "path": "d.additive_eigenvalues",
+     "value": [
+      0.5767646251029936
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    },
+    {
+     "path": "d.decorana_values",
+     "value": [
+      0.5767646251029936
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    }
+   ]
+  },
+  {
+   "id": "two-taxa-downweighted-rescale-True",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "dca",
+     "args": {
+      "x": "@x",
+      "dimensions": 1,
+      "downweight": true,
+      "rescale": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.taxon_weights",
+     "value": [
+      1.0,
+      0.8677685950413223
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    },
+    {
+     "path": "d.eigenvalues",
+     "value": [
+      0.5767646251029936
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    },
+    {
+     "path": "d.additive_eigenvalues",
+     "value": [
+      0.5767646251029936
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    },
+    {
+     "path": "d.decorana_values",
+     "value": [
+      0.5767646251029936
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "rational two-taxon inertia and effective occurrence frequencies"
+    }
+   ]
+  }
+ ]
+}

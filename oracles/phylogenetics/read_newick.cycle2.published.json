@@ -1,0 +1,79 @@
+{
+ "class": "published",
+ "operation": "read_newick",
+ "source": {
+  "doi": "10.7717/peerj.2038",
+  "location": "Stephens et al. 2016, PeerJ 4:e2038, figure 3. Tree diagram, standard Newick form and decimal branch lengths.",
+  "url": "https://doi.org/10.7717/peerj.2038"
+ },
+ "cases": [
+  {
+   "id": "stephens-fig3-branch-lengths-and-clade-support",
+   "steps": [
+    {
+     "id": "z",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/stephens-fig3.nwk",
+       "sha256": "e5c190390519f2c926307bde05077cfd7c9ad781a3d14840a5bf2a4bd7a6baf6"
+      },
+      "rooted": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.edges",
+     "compare": "exact",
+     "value": [
+      [
+       4,
+       0,
+       0.1
+      ],
+      [
+       4,
+       5,
+       0.55
+      ],
+      [
+       5,
+       1,
+       0.2
+      ],
+      [
+       5,
+       6,
+       0.5
+      ],
+      [
+       6,
+       2,
+       0.3
+      ],
+      [
+       6,
+       3,
+       0.4
+      ]
+     ]
+    },
+    {
+     "path": "z.node_labels",
+     "compare": "exact",
+     "value": [
+      [
+       5,
+       "95"
+      ],
+      [
+       6,
+       "100"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

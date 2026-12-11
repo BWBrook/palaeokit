@@ -129,10 +129,12 @@ def _quorums(quorum):
            summary="Shareholder quorum subsampling (SQS): richness standardised to a common estimated coverage",
            keywords=("sqs", "shareholder quorum", "subsampling", "coverage", "alroy", "standardised richness", "quorum",
                      "fair sampling", "divdyn", "good's u"),
-           variants=("approximation",), plot="diversity:sqs",
+           variants=("approximation", "exclude_dominant", "ignore_singletons"), plot="diversity:sqs",
            conventions=("individual-based SQS of each sample (Alroy 2010), as divDyn::subtrialSQS with one bin, "
                         "singleton = 'occ', fcorr = 'good', excludeDominant = FALSE, largestColl = FALSE",
                         "share of taxon i = (x_i/N) * u with Good's u = 1 - f1/N (f1 = singleton taxa); no dominant-taxon exclusion",
+                        "when exclusion is requested, share of taxon i = (x_i/N) * (N-f1-D)/(N-D), with D the abundance of the dominant "
+                        "taxon; that taxon has zero share and can still contribute to richness",
                         "specimens drawn in random order without replacement; a taxon's share is added when it is first drawn",
                         "approximation='under': richness = number of taxa whose cumulative share is <= quorum (at least 1); "
                         "'over': one more, the taxon that crosses the quorum",
@@ -143,7 +145,7 @@ def _quorums(quorum):
                         "Monte Carlo over `trials` random orders; the order of first appearance is drawn exactly by sorting "
                         "Exp(1)/x_i keys (equivalent to shuffling specimens); every quorum uses the same draws"))
 def sqs(x, quorum: float | tuple[float, ...] | list[float], *, approximation: Literal["under", "over"] = "under",
-        trials: int = 1000, seed: int | None = None):
+        trials: int = 1000, exclude_dominant: bool = False, ignore_singletons: bool = False, seed: int | None = None):
     """Shareholder quorum subsampling of each sample: richness at a common estimated coverage.
 
     Each taxon holds a "share" equal to its frequency times Good's coverage u = 1 - f1/N. Specimens are
@@ -153,7 +155,9 @@ def sqs(x, quorum: float | tuple[float, ...] | list[float], *, approximation: Li
     taxon that would cross the quorum is not counted; with "over" it is. The value is the mean over
     `trials` random orders (seeded), with its standard deviation. Several quorums give an SQS curve.
     Samples whose coverage u does not exceed the quorum cannot be subsampled and are NaN, with a
-    warning. Needs integer specimen counts.
+    warning. Needs integer specimen counts. Ignoring singletons removes taxa observed once before
+    drawing. Excluding the dominant taxon gives the first most abundant taxon zero share. It
+    still contributes to richness if drawn. The effective coverage is the sum of drawable shares.
 
     Fields: `values` and `sd` (single quorum), `curve` (long table: sample, quorum, richness, sd),
     `samples` (total, f1, good_u, observed richness), `quorum`, `trials`.
@@ -164,6 +168,8 @@ def sqs(x, quorum: float | tuple[float, ...] | list[float], *, approximation: Li
     [0.9736842105263158]
     """
     option(approximation, ("under", "over"), "approximation")
+    if not isinstance(exclude_dominant, bool) or not isinstance(ignore_singletons, bool):
+        raise PalaeoError("invalid_option", "The SQS exclusion flags must be boolean")
     quorums = _quorums(quorum)
     if isinstance(trials, bool) or not isinstance(trials, int) or not 10 <= trials <= 1_000_000:
         raise PalaeoError("invalid_option", "trials must be an integer from 10 to 1000000")
@@ -172,37 +178,66 @@ def sqs(x, quorum: float | tuple[float, ...] | list[float], *, approximation: Li
     seed = used_seed(seed)
     rng = np.random.default_rng(seed)
     long = {"sample": [], "quorum": [], "richness": [], "sd": []}
-    totals, f1s, us, observed, failed = [], [], [], [], {}
+    census = {"total": [], "f1": [], "good_u": [], "observed_richness": []}
+    effective = {key: [] for key in census}
+    failed = {}
     for sample_id, row in zip(table.samples, table.values):
         counts = np.asarray([v for v in row if v], dtype=np.int64)
+        original_n = int(counts.sum())
+        original_f1 = int(np.count_nonzero(counts == 1))
+        for key, value in zip(census, (original_n, original_f1, 1 - original_f1 / original_n, len(counts))):
+            census[key].append(value)
+        if ignore_singletons:
+            counts = counts[counts > 1]
+        if not counts.size:
+            raise PalaeoError("empty_samples", "Ignoring singletons removed all specimens", sample=sample_id)
         n, f1 = int(counts.sum()), int(np.count_nonzero(counts == 1))
-        u = 1 - f1 / n
-        order = np.argsort(rng.exponential(size=(trials, len(counts))) / counts, axis=1)
-        cumulative = np.cumsum(counts[order], axis=1)
-        for q in quorums:
-            # sum of shares <= q  <=>  specimens of the drawn taxa <= q N^2 / (N - f1), compared exactly with the
-            # quorum read as the decimal it was written as, so ties do not depend on summation order
-            limit = None if n == f1 else math.floor(Fraction(repr(q)) * n * n / (n - f1))
-            if limit is None or limit >= n:
+        shares = counts.copy()
+        dominant = 0
+        if exclude_dominant:
+            top = int(counts.argmax())
+            dominant = int(counts[top])
+            shares[top] = 0
+        share_total = n - dominant
+        covered = max(0, share_total - f1)
+        u = covered / n
+        limits = [math.floor(Fraction(repr(q)) * n * share_total / covered) if covered else share_total
+                  for q in quorums]
+        means = np.zeros(len(quorums))
+        sums_of_squares = np.zeros(len(quorums))
+        batch_size = max(1, 262144 // len(counts))
+        for offset in range(0, trials, batch_size):
+            batch = min(batch_size, trials - offset)
+            order = np.argsort(rng.exponential(size=(batch, len(counts))) / counts, axis=1)
+            cumulative = np.cumsum(shares[order], axis=1)
+            for j, limit in enumerate(limits):
+                if limit >= share_total:
+                    continue
+                taken = np.count_nonzero(cumulative <= limit, axis=1)
+                taken = np.maximum(taken, 1) if approximation == "under" else taken + 1
+                mean = taken.mean()
+                delta = mean - means[j]
+                sums_of_squares[j] += np.sum((taken - mean) ** 2) + delta ** 2 * offset * batch / (offset + batch)
+                means[j] += delta * batch / (offset + batch) if offset else mean
+        for j, q in enumerate(quorums):
+            if limits[j] >= share_total:
                 failed.setdefault(sample_id, []).append(q)
                 richness, sd = math.nan, math.nan
             else:
-                taken = np.count_nonzero(cumulative <= limit, axis=1)
-                taken = np.maximum(taken, 1) if approximation == "under" else taken + 1
-                richness, sd = float(taken.mean()), float(taken.std(ddof=1))
+                richness, sd = float(means[j]), math.sqrt(sums_of_squares[j] / (trials - 1))
             for key, value in zip(long, (sample_id, q, richness, sd)):
                 long[key].append(value)
-        totals.append(int(n))
-        f1s.append(f1)
-        us.append(u)
-        observed.append(len(counts))
+        for key, value in zip(effective, (n, f1, u, len(counts))):
+            effective[key].append(value)
     warnings = list(table.warnings)
     if failed:
-        warnings.append({"code": "quorum_not_reached", "message": "Good's coverage u of these samples does not exceed the quorum, "
+        coverage_name = "The available coverage" if exclude_dominant else "Good's coverage u"
+        warnings.append({"code": "quorum_not_reached", "message": f"{coverage_name} of these samples does not exceed the quorum, "
                          "so they cannot be subsampled to it; reported as NaN", "details": {"samples": failed}})
     curve = Table(long, index=long["sample"], index_name="sample")
-    samples = Table({"total": totals, "f1": f1s, "good_u": us, "observed_richness": observed}, index=table.samples,
-                    index_name="sample")
+    if exclude_dominant or ignore_singletons:
+        census.update({"effective_" + key: values for key, values in effective.items()})
+    samples = Table(census, index=table.samples, index_name="sample")
     fields = {"quorum": quorums[0] if len(quorums) == 1 else tuple(quorums), "approximation": approximation, "trials": trials,
               "seed": seed, "curve": curve, "samples": samples, "sample_ids": table.samples}
     headline = ("curve",)
@@ -228,7 +263,7 @@ def sqs(x, quorum: float | tuple[float, ...] | list[float], *, approximation: Li
                         "codes): " + "; ".join(f"{name} ({VEGAN_CODES[name]}) = {BETA_FORMULAS[name]}" for name in BETA),
                         "colwell_coddington equals the binary Jaccard dissimilarity; whittaker equals binary Sorensen dissimilarity"))
 def beta_diversity(x, index: Literal["whittaker", "cody", "routledge", "colwell_coddington", "harrison", "williams",
-                                     "lennon_sim", "lennon_gl"] = "whittaker"):
+                                     "lennon_sim", "lennon_gl","wilson_shmida","mourelle","harrison_1"] = "whittaker"):
     """Beta diversity from presence-absence: one global Whittaker value and a pairwise matrix of a chosen index.
 
     `global_whittaker` is gamma (total richness) over mean sample richness, minus one: 0 when every
@@ -248,11 +283,22 @@ def beta_diversity(x, index: Literal["whittaker", "cody", "routledge", "colwell_
     >>> r.global_whittaker, r.pairwise.values[0].tolist()
     (1.0, [0.0, 0.5, 1.0])
     """
-    option(index, BETA, "index")
+    gradient = ("wilson_shmida","mourelle","harrison_1")
+    option(index, (*BETA,*gradient), "index")
     table, present = _incidence(x, "beta_diversity")
     require_nonempty(table, "beta_diversity")
     if len(present) < 2:
         raise PalaeoError("insufficient_samples", "Beta diversity needs at least two samples", retained=len(present))
+    if index in gradient:
+        n = len(present)
+        gamma = int(present.any(axis=0).sum())
+        alpha = present.sum(axis=1).mean()
+        changes = np.count_nonzero(present[:-1] != present[1:])
+        value = (gamma/alpha-1)/(n-1) if index == "harrison_1" else changes/(2*alpha)
+        if index == "mourelle":
+            value /= n-1
+        return Result("beta_diversity",{"index":index,"value":value,"gamma":gamma,"mean_alpha":alpha,
+                      "global_whittaker":gamma/alpha-1,"samples":table.samples},warnings=table.warnings,headline=("value",))
     square_guard(len(present), 6, "Pairwise beta-diversity matrices")
     incidence = present.astype(np.int64)
     a = incidence @ incidence.T

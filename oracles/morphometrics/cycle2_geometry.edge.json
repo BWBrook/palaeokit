@@ -1,0 +1,423 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "elementary Cartesian geometry, finite permutation enumeration and analytical distributions",
+  "generator": "oracles/morphometrics/cycle2_geometry.py"
+ },
+ "cases": [
+  {
+   "id": "coincident-baseline",
+   "operation": "bookstein",
+   "steps": [
+    {
+     "id": "r",
+     "op": "bookstein",
+     "args": {
+      "x": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "zero_baseline"
+  },
+  {
+   "id": "elliott-constant-standard",
+   "operation": "remove_size",
+   "steps": [
+    {
+     "id": "r",
+     "op": "remove_size",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "method": "elliott"
+     }
+    }
+   ],
+   "raises": "constant_standard"
+  },
+  {
+   "id": "log-zero-length",
+   "operation": "multivariate_allometry",
+   "steps": [
+    {
+     "id": "r",
+     "op": "multivariate_allometry",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_measurements"
+  },
+  {
+   "id": "collinear-source",
+   "operation": "tps",
+   "steps": [
+    {
+     "id": "r",
+     "op": "tps",
+     "args": {
+      "source": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "target": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "singular_tps"
+  },
+  {
+   "id": "flat-size-covariate",
+   "operation": "shape_regression",
+   "steps": [
+    {
+     "id": "r",
+     "op": "shape_regression",
+     "args": {
+      "x": [
+       [
+        [
+         -0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         0.4
+        ],
+        [
+         -0.3,
+         0.4
+        ]
+       ],
+       [
+        [
+         -0.3535533905932738,
+         -0.3535533905932738
+        ],
+        [
+         0.3535533905932738,
+         -0.3535533905932738
+        ],
+        [
+         0.3535533905932738,
+         0.3535533905932738
+        ],
+        [
+         -0.3535533905932738,
+         0.3535533905932738
+        ]
+       ],
+       [
+        [
+         -0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         0.3
+        ],
+        [
+         -0.4,
+         0.3
+        ]
+       ]
+      ],
+      "covariate": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "constant_covariate"
+  },
+  {
+   "id": "no-discrete-variation",
+   "operation": "disparity",
+   "steps": [
+    {
+     "id": "r",
+     "op": "disparity",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      "data_type": "discrete"
+     }
+    }
+   ],
+   "raises": "zero_dispersion"
+  },
+  {
+   "id": "no-angular-ranks",
+   "operation": "mardia_watson_wheeler",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "degenerate_ranks"
+  },
+  {
+   "id": "no-mean-angle",
+   "operation": "circular_correlation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_correlation",
+     "args": {
+      "x": [
+       0,
+       90,
+       180,
+       270
+      ],
+      "y": [
+       10,
+       20,
+       40,
+       50
+      ]
+     }
+    }
+   ],
+   "raises": "undefined_mean_direction"
+  },
+  {
+   "id": "pole-outside-hemisphere",
+   "operation": "spherical_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "spherical_summary",
+     "args": {
+      "bearing": [
+       0,
+       90,
+       180
+      ],
+      "inclination": [
+       0,
+       -1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_inclination"
+  },
+  {
+   "id": "one-individual",
+   "operation": "quadrat_dispersion",
+   "steps": [
+    {
+     "id": "r",
+     "op": "quadrat_dispersion",
+     "args": {
+      "counts": [
+       1,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_individuals"
+  },
+  {
+   "id": "constant-attribute",
+   "operation": "moran_correlogram",
+   "steps": [
+    {
+     "id": "r",
+     "op": "moran_correlogram",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "values": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "zero_dispersion"
+  },
+  {
+   "id": "duplicate-bin-edge",
+   "operation": "cla",
+   "steps": [
+    {
+     "id": "r",
+     "op": "cla",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "bins": [
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_bins"
+  },
+  {
+   "id": "no-periodic-hull",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "window": "convex_hull",
+      "correction": "torus"
+     }
+    }
+   ],
+   "raises": "torus_needs_rectangle"
+  }
+ ]
+}

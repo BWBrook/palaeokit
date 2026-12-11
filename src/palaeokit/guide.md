@@ -3,15 +3,15 @@
 Ecology and palaeontology statistics on data that knows what it is. `import palaeokit as pk`.
 
 ## Find things
-- `pk.find("compare groups")`, `pk.catalog("ordination")`, `pk.describe("permanova")` (signature, conventions, evidence).
+- `pk.find("related species regression")`, `pk.catalog("ordination")`, `pk.describe("redfit")` give names, signatures and evidence.
 - Every operation is a plain function: arrays, lists, dicts and pandas/polars DataFrames go in; labelled results come out.
 
 ## Declare what the numbers are (once)
 - `pk.counts(x)` exact integer specimens; `pk.abundance(x, basis="percent"|"proportion"|"quantity")`;
   `pk.occurrences(x)` presence/absence; `pk.measurements(x)` continuous variables.
-- Files: `pk.read_past(path, kind="counts")`, `pk.read_table(path, kind=..., delimiter="comma")`, `pk.neotoma_extract(...)`.
+- File readers include `read_past`, `read_table`, `neotoma_extract`, `read_tps` for shapes and `read_newick` for trees.
 - Rows are samples; pass `orientation="taxa_by_samples"` otherwise. Order: `positions=depths` or `.set_positions(...)`.
-- Nothing is coerced. Integer arrays are accepted as counts directly; floats must be declared.
+- Match tree tips to measurement sample IDs. Landmark tensors carry XY or XYZ coordinates. Declare a flat XYZ table with `dimensions=3`.
 
 ## Compose
 ```python

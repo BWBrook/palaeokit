@@ -1,0 +1,346 @@
+{
+ "operation": "survival",
+ "class": "r",
+ "source": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "survival": "3.8.12"
+  },
+  "note": "survival::survfit (summary, censored = TRUE; std.err on the S scale) and survdiff; weighted tests by the hypergeometric formula in R",
+  "generator": "scripts/harvest_b4_comparators.py",
+  "upstream_generator": "cycle2_models_oracles.R",
+  "upstream_generator_sha256": "7c248e8fc57391e6c3584dc27684efb7429f07c6a03a328472f2c9ba8c4adcdc",
+  "upstream_sha256": "293f04fcbb985797b72cf7b2906e8db3f8e11df9f5f174f4d642bfbe8fd4879f"
+ },
+ "cases": [
+  {
+   "id": "survdiff-two-groups",
+   "steps": [
+    {
+     "id": "r",
+     "op": "survival",
+     "args": {
+      "time": [
+       3,
+       5,
+       5,
+       7,
+       8,
+       8,
+       10,
+       12,
+       14,
+       4,
+       6,
+       6,
+       9,
+       11,
+       11,
+       13,
+       15
+      ],
+      "event": [
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "method": "logrank"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.3016345320381713,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "survdiff solves the same covariance"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.5828595259553148,
+     "rtol": 1e-09,
+     "atol": 1e-14,
+     "reason": "p-values from pf()/pt()/pchisq() on statistics that agree to about 1e-12"
+    },
+    {
+     "path": "r.curves.time",
+     "value": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "times"
+    },
+    {
+     "path": "r.curves.risk",
+     "value": [
+      9,
+      8,
+      8,
+      7,
+      6,
+      5,
+      5,
+      3,
+      4,
+      2,
+      2,
+      1,
+      1
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "counts"
+    },
+    {
+     "path": "r.curves.survival",
+     "value": [
+      0.8888888888888888,
+      0.875,
+      0.7777777777777777,
+      0.75,
+      0.6481481481481481,
+      0.3888888888888889,
+      0.6000000000000001,
+      0.3888888888888889,
+      0.45000000000000007,
+      0.19444444444444445,
+      0.22500000000000003,
+      0.19444444444444445,
+      0
+     ],
+     "rtol": 1e-13,
+     "atol": 0,
+     "reason": "Kaplan-Meier products and Greenwood sums of a few terms"
+    }
+   ]
+  },
+  {
+   "id": "survdiff-three-groups",
+   "steps": [
+    {
+     "id": "r",
+     "op": "survival",
+     "args": {
+      "time": [
+       3,
+       5,
+       5,
+       7,
+       8,
+       8,
+       10,
+       12,
+       14,
+       4,
+       6,
+       6,
+       9,
+       11,
+       11,
+       13,
+       15,
+       2,
+       3,
+       4,
+       4,
+       6,
+       7
+      ],
+      "event": [
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c"
+      ],
+      "method": "logrank"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 8.86639590465926,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "survdiff solves the same covariance"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.011876448562033785,
+     "rtol": 1e-09,
+     "atol": 1e-14,
+     "reason": "p-values from pf()/pt()/pchisq() on statistics that agree to about 1e-12"
+    },
+    {
+     "path": "r.curves.time",
+     "value": [
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      6,
+      6,
+      7,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "times"
+    },
+    {
+     "path": "r.curves.risk",
+     "value": [
+      6,
+      9,
+      5,
+      8,
+      4,
+      8,
+      7,
+      2,
+      6,
+      1,
+      5,
+      5,
+      3,
+      4,
+      2,
+      2,
+      1,
+      1
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "counts"
+    },
+    {
+     "path": "r.curves.survival",
+     "value": [
+      0.8333333333333334,
+      0.8888888888888888,
+      0.6666666666666667,
+      0.875,
+      0.5,
+      0.7777777777777777,
+      0.75,
+      0.25,
+      0.6481481481481481,
+      0,
+      0.3888888888888889,
+      0.6000000000000001,
+      0.3888888888888889,
+      0.45000000000000007,
+      0.19444444444444445,
+      0.22500000000000003,
+      0.19444444444444445,
+      0
+     ],
+     "rtol": 1e-13,
+     "atol": 0,
+     "reason": "Kaplan-Meier products and Greenwood sums of a few terms"
+    }
+   ]
+  }
+ ]
+}

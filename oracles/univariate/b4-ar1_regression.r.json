@@ -1,0 +1,153 @@
+{
+ "operation": "ar1_regression",
+ "class": "r",
+ "source": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "prais": "1.2.0"
+  },
+  "note": "prais::prais_winsten(tol = 1e-10, max_iter = 1000) and summary.prais",
+  "generator": "scripts/harvest_b4_comparators.py",
+  "upstream_generator": "cycle2_models_oracles.R",
+  "upstream_generator_sha256": "7c248e8fc57391e6c3584dc27684efb7429f07c6a03a328472f2c9ba8c4adcdc",
+  "upstream_sha256": "48913580a1a95ebcc0d2ef174217fb24bbc94178474aaf328fcefedffe6caa35"
+ },
+ "cases": [
+  {
+   "id": "prais-positive",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ar1_regression",
+     "args": {
+      "x": [
+       2.1,
+       2.9,
+       3.2,
+       4.8,
+       5.1,
+       5,
+       6.9,
+       7.4,
+       8.2,
+       8,
+       9.6,
+       10.9,
+       11.2,
+       12.5
+      ],
+      "y": [
+       5,
+       5.9,
+       6.8,
+       8.9,
+       9.6,
+       9,
+       11.8,
+       13.1,
+       13.9,
+       13.2,
+       15.8,
+       18,
+       18.1,
+       20.2
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      1.9145426501068115,
+      1.4567948961369974
+     ],
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "both iterate rho to a change below 1e-10"
+    },
+    {
+     "path": "r.standard_errors",
+     "value": [
+      0.11615399881916688,
+      0.015257343342061079
+     ],
+     "rtol": 1e-08,
+     "atol": 0,
+     "reason": "both iterate rho to a change below 1e-10"
+    },
+    {
+     "path": "r.rho",
+     "value": -0.27379879684088987,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "both iterate rho to a change below 1e-10"
+    }
+   ]
+  },
+  {
+   "id": "prais-negative",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ar1_regression",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "y": [
+       1.4,
+       1.9,
+       3.6,
+       3.5,
+       5.6,
+       5.4,
+       7.7,
+       7.3,
+       9.8,
+       9.6
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.13602795748743102,
+      0.9914124511780767
+     ],
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "both iterate rho to a change below 1e-10"
+    },
+    {
+     "path": "r.standard_errors",
+     "value": [
+      0.0685592510761539,
+      0.011281623770949675
+     ],
+     "rtol": 1e-08,
+     "atol": 0,
+     "reason": "both iterate rho to a change below 1e-10"
+    },
+    {
+     "path": "r.rho",
+     "value": -0.9814333742673829,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "both iterate rho to a change below 1e-10"
+    }
+   ]
+  }
+ ]
+}

@@ -20,6 +20,24 @@ def quiet():
         yield
 
 
+def test_pam_table_intake_and_tied_medoid_memberships():
+    table = pk.measurements([[0], [0], [3], [6]], samples=list("abcd"))
+    distance = pk.distance(table, "euclidean")
+    for k in (1, 2, 4):
+        fit = pk.kmedoids(table, k, metric="euclidean")
+        direct = pk.kmedoids(distance, k)
+        np.testing.assert_array_equal(fit.membership.values, direct.membership.values)
+        assert fit.medoids == direct.medoids
+        assert fit.mean_dissimilarity == np.mean(fit.membership["distance"])
+        assert fit.objective == np.sum(fit.membership["distance"])
+        assert fit.membership["cluster"][list(fit.medoid_indices)].tolist() == list(range(1, k + 1))
+    assert np.all(fit.silhouette["width"] == 0)
+    for x, metric, code in ((table, None, "missing_metric"), (distance, "euclidean", "invalid_option")):
+        with pytest.raises(pk.PalaeoError) as caught:
+            pk.kmedoids(x, 2, metric=metric)
+        assert caught.value.code == code
+
+
 def test_hclust_cut_extremes_and_leaf_order():
     d = pk.distance(COUNTS, "bray_curtis")
     one, every = pk.hclust(d, "complete", k=1), pk.hclust(d, "complete", k=9)

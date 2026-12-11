@@ -1,6 +1,6 @@
-"""Geometric morphometrics: 2-D landmark and outline containers, Procrustes superimposition, elliptic Fourier analysis.
+"""Geometric morphometrics: landmark and outline containers, Procrustes superimposition, elliptic Fourier analysis.
 
-`landmarks` holds specimens x landmarks x 2 coordinates; `outlines` holds closed 2-D outlines, each an
+`landmarks` holds specimens x landmarks x 2 or 3 coordinates; `outlines` holds closed 2-D outlines, each an
 m x 2 array (outlines may have different numbers of points). Both are immutable, validated at intake,
 hashable and recorded like the core containers.
 """
@@ -11,7 +11,7 @@ from typing import Literal
 import numpy as np
 
 from ._data import Container, Measurements, is_frame, labels, metadata_columns
-from ._errors import Diagnostic, PalaeoError, option
+from ._errors import Diagnostic, PalaeoError, guard_bytes, option
 from ._ordination import axis_table
 from ._registry import operation
 from ._result import FrozenDict, Result, Table, freeze, reject_masked
@@ -26,7 +26,7 @@ NORMALISATIONS = ("none", "size", "kuhl_giardina")
 def _rebuild_shape(cls, state):
     values = np.asarray(state["values"], dtype=np.float64)
     if cls is Landmarks:
-        values = values.reshape(len(state["samples"]), len(state["columns"]), 2)
+        values = values.reshape(len(state["samples"]), len(state["columns"]), state["attrs"].get("dimensions", 2))
     else:
         values = values.reshape(-1, 2)
     return cls(values, state["samples"], state["columns"], None, state["metadata"], state["attrs"], state["warnings"])
@@ -79,17 +79,23 @@ class _ShapeContainer(Container):
 
 
 class Landmarks(_ShapeContainer):
-    """2-D landmark configurations: `values` is specimens x landmarks x 2 (x, y)."""
+    """Specimens by named landmarks by Cartesian coordinates (x, y or x, y, z)."""
 
     __slots__ = ()
     kind = "landmarks"
     column_role = "landmark"
 
     def _validate_geometry(self, coords):
-        if coords.shape != (len(self.samples), len(self.columns), 2):
-            raise PalaeoError("invalid_landmarks", "Expected one (x, y) pair per specimen and landmark")
-        if len(self.columns) < 3:
-            raise PalaeoError("too_few_landmarks", "At least three landmarks are needed to define a 2-D shape")
+        if (coords.ndim != 3 or coords.shape[:2] != (len(self.samples), len(self.columns))
+                or coords.shape[2] not in (2, 3)):
+            raise PalaeoError("invalid_landmarks", "Expected two or three coordinates per specimen and landmark")
+        d = coords.shape[2]
+        if "dimensions" in self.attrs and (type(self.attrs["dimensions"]) is not int or self.attrs["dimensions"] != d):
+            raise PalaeoError("invalid_landmarks", "Landmark dimensions must agree with the coordinate tensor")
+        if d == 3 and "dimensions" not in self.attrs:
+            object.__setattr__(self, "attrs", FrozenDict({**self.attrs, "dimensions": d}))
+        if len(self.columns) <= d:
+            raise PalaeoError("too_few_landmarks", f"A {d}-D shape needs at least {d + 1} landmarks")
         warnings = []
         centred = coords - coords.mean(axis=1, keepdims=True)
         for i in range(len(self.samples)):
@@ -97,6 +103,9 @@ class Landmarks(_ShapeContainer):
             if singular[0] <= 1e-12 * max(1.0, float(np.abs(coords[i]).max())):
                 raise PalaeoError("degenerate_configuration", "All landmarks of a specimen coincide (zero centroid size)",
                                   specimen=self.samples[i])
+            if d == 3 and singular[2] <= 1e-10 * singular[0]:
+                code = "collinear_configuration" if singular[1] <= 1e-10 * singular[0] else "coplanar_configuration"
+                raise PalaeoError(code, "A 3-D configuration must span three dimensions", specimen=self.samples[i])
             if singular[1] <= 1e-10 * singular[0]:
                 warnings.append({"code": "collinear_configuration",
                                  "message": f"Specimen {self.samples[i]!r} has collinear landmarks; its shape is degenerate (a line)",
@@ -104,17 +113,43 @@ class Landmarks(_ShapeContainer):
         return warnings
 
     @property
+    def dimensions(self):
+        """Number of coordinate axes. Historical planar containers omit this attribute on disk."""
+        return self.attrs.get("dimensions", 2)
+
+    @property
+    def coordinate_names(self):
+        return tuple(f"{axis}_{name}" for name in self.columns for axis in ("x", "y", "z")[:self.dimensions])
+
+    @property
     def coordinates(self):
         return self.values
 
+    @property
+    def centroid_sizes(self):
+        """Per-specimen square root of the sum of squared distances from its centroid."""
+        centred = self.values - self.values.mean(axis=1, keepdims=True)
+        return Table({"centroid_size": np.linalg.norm(centred, axis=(1, 2))}, index=self.samples, index_name="specimen")
+
+    def inter_landmark_distances(self):
+        """Euclidean distances for all unordered pairs, with specimen and both landmark labels."""
+        n, k, d = self.values.shape
+        pairs = k * (k - 1) // 2
+        guard_bytes(n * pairs * 8 * (2 * d + 8), "inter-landmark distance table")
+        left, right = np.triu_indices(k, 1)
+        names = np.asarray(self.columns, dtype=object)
+        distance = np.linalg.norm(self.values[:, left] - self.values[:, right], axis=2)
+        return Table({"specimen": np.repeat(np.asarray(self.samples, dtype=object), pairs),
+                      "landmark_a": np.tile(names[left], n), "landmark_b": np.tile(names[right], n),
+                      "distance": distance.ravel()})
+
     def to_table(self):
-        """Specimens by x1 y1 x2 y2 ... (PAST's row layout)."""
+        """One row per specimen, with adjacent x/y or x/y/z coordinates for each landmark."""
         flat = self.values.reshape(len(self.samples), -1)
-        names = [f"{axis}_{name}" for name in self.columns for axis in ("x", "y")]
-        return Table({name: flat[:, j] for j, name in enumerate(names)}, index=self.samples, index_name="specimen")
+        return Table({name: flat[:, j] for j, name in enumerate(self.coordinate_names)}, index=self.samples, index_name="specimen")
 
     def summary(self):
-        lines = [f"landmarks: {len(self.samples)} specimens x {len(self.columns)} landmarks (2-D)"
+        lines = [f"landmarks: {len(self.samples)} specimens x {len(self.columns)} landmarks ({self.dimensions}-D)"
                  + ("" if self.record is None else f"  [{self.record.operation}]")]
         if self.metadata is not None:
             lines.append(f"  metadata: {', '.join(self.metadata)}")
@@ -257,23 +292,27 @@ def _table_parts(x):
     return None, None, None
 
 
-@operation(domain="morphometrics", summary="Declare 2-D landmark configurations (specimens x landmarks x 2, or PAST's x1 y1 x2 y2 rows)",
+@operation(domain="morphometrics", summary="Declare 2-D or 3-D landmark configurations from tensors or flat specimen rows",
            keywords=("landmarks", "geometric morphometrics", "configuration", "shape", "coordinates", "digitised",
                      "procrustes", "tps"))
-def landmarks(x, specimens=None, landmark_names=None, *, metadata=None):
-    """Declare 2-D landmark coordinates.
+def landmarks(x, specimens=None, landmark_names=None, *, metadata=None, dimensions: int | None = None):
+    """Declare 2-D or 3-D landmark coordinates.
 
-    Accepts an (n, k, 2) array (specimens, landmarks, x/y), or a 2-D table with one specimen per row in
-    PAST's layout x1 y1 x2 y2 ... (an array, a DataFrame, or a `measurements` table, whose sample labels
-    become the specimen labels). Coordinates must be finite; at least three landmarks are needed and no
-    specimen may have all landmarks coincident. Collinear configurations are accepted with a warning.
+    Tensors carry their dimension in their last axis. Flat specimen rows contain x1 y1 x2 y2 ...
+    by default. Supply `dimensions=3` for x1 y1 z1 x2 y2 z2 ... rows. Arrays, DataFrames and
+    measurements tables are accepted. A planar specimen needs three finite landmarks and positive
+    centroid size. A spatial specimen needs four or more landmarks spanning three dimensions.
 
     >>> import palaeokit as pk
     >>> lm = pk.landmarks([[0, 0, 1, 0, 0, 1], [0, 0, 2, 0, 0, 2.1]])
     >>> lm.values.shape, lm.specimens
     ((2, 3, 2), ('1', '2'))
     """
+    if dimensions is not None and (type(dimensions) is not int or dimensions not in (2, 3)):
+        raise PalaeoError("invalid_landmarks", "dimensions must be 2 or 3")
     if isinstance(x, Landmarks):
+        if dimensions is not None and dimensions != x.dimensions:
+            raise PalaeoError("invalid_landmarks", "dimensions disagrees with the landmark container")
         return x._with(record=None)
     block, rows, _ = _table_parts(x)
     if block is not None:
@@ -284,22 +323,21 @@ def landmarks(x, specimens=None, landmark_names=None, *, metadata=None):
     else:
         array = _numeric_array(x, "Landmark coordinates")
     if array.ndim == 3:
-        if array.shape[2] != 2:
-            raise PalaeoError("invalid_landmarks", "Landmarks must be two-dimensional (x, y); 3-D landmarks are not supported",
+        if array.shape[2] not in (2, 3) or dimensions is not None and dimensions != array.shape[2]:
+            raise PalaeoError("invalid_landmarks", "A landmark tensor needs two or three coordinates matching dimensions",
                               shape=list(array.shape))
         coords = array
     elif array.ndim == 2:
-        if array.shape[1] % 2:
-            raise PalaeoError("invalid_landmarks", "A specimens-by-coordinates table needs an even number of columns "
-                              "(x1 y1 x2 y2 ...)", columns=int(array.shape[1]))
-        coords = array.reshape(array.shape[0], -1, 2)
+        d = 2 if dimensions is None else dimensions
+        if array.shape[1] % d:
+            raise PalaeoError("invalid_landmarks", f"Flat rows must contain a multiple of {d} coordinates",
+                              columns=int(array.shape[1]))
+        coords = array.reshape(array.shape[0], array.shape[1] // d, d)
     else:
-        raise PalaeoError("invalid_landmarks", "Pass an (n, k, 2) array or a specimens x 2k table", shape=list(array.shape))
+        raise PalaeoError("invalid_landmarks", "Pass an (n, k, d) tensor or a specimens x (d*k) table", shape=list(array.shape))
     n, k = coords.shape[:2]
     if n < 1:
         raise PalaeoError("insufficient_specimens", "At least one specimen is required")
-    if k < 3:
-        raise PalaeoError("too_few_landmarks", "At least three landmarks are needed to define a 2-D shape", landmarks=k)
     ids = labels(specimens if specimens is not None else rows if rows is not None else [str(i + 1) for i in range(n)], "specimen")
     names = labels(landmark_names if landmark_names is not None else [f"L{j + 1}" for j in range(k)], "landmark")
     if len(ids) != n or len(names) != k:
@@ -445,7 +483,7 @@ def rotate_onto(z, target, reflection):
     return z @ (u @ vt)
 
 
-@operation(domain="morphometrics", summary="Generalised Procrustes analysis of 2-D landmarks with tangent-space PCA",
+@operation(domain="morphometrics", summary="Generalised Procrustes analysis of 2-D or 3-D landmarks with tangent-space PCA",
            keywords=("procrustes", "gpa", "superimposition", "geometric morphometrics", "landmarks", "consensus",
                      "centroid size", "shape", "tangent", "pca", "relative warps"),
            conventions=("partial generalised Procrustes superimposition: centre, scale each specimen to unit centroid size, "
@@ -457,16 +495,19 @@ def rotate_onto(z, target, reflection):
                         "tangent coordinates X(I - m m') projected at the consensus m (PAST manual); PCA of the centred tangent "
                         "coordinates with N - 1 divisor, eigenvector signs fixed so the largest loading is positive",
                         "overall orientation follows the first specimen; compare aligned sets by distances or Gram matrices"),
-           variants=("reflection",), plot="morphometrics:procrustes_plot")
-def procrustes(x, *, reflection: bool = False, tolerance: float = 1e-10, max_iterations: int = 1000):
-    """Generalised Procrustes analysis (GPA) of 2-D landmark configurations, with tangent-space PCA.
+           variants=("reflection", "scaling"), plot="morphometrics:procrustes_plot")
+def procrustes(x, *, reflection: bool = False, tolerance: float = 1e-10, max_iterations: int = 1000,
+               scaling: Literal["partial", "full"] = "partial"):
+    """Generalised Procrustes analysis (GPA) of 2-D or 3-D landmark configurations, with tangent-space PCA.
 
     Removes location, size (each specimen scaled to unit centroid size) and orientation, then summarises
     shape variation by principal components of the tangent-space coordinates. Accepts a `landmarks`
-    container or anything `landmarks()` accepts. Needs at least two specimens.
+    container or anything `landmarks()` accepts. Needs at least two specimens. Full GPA additionally
+    fits the least-squares dilation of each unit specimen onto the unit consensus. Its residual
+    distance is sin(rho), while the tangent PCA uses unit preshapes for both scaling conventions.
 
-    Fields: `aligned` (n x k x 2 Procrustes coordinates, unit centroid size), `coordinates` (the same as
-    a specimens by x/y table), `consensus` (k x 2, unit size), `centroid_sizes`, `distances`
+    Fields: `aligned` (n x k x d Procrustes coordinates, unit centroid size), `coordinates` (the same as
+    a specimens by coordinates table), `consensus` (k x d, unit size), `centroid_sizes`, `distances`
     (procrustes_distance and rho to the consensus), `tangent` (table), `scores` (PC axes), `eigenvalues`,
     `explained` (proportion of tangent-space variance), `loadings`, `iterations`, `converged`.
 
@@ -477,6 +518,7 @@ def procrustes(x, *, reflection: bool = False, tolerance: float = 1e-10, max_ite
     >>> round(float(r.distances["procrustes_distance"][0]), 6) == round(float(r.distances["procrustes_distance"][1]), 6)
     True
     """
+    option(scaling, ("partial", "full"), "scaling")
     if not isinstance(reflection, bool):
         raise PalaeoError("invalid_option", "reflection must be True or False")
     if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not 0 < tolerance < 1:
@@ -495,6 +537,8 @@ def procrustes(x, *, reflection: bool = False, tolerance: float = 1e-10, max_ite
     converged, iterations = False, 0
     for iterations in range(1, max_iterations + 1):
         aligned = np.stack([rotate_onto(z, consensus, reflection) for z in unit])
+        if scaling == "full":
+            aligned *= np.maximum(0, np.sum(aligned * consensus, axis=(1, 2)))[:, None, None]
         mean = aligned.mean(axis=0)
         norm = float(np.sqrt((mean**2).sum()))
         if norm <= 1e-12:
@@ -511,6 +555,12 @@ def procrustes(x, *, reflection: bool = False, tolerance: float = 1e-10, max_ite
     flat = aligned.reshape(n, -1)
     m = consensus.reshape(-1)
     tangent = flat - np.outer(flat @ m, m)
+    fitted_scales = np.ones(n)
+    if scaling == "full":
+        fitted_scales = np.maximum(0, flat @ m)
+        aligned = aligned * fitted_scales[:, None, None]
+        distance = np.linalg.norm(aligned - consensus, axis=(1, 2))
+        flat = aligned.reshape(n, -1)
     centred_tangent = tangent - tangent.mean(axis=0)
     _, singular, vt = np.linalg.svd(centred_tangent, full_matrices=False)
     eigenvalues = singular**2 / (n - 1)
@@ -520,7 +570,7 @@ def procrustes(x, *, reflection: bool = False, tolerance: float = 1e-10, max_ite
     loadings = loadings * np.where(signs == 0, 1, signs)
     scores = centred_tangent @ loadings
     total = float(eigenvalues[keep].sum())
-    coordinate_names = [f"{axis}_{name}" for name in table.columns for axis in ("x", "y")]
+    coordinate_names = table.coordinate_names
     warnings = list(table.warnings)
     if not converged:
         warnings.append({"code": "not_converged",
@@ -537,6 +587,7 @@ def procrustes(x, *, reflection: bool = False, tolerance: float = 1e-10, max_ite
         diagnostics.append({"code": "no_shape_variation", "message": "All specimens have the same shape"})
     return Result("procrustes", {
         "aligned": aligned, "consensus": consensus, "landmarks": table.columns, "specimens": table.samples,
+        "scaling": scaling, "scale_factors": fitted_scales,
         "coordinates": Table({name: flat[:, j] for j, name in enumerate(coordinate_names)}, index=table.samples,
                              index_name="specimen"),
         "centroid_sizes": Table({"centroid_size": sizes}, index=table.samples, index_name="specimen"),

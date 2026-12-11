@@ -1,0 +1,127 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle2_ordination_phylo_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "stats": "4.6.2",
+      "vegan": "2.7.6"
+    },
+    "note": "vegan passive weighted-average and linear-combination projections of unseen responses and explanatory rows."
+  },
+  "cases": [
+    {
+      "id": "vegan-cca-passive",
+      "steps": [
+        {
+          "id": "a",
+          "op": "counts",
+          "args": {
+            "x": [
+              [11, 2, 0, 0, 1, 4],
+              [9, 3, 2, 0, 0, 4],
+              [7, 4, 6, 2, 0, 1],
+              [4, 8, 5, 3, 1, 0],
+              [2, 4, 9, 5, 2, 1],
+              [0, 5, 5, 7, 6, 3],
+              [1, 2, 3, 5, 9, 6],
+              [1, 0, 2, 1, 7, 9],
+              [0, 1, 0, 2, 8, 6],
+              [2, 0, 0, 4, 3, 7],
+              [2, 1, 1, 6, 2, 7],
+              [4, 0, 3, 7, 3, 2]
+            ],
+            "samples": ["site1", "site2", "site3", "site4", "site5", "site6", "site7", "site8", "site9", "site10", "site11", "site12"],
+            "taxa": ["taxon1", "taxon2", "taxon3", "taxon4", "taxon5", "taxon6"]
+          }
+        },
+        {
+          "id": "e",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [1, 1],
+              [2, 2],
+              [3, 2],
+              [4, 1],
+              [5, 3],
+              [6, 5],
+              [7, 2],
+              [8, 3],
+              [9, 4],
+              [10, 5],
+              [11, 2],
+              [12, 3]
+            ],
+            "samples": ["site1", "site2", "site3", "site4", "site5", "site6", "site7", "site8", "site9", "site10", "site11", "site12"],
+            "variables": ["depth", "temp"]
+          }
+        },
+        {
+          "id": "u",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 3, 1, 1, 2, 5],
+              [3, 5, 10, 6, 3, 2],
+              [2, 1, 3, 2, 8, 10]
+            ],
+            "samples": ["q1", "q2", "q3"],
+            "taxa": ["taxon1", "taxon2", "taxon3", "taxon4", "taxon5", "taxon6"]
+          }
+        },
+        {
+          "id": "f",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [1.5, 1.5],
+              [5.5, 3.5],
+              [8.5, 3.5]
+            ],
+            "samples": ["q1", "q2", "q3"],
+            "variables": ["depth", "temp"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "cca",
+          "args": {
+            "x": "@a",
+            "env": "@e",
+            "passive": "@u",
+            "passive_env": "@f"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.passive_scores",
+          "value": [
+            [-1.3091851727143784, -5.0859132626870833],
+            [-0.32542296812283372, 4.0006334736865945],
+            [0.84663441562160968, 0.39786045276210935]
+          ],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 1e-10,
+          "reason": "Independent axes from QR/SVD, up to sign",
+          "compare": "column_sign"
+        },
+        {
+          "path": "z.passive_lc_scores",
+          "value": [
+            [-1.5161600920711114, 0.14067857856578722],
+            [-0.031355834386152602, 0.84021826869973848],
+            [0.69561669739637522, 0.12180220530715732]
+          ],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 1e-10,
+          "reason": "Independent axes from QR/SVD, up to sign",
+          "compare": "column_sign"
+        }
+      ]
+    }
+  ],
+  "operation": "cca"
+}

@@ -1,0 +1,1491 @@
+{
+ "class": "r",
+ "operation": "pgls",
+ "source": {
+  "generator": "references/r/b4-geometry/cycle2_phylo_oracles.R",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "ape": "5.8.1",
+   "nlme": "3.1.171",
+   "caper": "1.0.4",
+   "phylolm": "2.6.5",
+   "phytools": "2.5.2",
+   "stats": "4.6.2"
+  },
+  "note": "caper, nlme and phylolm fits on the recorded tip IDs. The 21 likelihood ordinates select every fifth point of the 101-point nlme / phytools grid.",
+  "upstream_file": "phylogenetics/pgls.r.json",
+  "upstream_sha256": "8f445f9ce0830d9e822245fdf5199130eded82dde70db0bea13ca6f3f09cef4f",
+  "adapter": "scripts/harvest_b4_geometry.py",
+  "generator_sha256": "33cd6f31074c601c06bd01c5e288ab994a7bdefaadf1be5f621104d19e8cddc0"
+ },
+ "cases": [
+  {
+   "id": "phylolm-bm-u12",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "(((((E:0.02,I:0.02):0.03,F:0.05):0.03,D:0.08):0.73,((H:0.07,A:0.07):0.13,G:0.2):0.61):0.01,((((K:0.12,C:0.12):0.01,B:0.13):0.14,L:0.27):0.33,J:0.6):0.22);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        -1.841,
+        -2.085,
+        -0.628,
+        -0.548,
+        -0.022,
+        0.172,
+        0.127,
+        0.155,
+        -0.815,
+        -0.113,
+        -0.65,
+        -1.106
+       ],
+       "y": [
+        -1.085,
+        -2.637,
+        -1.038,
+        -1.21,
+        -0.721,
+        0.605,
+        0.233,
+        -0.374,
+        0.396,
+        0.101,
+        -0.116,
+        -0.963
+       ]
+      },
+      "samples": [
+       "J",
+       "L",
+       "B",
+       "C",
+       "K",
+       "G",
+       "A",
+       "H",
+       "D",
+       "F",
+       "I",
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.intercept",
+     "value": 0.19064179283662025,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 0.9975664450165423,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.630014927245846,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.2725537652467976,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 3.66007214801544,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.0043885611956081955,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 1.6970494914040042,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -11.228635102141233,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "nlme-gls-pagel-varfixed-lambda0.5-t8",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A:1,B:1):1.5,C:2.5):0.7,(D:0.9,E:0.9):2.3):0.4,((F:1.2,G:1.2):0.6,H:1.8):1.4);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": 0.5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.intercept",
+     "value": 0.5944411323797643,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 1.2118376421369865,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.2685781053374447,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.13371467113453467,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 9.062862226372433,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.00010121918003454742,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.03533078355471002,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -1.5187979301852126,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "caper-pgls-lambda0-t8",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A:1,B:1):1.5,C:2.5):0.7,(D:0.9,E:0.9):2.3):0.4,((F:1.2,G:1.2):0.6,H:1.8):1.4);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": 0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.intercept",
+     "value": 0.5335547967019374,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 1.2529901978130855,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.2142676981670414,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.1118695782179743,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 11.200455188734814,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 3.0241096954153335e-05,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.029324693591553236,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -1.0305394713616467,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "nlme-ml-lambda-profiles-u12",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "(((((E:0.02,I:0.02):0.03,F:0.05):0.03,D:0.08):0.73,((H:0.07,A:0.07):0.13,G:0.2):0.61):0.01,((((K:0.12,C:0.12):0.01,B:0.13):0.14,L:0.27):0.33,J:0.6):0.22);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        -1.841,
+        -2.085,
+        -0.628,
+        -0.548,
+        -0.022,
+        0.172,
+        0.127,
+        0.155,
+        -0.815,
+        -0.113,
+        -0.65,
+        -1.106
+       ],
+       "y": [
+        -1.085,
+        -2.637,
+        -1.038,
+        -1.21,
+        -0.721,
+        0.605,
+        0.233,
+        -0.374,
+        0.396,
+        0.101,
+        -0.116,
+        -0.963
+       ]
+      },
+      "samples": [
+       "J",
+       "L",
+       "B",
+       "C",
+       "K",
+       "G",
+       "A",
+       "H",
+       "D",
+       "F",
+       "I",
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": "ml"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.lambda_",
+     "value": 0.6079270868896645,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "location of a smooth maximum: both optimisers stop within about sqrt(machine epsilon) in lambda"
+    },
+    {
+     "path": "r.intercept",
+     "value": -0.0031156212781449978,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.slope",
+     "value": 0.8353596818640467,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.32763984601477647,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.23949512314946494,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.statistic",
+     "value": 3.488002890742425,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.0058424841202783144,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.5151386182520326,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -9.135954974057665,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.lambda_estimates.x",
+     "value": 0.8888245299337639,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "location of a smooth maximum: both optimisers stop within about sqrt(machine epsilon) in lambda"
+    },
+    {
+     "path": "r.profiles.x",
+     "value": [
+      -13.177640076990407,
+      -13.101610122092708,
+      -13.033215558840102,
+      -12.970614261423911,
+      -12.91229149358114,
+      -12.856989168573637,
+      -12.803645556852437,
+      -12.751347314846853,
+      -12.699293201390567,
+      -12.64676912961042,
+      -12.593136010855929,
+      -12.537835505361656,
+      -12.480426124865598,
+      -12.42067791808951,
+      -12.358790734249606,
+      -12.295894374734893,
+      -12.235252312901707,
+      -12.18544866764088,
+      -12.170296004782305,
+      -12.270302761523531,
+      -13.012157112369032
+     ],
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.lambda_estimates.y",
+     "value": 0.6741988608774597,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "location of a smooth maximum: both optimisers stop within about sqrt(machine epsilon) in lambda"
+    },
+    {
+     "path": "r.profiles.y",
+     "value": [
+      -15.299083545470108,
+      -15.044683683538128,
+      -14.831883297219811,
+      -14.652535216803734,
+      -14.500708848005349,
+      -14.371969120306158,
+      -14.262936783258674,
+      -14.171011481073993,
+      -14.094196492279067,
+      -14.030993676474058,
+      -13.980355024494006,
+      -13.941691439318582,
+      -13.914956427738105,
+      -13.900851718206383,
+      -13.901264728877265,
+      -13.920203415252804,
+      -13.965934050497388,
+      -14.056496035816867,
+      -14.236979920178715,
+      -14.655751857086916,
+      -16.328547808695866
+     ],
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.lambda_estimates.joint",
+     "value": 0.730277152200657,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "location of a smooth maximum: both optimisers stop within about sqrt(machine epsilon) in lambda"
+    },
+    {
+     "path": "r.profiles.joint",
+     "value": [
+      -23.828604984540988,
+      -23.461357440409515,
+      -23.150902359725887,
+      -22.88521155074454,
+      -22.655624144513393,
+      -22.455764158634437,
+      -22.28087524803587,
+      -22.127402315997266,
+      -21.992729990923532,
+      -21.875030789805052,
+      -21.773202069126455,
+      -21.686891672654376,
+      -21.616636178455387,
+      -21.5641749339223,
+      -21.533083600668874,
+      -21.530061846795352,
+      -21.567726148303443,
+      -21.67139728753046,
+      -21.89890876502671,
+      -22.42060836362524,
+      -24.240792214510254
+     ],
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.lambda_estimates.residual",
+     "value": 0.6079270868896645,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "location of a smooth maximum: both optimisers stop within about sqrt(machine epsilon) in lambda"
+    },
+    {
+     "path": "r.profiles.residual",
+     "value": [
+      -10.650964907550584,
+      -10.359747318316803,
+      -10.117686800885785,
+      -9.914597289320625,
+      -9.743332650932242,
+      -9.598774990060793,
+      -9.477229691183426,
+      -9.376055001150412,
+      -9.293436789532958,
+      -9.228261660194633,
+      -9.180066058270524,
+      -9.149056167292722,
+      -9.136210053589787,
+      -9.14349701583279,
+      -9.174292866419268,
+      -9.23416747206046,
+      -9.332473835401736,
+      -9.48594861988958,
+      -9.728612760244406,
+      -10.150305602101703,
+      -11.228635102141237
+     ],
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "caper-ml-lambda-n12",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((E:0.02,J:0.02):0,(B:0.01,A:0.01):0.01):1.04,(D:0.75,(I:0.07,L:0.07):0.69):0.31):0.03,((C:0.07,(H:0.02,G:0.02):0.05):0.26,(K:0.15,F:0.15):0.18):0.76);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.174,
+        1.855,
+        1.64,
+        2.594,
+        0.725,
+        0.818,
+        0.394,
+        -1.313,
+        0.913,
+        0.996,
+        -0.715,
+        1.213
+       ],
+       "y": [
+        -0.028,
+        0.185,
+        1.334,
+        1.948,
+        0.943,
+        -0.456,
+        -0.407,
+        -1.453,
+        0.759,
+        0.474,
+        0.139,
+        1.347
+       ]
+      },
+      "samples": [
+       "F",
+       "K",
+       "G",
+       "H",
+       "C",
+       "L",
+       "I",
+       "D",
+       "A",
+       "B",
+       "J",
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": "ml"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.lambda_",
+     "value": 0.9162442192781085,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "location of a smooth maximum: both optimisers stop within about sqrt(machine epsilon) in lambda"
+    },
+    {
+     "path": "r.intercept",
+     "value": -0.2281918228252124,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.slope",
+     "value": 0.5055974394490934,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.44096264062087265,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.13094533567494282,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.statistic",
+     "value": 3.8611336313970175,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.0031544164490684423,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.6754078387415414,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -8.17195297871759,
+     "rtol": 1e-06,
+     "atol": 1e-09,
+     "reason": "coefficients at an optimised lambda known to about 1e-7"
+    }
+   ]
+  },
+  {
+   "id": "boundary-ml-lambda0-t8",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A:1,B:1):1.5,C:2.5):0.7,(D:0.9,E:0.9):2.3):0.4,((F:1.2,G:1.2):0.6,H:1.8):1.4);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": "ml"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.lambda_",
+     "value": 0,
+     "rtol": 0,
+     "atol": 0,
+     "reason": "the endpoint is evaluated exactly"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.5335547967019342,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 1.2529901978130866,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.21426769816704122,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.11186957821797423,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 11.200455188734832,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 3.024109695411953e-05,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.029324693591553198,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -1.0305394713616423,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "boundary-ml-lambda1-u12",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "(((((E:0.02,I:0.02):0.03,F:0.05):0.03,D:0.08):0.73,((H:0.07,A:0.07):0.13,G:0.2):0.61):0.01,((((K:0.12,C:0.12):0.01,B:0.13):0.14,L:0.27):0.33,J:0.6):0.22);"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        0.218,
+        1.512,
+        0.989,
+        1.395,
+        1.311,
+        0.733,
+        0.991,
+        0.955,
+        -0.259,
+        -0.044,
+        -0.181,
+        -0.314
+       ],
+       "y": [
+        -0.926,
+        0.67,
+        0.376,
+        0.643,
+        0.708,
+        0.511,
+        1.066,
+        1.523,
+        0.026,
+        0.254,
+        0.178,
+        0.104
+       ]
+      },
+      "samples": [
+       "J",
+       "L",
+       "B",
+       "C",
+       "K",
+       "G",
+       "A",
+       "H",
+       "D",
+       "F",
+       "I",
+       "E"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": "ml"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.lambda_",
+     "value": 1,
+     "rtol": 0,
+     "atol": 0,
+     "reason": "the endpoint is evaluated exactly"
+    },
+    {
+     "path": "r.intercept",
+     "value": -0.18318033285777144,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 0.8135975546963122,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.3568069790623473,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.32030260111456293,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 2.54009037661643,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.029358603457466173,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.4425850625484962,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -3.164552595279104,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "caper-unit-lengths-lambda0",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A,B),C),(D,E)),((F,G),H));"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": true,
+      "lambda_": 0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.intercept",
+     "value": 0.4840929808568832,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 1.2639015496809483,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.2329745706747346,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.11801855217521423,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 10.70934633907827,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 3.913418334722252e-05,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.03660697103210773,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -1.4501122834887745,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "caper-unit-lengths-lambda1",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A,B),C),(D,E)),((F,G),H));"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": true,
+      "lambda_": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.intercept",
+     "value": 0.5749466769706335,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 1.1733616692426585,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.3813413337395078,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.1645093937781873,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 7.1324903842557195,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.000382452199167993,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.06695977588871715,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -2.4295145402895586,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "caper-unit-lengths-lambda0.25",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A,B),C),(D,E)),((F,G),H));"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": true,
+      "lambda_": 0.25
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.intercept",
+     "value": 0.5065995082111985,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.slope",
+     "value": 1.2389801261479114,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_intercept",
+     "value": 0.2542657374272217,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.se_slope",
+     "value": 0.1246301100765959,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 9.94125837958782,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.p_value",
+     "value": 5.989814484763656e-05,
+     "rtol": 1e-08,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.variance",
+     "value": 0.03808475344931239,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -1.5239851693483955,
+     "rtol": 1e-09,
+     "atol": 1e-12,
+     "reason": "different linear algebra (eigendecomposition here, Cholesky or solve in R)"
+    }
+   ]
+  },
+  {
+   "id": "caper-unit-lengths-ml",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": "((((A,B),C),(D,E)),((F,G),H));"
+     }
+    },
+    {
+     "op": "measurements",
+     "id": "m",
+     "args": {
+      "x": {
+       "x": [
+        1.7,
+        0.9,
+        0.3,
+        2.9,
+        3.4,
+        2.1,
+        0.8,
+        1.2
+       ],
+       "y": [
+        2.2,
+        1.4,
+        1.1,
+        4,
+        5.1,
+        3.3,
+        1.9,
+        2
+       ]
+      },
+      "samples": [
+       "H",
+       "G",
+       "F",
+       "E",
+       "D",
+       "C",
+       "B",
+       "A"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": true,
+      "lambda_": "ml"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.lambda_",
+     "value": 0,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "location of a smooth maximum: both optimisers stop within about sqrt(machine epsilon) in lambda"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -1.4501122834887745,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "likelihood at a smooth maximum"
+    }
+   ]
+  }
+ ]
+}

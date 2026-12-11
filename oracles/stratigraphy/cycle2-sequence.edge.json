@@ -1,0 +1,128 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "domain refusals"
+ },
+ "cases": [
+  {
+   "operation": "runs_test",
+   "id": "one_category",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       2,
+       2,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "one_category"
+  },
+  {
+   "operation": "markov_chain",
+   "id": "insufficient_states",
+   "steps": [
+    {
+     "op": "markov_chain",
+     "id": "r",
+     "args": {
+      "x": [
+       "a",
+       "a"
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_states"
+  },
+  {
+   "operation": "smoothing_spline",
+   "id": "invalid_weights",
+   "steps": [
+    {
+     "op": "smoothing_spline",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "weights": [
+       1,
+       2,
+       -1,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_weights"
+  },
+  {
+   "operation": "fir_filter",
+   "id": "invalid_filter",
+   "steps": [
+    {
+     "op": "fir_filter",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "cutoff": 0.49,
+      "transition": 0.05,
+      "taps": 3
+     }
+    }
+   ],
+   "raises": "invalid_filter"
+  },
+  {
+   "operation": "smooth_series",
+   "id": "invalid_window",
+   "steps": [
+    {
+     "op": "smooth_series",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "window": 4
+     }
+    }
+   ],
+   "raises": "invalid_window"
+  },
+  {
+   "operation": "range_ci",
+   "id": "insufficient_horizons",
+   "steps": [
+    {
+     "op": "range_ci",
+     "id": "r",
+     "args": {
+      "method": "solow",
+      "occurrences": [
+       4,
+       4
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_horizons"
+  }
+ ]
+}

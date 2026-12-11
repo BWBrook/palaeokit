@@ -5,6 +5,14 @@ import numpy as np
 from ._base import axes
 
 
+def series_line(result, ax=None):
+    """Plot a transformed series in the units of its input axis."""
+    fig, ax = axes(ax)
+    ax.plot(result.positions, result.values)
+    ax.set(xlabel=result.fields.get("unit") or "Position", ylabel=result.operation)
+    return fig, ax
+
+
 def heatmap(distance, ax=None, cmap="viridis", labels=True):
     """Heat map of a dissimilarity matrix."""
     fig, ax = axes(ax, figsize=(5.0, 4.4))

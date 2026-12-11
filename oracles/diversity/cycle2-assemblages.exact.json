@@ -1,0 +1,1038 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_cycle2_assemblages.py",
+  "kind": "finite counts and closed forms",
+  "note": "Three quadrats, a three-tip taxonomic hierarchy, all 70 fixed-margin allocations and enumerated hypergeometric draws of two from four."
+ },
+ "cases": [
+  {
+   "operation": "incidence_richness",
+   "id": "three-quadrats",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "op": "incidence_richness",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.observed",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.chao2",
+     "value": 3.6666666666666665,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.jack1",
+     "value": 4.333333333333333,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.jack2",
+     "value": 5,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.bootstrap",
+     "value": 3.5925925925925926,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "she",
+   "id": "cumulative-frequencies",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "she",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.richness",
+     "value": [
+      1,
+      3
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.shannon",
+     "value": [
+      0,
+      1.0397207708399179
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.ln_e",
+     "value": [
+      0,
+      -0.05889151782819191
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "taxonomic_distinctness",
+   "id": "three-taxon-tree",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "op": "taxonomic_distinctness",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "taxonomy": {
+       "a": [
+        "G",
+        "F"
+       ],
+       "b": [
+        "G",
+        "F"
+       ],
+       "c": [
+        "H",
+        "F"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.delta",
+     "value": [
+      1.3333333333333333
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.delta_star",
+     "value": [
+      1.6
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.delta_plus",
+     "value": [
+      1.6666666666666667
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.lambda_plus",
+     "value": [
+      0.2222222222222222
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "diversity_test",
+   "id": "monospecific-hutcheson",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "diversity_test",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "hutcheson"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": -3.2139257926876414,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.df",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.variances",
+     "value": [
+      0,
+      0.03125
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "diversity_test",
+   "id": "monospecific-brower",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "diversity_test",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "brower"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 2.449489742783178,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.df",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.variances",
+     "value": [
+      0,
+      0.041666666666666664
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "diversity_test",
+   "id": "exact-fixed-margins",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "diversity_test",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "permutation",
+      "permutations": 99
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.p_value",
+     "value": 0.42857142857142855,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.permutations",
+     "value": 70,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "sad_fit",
+   "id": "geometric-exact",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        4,
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "sad_fit",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "model": "geometric"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.parameters.ratio",
+     "value": 0.5,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.expected",
+     "value": [
+      8,
+      4,
+      2,
+      1
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "sad_fit",
+   "id": "macarthur-third",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "sad_fit",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "model": "broken_stick"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.expected",
+     "value": [
+      3.6666666666666665,
+      1.6666666666666667,
+      0.6666666666666666
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "sad_fit",
+   "id": "three-octaves",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "op": "sad_fit",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "model": "lognormal"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.parameters.mean_log2",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.expected.0",
+     "value": 1.5,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "simpson",
+   "id": "unbiased-pairs",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "simpson",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "form": "unbiased"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 0.6666666666666666,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "diversity",
+   "id": "eight-alpha-indices",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "op": "diversity",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "indices": [
+       "squares",
+       "ichao1",
+       "margalef",
+       "menhinick",
+       "pielou_j",
+       "buzas_gibson",
+       "brillouin",
+       "chao_shen"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.squares",
+     "value": [
+      3.4242424242424243
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.ichao1",
+     "value": [
+      3.5041666666666664
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.margalef",
+     "value": [
+      1.1162212531024944
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.menhinick",
+     "value": [
+      1.2247448713915892
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.pielou_j",
+     "value": [
+      0.920619835714305
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.buzas_gibson",
+     "value": [
+      0.916486424665735
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.brillouin",
+     "value": [
+      0.6823907603703501
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.table.chao_shen",
+     "value": [
+      1.257316134209515
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "diversity",
+   "id": "analytical-90",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "diversity",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "indices": [
+       "shannon"
+      ],
+      "ci": 0.9,
+      "interval": "analytical"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.shannon_lower",
+     "value": [
+      0.4023753921407769
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "rarefy",
+   "id": "hill-order-1",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "rarefy",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "sizes": [
+       2
+      ],
+      "q": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.estimates.hill",
+     "value": [
+      1.5874010519681994
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.value",
+     "value": 1.5874010519681994,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "rarefy",
+   "id": "hill-order-2",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "rarefy",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "sizes": [
+       2
+      ],
+      "q": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.estimates.hill",
+     "value": [
+      1.5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.value",
+     "value": 1.5,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "rarefy",
+   "id": "coleman-unconditional",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "rarefy",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "sizes": [
+       4
+      ],
+      "unconditional": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.estimates.unconditional_variance",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "beta_diversity",
+   "id": "disjoint-gradient-wilson_shmida",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "beta_diversity",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "index": "wilson_shmida"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "beta_diversity",
+   "id": "disjoint-gradient-mourelle",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "beta_diversity",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "index": "mourelle"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "beta_diversity",
+   "id": "disjoint-gradient-harrison_1",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "beta_diversity",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "index": "harrison_1"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "hill",
+   "id": "one-taxon-bootstrap",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "op": "hill",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "q": 1,
+      "ci": 0.95,
+      "n_boot": 12,
+      "seed": 17
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.lower",
+     "value": [
+      [
+       1
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.upper",
+     "value": [
+      [
+       1
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  }
+ ]
+}

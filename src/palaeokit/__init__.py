@@ -14,7 +14,7 @@ import importlib
 
 from ._index import INDEX
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 _INFRASTRUCTURE = {
     "catalog": "_registry", "find": "_registry", "describe": "_registry",
@@ -24,6 +24,7 @@ _INFRASTRUCTURE = {
     "Result": "_result", "Table": "_result", "Record": "_result",
     "Counts": "_data", "Abundance": "_data", "Occurrences": "_data", "Measurements": "_data", "Transformed": "_data",
     "Distance": "_data", "Positions": "_data", "Landmarks": "_morphometrics", "Outlines": "_morphometrics",
+    "Tree": "_tree",
 }
 __all__ = sorted([*INDEX, *_INFRASTRUCTURE])
 

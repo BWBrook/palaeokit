@@ -62,6 +62,8 @@ def fetch(env, path):
             value = value[token]
         elif token.lstrip("-").isdigit() and not isinstance(value, (dict, pk.Result)):
             value = value[int(token)]
+        elif token == "patristic()" and isinstance(value, pk.Tree):
+            value = value.patristic()
         elif hasattr(value, token):
             value = getattr(value, token)
         else:
@@ -92,7 +94,7 @@ def check(expectation, env):
     expected = expectation.get("value")
     where = expectation["path"]
     if mode == "exact":
-        got = actual.tolist() if isinstance(actual, np.ndarray) else list(actual) if isinstance(actual, tuple) else actual
+        got = actual.tolist() if isinstance(actual, (np.ndarray, np.generic)) else list(actual) if isinstance(actual, tuple) else actual
         got = json.loads(json.dumps(got, default=lambda v: v.as_dict() if hasattr(v, "as_dict") else list(v)))
         assert got == expected, f"{where}: {got!r} != {expected!r}"
         return
@@ -104,6 +106,8 @@ def check(expectation, env):
         return
     rtol, atol = expectation["rtol"], expectation.get("atol", 0.0)
     got, want = _numeric(actual), np.asarray(expected, dtype=float)
+    if "reference_multiplier" in expectation:
+        want = want * expectation["reference_multiplier"]
     if mode == "abs":
         got, want = np.abs(got), np.abs(want)
     elif mode == "column_sign":

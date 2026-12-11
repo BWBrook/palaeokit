@@ -1,0 +1,779 @@
+{
+ "operation": "neotoma_extract",
+ "class": "exact",
+ "source": {
+  "kind": "closed forms and finite enumeration",
+  "generator": "scripts/reference_cycle2_legacy.py",
+  "note": "Hand-tabulated pollen matrices, archived depths and named chronology ages from synthetic-download.json. The supplied projection stores samples in descending depth order so both row orders are distinguishable."
+ },
+ "cases": [
+  {
+   "id": "NISP-depth-none",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "depth",
+      "positions": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "11",
+      "12",
+      "13"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       2,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "counts",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      10,
+      20,
+      30
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "NISP-source-age",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "source",
+      "positions": "age",
+      "chronology": 10
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "13",
+      "12",
+      "11"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "counts",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      30,
+      20,
+      10
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.name",
+     "value": "age",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.values",
+     "value": [
+      300,
+      200,
+      100
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.unit",
+     "value": "cal BP",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "NISP-source-depth",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "source",
+      "positions": "depth"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "13",
+      "12",
+      "11"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "counts",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      30,
+      20,
+      10
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.name",
+     "value": "depth",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.values",
+     "value": [
+      30,
+      20,
+      10
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "percent-depth-age",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "percent",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       3
+      ],
+      "row_order": "depth",
+      "positions": "age",
+      "chronology": 30
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "31",
+      "32"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       1.5,
+       62.25
+      ],
+      [
+       12,
+       0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "abundance",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      5,
+      15
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.basis",
+     "value": "quantity",
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.source_units",
+     "value": "percent",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.name",
+     "value": "age",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.values",
+     "value": [
+      50,
+      80
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.unit",
+     "value": "cal BP",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "percent-depth-depth",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "percent",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       3
+      ],
+      "row_order": "depth",
+      "positions": "depth"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "31",
+      "32"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       1.5,
+       62.25
+      ],
+      [
+       12,
+       0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "abundance",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      5,
+      15
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.basis",
+     "value": "quantity",
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.source_units",
+     "value": "percent",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.name",
+     "value": "depth",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.values",
+     "value": [
+      5,
+      15
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "percent-depth-none",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "percent",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       3
+      ],
+      "row_order": "depth",
+      "positions": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "31",
+      "32"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       1.5,
+       62.25
+      ],
+      [
+       12,
+       0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "abundance",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      5,
+      15
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.basis",
+     "value": "quantity",
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.source_units",
+     "value": "percent",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "percent-source-age",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "percent",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       3
+      ],
+      "row_order": "source",
+      "positions": "age",
+      "chronology": 30
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "32",
+      "31"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       12,
+       0
+      ],
+      [
+       1.5,
+       62.25
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "abundance",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      15,
+      5
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.basis",
+     "value": "quantity",
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.source_units",
+     "value": "percent",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.name",
+     "value": "age",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.values",
+     "value": [
+      80,
+      50
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.unit",
+     "value": "cal BP",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "percent-source-depth",
+   "steps": [
+    {
+     "id": "r",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/cycle2-legacy-monotone.json",
+       "sha256": "90ab6aa19e3b237ae0413b90535ffbb51ece5bcd9d41263840690bb9e647d557"
+      },
+      "units": "percent",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       3
+      ],
+      "row_order": "source",
+      "positions": "depth"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.samples",
+     "value": [
+      "32",
+      "31"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      [
+       12,
+       0
+      ],
+      [
+       1.5,
+       62.25
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.kind",
+     "value": "abundance",
+     "compare": "exact"
+    },
+    {
+     "path": "r.metadata.depth",
+     "value": [
+      15,
+      5
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.basis",
+     "value": "quantity",
+     "compare": "exact"
+    },
+    {
+     "path": "r.attrs.source_units",
+     "value": "percent",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.name",
+     "value": "depth",
+     "compare": "exact"
+    },
+    {
+     "path": "r.positions.values",
+     "value": [
+      15,
+      5
+     ],
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

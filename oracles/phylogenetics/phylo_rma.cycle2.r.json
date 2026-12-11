@@ -1,0 +1,130 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle2_ordination_phylo_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "stats": "4.6.2",
+      "tools": "4.6.2"
+    },
+    "note": "Weighted sums of squares and independent Cholesky whitening."
+  },
+  "cases": [
+    {
+      "evidence": "shared-definition",
+      "id": "brownian-rma FALSE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "phylo_rma",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "unit_lengths": false
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.slope",
+          "value": 1.091139157995376,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "z.intercept",
+          "value": -2.2550414263284528,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ]
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "brownian-rma TRUE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "phylo_rma",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "unit_lengths": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.slope",
+          "value": 1.091139157995376,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "z.intercept",
+          "value": -2.2550414263284528,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ]
+    }
+  ],
+  "operation": "phylo_rma"
+}

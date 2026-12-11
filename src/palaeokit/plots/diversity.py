@@ -32,10 +32,14 @@ def _curves(ax, table, x, y, spread, band, max_labels=12):
 
 
 def rarefaction(result, ax=None, band=True):
-    """Expected richness against subsample size for each sample, with a +/- 1 conditional SD band."""
+    """Plot rarefied richness or the selected Hill diversity by subsample size."""
     fig, ax = axes(ax)
-    _curves(ax, result.estimates, "size", "expected_richness", "conditional_sd", band)
-    tidy(ax, "Specimens drawn (m)", "Expected richness E[S_m]", "Individual rarefaction (band: +/- 1 conditional SD)")
+    if "q" in result and result.q in (1, 2):
+        _curves(ax, result.estimates, "size", "hill", None, False)
+        tidy(ax, "Specimens drawn (m)", f"Effective number of taxa (q = {result.q})", "Hill diversity rarefaction")
+    else:
+        _curves(ax, result.estimates, "size", "expected_richness", "conditional_sd", band)
+        tidy(ax, "Specimens drawn (m)", "Expected richness E[S_m]", "Individual rarefaction (band: +/- 1 conditional SD)")
     return fig, ax
 
 
@@ -89,6 +93,42 @@ def hill_profile(result, ax=None):
 def beta(result, ax=None, cmap="viridis", labels=True):
     """Heat map of the pairwise beta-diversity matrix."""
     from .data import heatmap
+    if "value" in result.fields:
+        fig, ax = axes(ax)
+        ax.bar([result.index],[result.value])
+        tidy(ax,ylabel="Gradient beta diversity")
+        return fig, ax
     fig, ax = heatmap(result.pairwise, ax=ax, cmap=cmap, labels=labels)
     ax.set_title(f"{result.index} (global Whittaker {result.global_whittaker:.3g})", loc="left", fontsize=10)
+    return fig, ax
+
+
+def she(result, ax=None):
+    fig, ax = axes(ax)
+    t = result.table
+    for field, label in (("ln_s","ln S"),("shannon","H"),("ln_e","ln E")):
+        ax.plot(np.arange(1,len(t)+1),t[field],label=label)
+    ax.legend()
+    tidy(ax,"Accumulated samples","Diversity")
+    return fig, ax
+
+
+def distinctness(result, ax=None):
+    fig, ax = axes(ax)
+    t = result.table
+    ax.scatter(t["richness"],t["delta_plus"])
+    if "delta_plus_lower" in t.columns:
+        ax.vlines(t["richness"],t["delta_plus_lower"],t["delta_plus_upper"])
+    tidy(ax,"Observed richness","Average taxonomic distinctness")
+    return fig, ax
+
+
+def sad(result, ax=None):
+    fig, ax = axes(ax)
+    t = result.table
+    x = np.arange(1,len(t)+1)
+    ax.scatter(x,t["observed"],label="Observed")
+    ax.plot(x,t["expected"],label=result.model)
+    ax.legend()
+    tidy(ax,t.index_name,"Abundance" if t.index_name=="rank" else "Species")
     return fig, ax

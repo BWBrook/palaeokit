@@ -15,7 +15,7 @@ from typing import Literal
 import numpy as np
 
 from ._data import Container, group_labels, vector
-from ._errors import LIMITS, PalaeoError, option
+from ._errors import LIMITS, PalaeoError, guard_bytes, option
 from ._registry import operation, used_seed
 from ._result import Result, Table
 
@@ -135,7 +135,8 @@ def _common_fields(n, unit, axial, values):
                         "sqrt(-2 ln Rbar) (as R circular's sd.circular)", "kappa: " + KAPPA_ESTIMATOR, "confidence interval: " + CI_METHOD),
            variants=("unit", "axial"), plot="morphometrics:rose")
 def circular_summary(angles, *, unit: Literal["degrees", "radians"] = "degrees", axial: bool = False,
-                     confidence: float = 0.95):
+                     confidence: float = 0.95, kde_kappa: float | None = None, bins: int | None = None,
+                     bootstrap: int = 0, seed: int | None = None):
     """Descriptive statistics of directions or axial orientations.
 
     Returns `mean_direction` (NaN, with a warning, when the resultant is zero), `mean_resultant_length`
@@ -148,7 +149,9 @@ def circular_summary(angles, *, unit: Literal["degrees", "radians"] = "degrees",
 
     With `axial=True` (undirected orientations such as hinge lines or fault strikes) the angles are
     doubled; `mean_resultant_length`, `circular_variance` and `kappa` describe the doubled angles, and the
-    mean, spread and interval are halved back to axis units.
+    mean, spread and interval are halved back to axis units. Supply von Mises kernel concentration
+    `kde_kappa` for a density per input angle unit, `bins` for an equal-angle Pearson uniformity test,
+    or `bootstrap` to estimate a percentile CI from angular differences around the observed mean.
 
     >>> import palaeokit as pk
     >>> r = pk.circular_summary([10, 20, 30, 340, 350])
@@ -192,8 +195,49 @@ def circular_summary(angles, *, unit: Literal["degrees", "radians"] = "degrees",
         diagnostics.append({"code": "small_sample",
                             "message": "Fewer than 10 angles: kappa is biased upward and the interval approximation is rough",
                             "details": {"n": n}})
+    kde = uniformity = bootstrap_ci = None
+    if kde_kappa is not None:
+        from scipy.special import i0e
+        if isinstance(kde_kappa, bool) or not isinstance(kde_kappa, (int, float)) or not np.isfinite(kde_kappa) or kde_kappa < 0:
+            raise PalaeoError("invalid_option", "kde_kappa must be a finite nonnegative concentration")
+        grid = np.arange(180) * (2 * np.pi / 180)
+        density = np.array([np.exp(kde_kappa * (np.cos(angle - theta) - 1)).mean() for angle in grid])
+        jac = (2 if axial else 1) * (math.pi / 180 if unit == "degrees" else 1)
+        kde = Table({"angle": grid / jac, "density": density * jac / (2 * np.pi * i0e(kde_kappa))})
+    if bins is not None:
+        from scipy.stats import chi2
+        if type(bins) is not int or bins < 2:
+            raise PalaeoError("invalid_option", "bins must be an integer of at least two")
+        guard_bytes(32 * bins, "circular uniformity bins")
+        counts = np.histogram(theta, bins=bins, range=(0, 2 * np.pi))[0]
+        statistic = float(np.sum((counts - n / bins)**2) / (n / bins))
+        uniformity = {"statistic": statistic, "df": bins - 1, "p_value": float(chi2.sf(statistic, bins - 1)),
+                      "counts": counts, "expected": n / bins}
+        if n / bins < 5:
+            warnings.append({"code": "small_expected_counts", "message": "Some expected frequencies are below five"})
+    if type(bootstrap) is not int or bootstrap < 0:
+        raise PalaeoError("invalid_option", "bootstrap must be a nonnegative integer")
+    if bootstrap:
+        _check_simulations(bootstrap, "bootstrap")
+        if not math.isnan(mean):
+            guard_bytes(8 * bootstrap + n * 32, "circular mean bootstrap")
+            rng = np.random.default_rng(used_seed(seed))
+            phasors = np.exp(1j * theta)
+            draws = np.empty(bootstrap)
+            valid = 0
+            for _ in range(bootstrap):
+                v = phasors[rng.integers(n, size=n)].mean()
+                if abs(v) > ZERO_RESULTANT:
+                    draws[valid] = np.angle(v * np.exp(-1j * mean))
+                    valid += 1
+            if valid:
+                quantiles = np.quantile(draws[:valid], [(1 - confidence) / 2, (1 + confidence) / 2])
+                bootstrap_ci = [_to_unit(mean + q, unit, axial) for q in quantiles]
+            if valid < bootstrap:
+                warnings.append({"code": "undefined_bootstrap_means", "message": f"{bootstrap - valid} resamples have zero resultant"})
     return Result("circular_summary", {
         **_common_fields(n, unit, axial, values),
+        "kde": kde, "uniformity": uniformity, "bootstrap_ci": bootstrap_ci, "bootstrap": bootstrap,
         "mean_direction": math.nan if math.isnan(mean) else _to_unit(mean, unit, axial),
         "mean_resultant_length": rbar, "resultant_length": length, "circular_variance": 1 - rbar,
         "circular_sd": sd if math.isinf(sd) else _span_to_unit(sd, unit, axial), "kappa": kappa,

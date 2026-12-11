@@ -1,0 +1,15 @@
+LM=4
+0 0
+1 0
+1 1
+0 1
+OUTLINES=1
+POINTS=5
+0 0
+2 0
+2 1
+0 1
+0 0
+ID=shell-A
+IMAGE=shell.png
+SCALE=0.25

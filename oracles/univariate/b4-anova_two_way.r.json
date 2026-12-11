@@ -1,0 +1,415 @@
+{
+ "operation": "anova_two_way",
+ "class": "r",
+ "source": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "car": "3.1.5",
+   "lme4": "2.1.0"
+  },
+  "note": "anova(lm), car::Anova(type=2|3, contr.sum), aov with Error(), lme4::lmer REML variance components",
+  "generator": "scripts/harvest_b4_comparators.py",
+  "upstream_generator": "cycle2_models_oracles.R",
+  "upstream_generator_sha256": "7c248e8fc57391e6c3584dc27684efb7429f07c6a03a328472f2c9ba8c4adcdc",
+  "upstream_sha256": "9e58d09aa693244a40845fbe841d2b9edc8cc8a1c5cb63a74fd71ed8be7b3419"
+ },
+ "cases": [
+  {
+   "id": "car-unbalanced-type2-interaction",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       10.2,
+       11.5,
+       9.8,
+       12.9,
+       13.6,
+       14.2,
+       15.1,
+       11.9,
+       13.3,
+       14.8,
+       16,
+       17.2,
+       16.6,
+       18.9,
+       15.3,
+       19.4
+      ],
+      "a": [
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q"
+      ],
+      "b": [
+       "u",
+       "u",
+       "v",
+       "v",
+       "v",
+       "w",
+       "w",
+       "u",
+       "v",
+       "v",
+       "w",
+       "w",
+       "w",
+       "w",
+       "u",
+       "u"
+      ],
+      "ss": "type2"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.sum_squares",
+     "value": [
+      34.364297619047655,
+      23.885250000000006,
+      5.0198690476190535
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-12,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.df",
+     "value": [
+      1,
+      2,
+      2
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "degrees of freedom are integers"
+    },
+    {
+     "path": "r.tests.F",
+     "value": [
+      7.9090809457138045,
+      2.7486430503078334,
+      0.5776714989875974
+     ],
+     "rtol": 1e-09,
+     "atol": 0,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.p_value",
+     "value": [
+      0.0184018686652958,
+      0.11187208858007339,
+      0.578875752702322
+     ],
+     "rtol": 1e-08,
+     "atol": 1e-14,
+     "reason": "p-values from pf()/pt()/pchisq() on statistics that agree to about 1e-12"
+    }
+   ]
+  },
+  {
+   "id": "car-unbalanced-type3-interaction",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       10.2,
+       11.5,
+       9.8,
+       12.9,
+       13.6,
+       14.2,
+       15.1,
+       11.9,
+       13.3,
+       14.8,
+       16,
+       17.2,
+       16.6,
+       18.9,
+       15.3,
+       19.4
+      ],
+      "a": [
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q"
+      ],
+      "b": [
+       "u",
+       "u",
+       "v",
+       "v",
+       "v",
+       "w",
+       "w",
+       "u",
+       "v",
+       "v",
+       "w",
+       "w",
+       "w",
+       "w",
+       "u",
+       "u"
+      ],
+      "ss": "type3"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.sum_squares",
+     "value": [
+      34.70692528735635,
+      26.51415476190477,
+      5.0198690476190535
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-12,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.df",
+     "value": [
+      1,
+      2,
+      2
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "degrees of freedom are integers"
+    },
+    {
+     "path": "r.tests.F",
+     "value": [
+      7.987938077989152,
+      3.051169538568609,
+      0.5776714989875973
+     ],
+     "rtol": 1e-09,
+     "atol": 0,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.p_value",
+     "value": [
+      0.01796572382624961,
+      0.09237515112788051,
+      0.5788757527023218
+     ],
+     "rtol": 1e-08,
+     "atol": 1e-14,
+     "reason": "p-values from pf()/pt()/pchisq() on statistics that agree to about 1e-12"
+    }
+   ]
+  },
+  {
+   "id": "lme4-balanced-random",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       12.1,
+       13.4,
+       11.8,
+       15.2,
+       14.9,
+       16.1,
+       13.3,
+       12.7,
+       14,
+       17.8,
+       18.4,
+       16.9,
+       13.1,
+       14.4,
+       15.9,
+       22.9,
+       21.3,
+       23.4,
+       11,
+       12.2,
+       13.1,
+       14,
+       13.1,
+       15.6,
+       16.3,
+       17.7,
+       15
+      ],
+      "a": [
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "s",
+       "s",
+       "s",
+       "s",
+       "s",
+       "s",
+       "s",
+       "s",
+       "s"
+      ],
+      "b": [
+       "u",
+       "u",
+       "u",
+       "v",
+       "v",
+       "v",
+       "w",
+       "w",
+       "w",
+       "u",
+       "u",
+       "u",
+       "v",
+       "v",
+       "v",
+       "w",
+       "w",
+       "w",
+       "u",
+       "u",
+       "u",
+       "v",
+       "v",
+       "v",
+       "w",
+       "w",
+       "w"
+      ],
+      "model": "random"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.sum_squares",
+     "value": [
+      110.06740740740743,
+      56.142962962963054,
+      83.5081481481482
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-12,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.df",
+     "value": [
+      2,
+      2,
+      4
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "degrees of freedom are integers"
+    },
+    {
+     "path": "r.tests.F",
+     "value": [
+      2.636087851263127,
+      1.3446104172580202,
+      19.15324498810737
+     ],
+     "rtol": 1e-09,
+     "atol": 0,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.p_value",
+     "value": [
+      0.18610441550975373,
+      0.35757645552673745,
+      2.7060342638468706e-06
+     ],
+     "rtol": 1e-08,
+     "atol": 1e-14,
+     "reason": "p-values from pf()/pt()/pchisq() on statistics that agree to about 1e-12"
+    },
+    {
+     "path": "r.tests.sum_squares.0",
+     "value": 110.06740348951743,
+     "rtol": 5e-06,
+     "atol": 0,
+     "reason": "Balanced expected mean squares from lme4::VarCorr REML estimates; optimizer resolution."
+    },
+    {
+     "path": "r.tests.sum_squares.1",
+     "value": 56.14297239823054,
+     "rtol": 5e-06,
+     "atol": 0,
+     "reason": "Balanced expected mean squares from lme4::VarCorr REML estimates; optimizer resolution."
+    },
+    {
+     "path": "r.tests.sum_squares.2",
+     "value": 83.50815230855001,
+     "rtol": 5e-06,
+     "atol": 0,
+     "reason": "Balanced expected mean squares from lme4::VarCorr REML estimates; optimizer resolution."
+    },
+    {
+     "path": "r.residual_ss",
+     "value": 19.619999494015254,
+     "rtol": 5e-06,
+     "atol": 0,
+     "reason": "Balanced expected mean squares from lme4::VarCorr REML estimates; optimizer resolution."
+    }
+   ]
+  }
+ ]
+}

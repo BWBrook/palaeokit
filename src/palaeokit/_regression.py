@@ -72,8 +72,49 @@ def complete_pairs(x, y, ids, transform, missing):
     return used, excluded
 
 
-def fit_rma(xx, yy):
+def _line_diagnostics(x, residuals, slope, intercept, confidence, origin, var_slope):
+    """Vertical residual diagnostics and fit/prediction bands on the analysed scale."""
+    from scipy.stats import chi2, f, t
+    n = len(x)
+    rank = 1 if origin else 2
+    df = n - rank
+    rss = residuals @ residuals
+    dw = float(np.diff(residuals) @ np.diff(residuals) / rss) if rss else None
+    xc = x - x.mean()
+    sq = residuals**2
+    den = (xc @ xc) * np.sum((sq - sq.mean())**2)
+    bp = float(n * (xc @ (sq - sq.mean()))**2 / den) if den > 0 else None
+    fields = {"zero_intercept": origin, "durbin_watson": dw, "breusch_pagan":
+              {"statistic": bp, "df": 1, "p_value": float(chi2.sf(bp, 1)) if bp is not None else None}}
+    if df <= 0 or var_slope is None:
+        return {**fields, "bands": None}
+    residual_var = rss / df
+    se2 = x * x * var_slope if origin else residual_var / n + xc * xc * var_slope
+    fitted = intercept + slope * x
+    wh = np.sqrt(rank * f.ppf(confidence, rank, df) * se2)
+    pred = t.ppf((1 + confidence) / 2, df) * np.sqrt(se2 + residual_var)
+    return {**fields, "bands": Table({"x": x, "fitted": fitted, "wh_lower": fitted - wh, "wh_upper": fitted + wh,
+                                     "prediction_lower": fitted - pred, "prediction_upper": fitted + pred})}
+
+
+def _origin_moments(xx, yy):
+    sxx, syy, sxy = float(xx @ xx), float(yy @ yy), float(xx @ yy)
+    if min(sxx, syy) == 0:
+        raise PalaeoError("zero_variance", "Both variables must have a nonzero sum of squares through the origin")
+    return 0., 0., sxx, syy, sxy
+
+
+def fit_rma(xx, yy, origin=False):
     """Moments, RMA line and vertical residuals of analysed float64 pairs."""
+    if origin:
+        _, _, sxx, syy, sxy = _origin_moments(xx, yy)
+        if not sxy:
+            raise PalaeoError("zero_covariance", "The through-origin covariance is zero")
+        slope = math.copysign(math.sqrt(syy / sxx), sxy)
+        residuals = yy - slope * xx
+        return dict(mean_x=float(xx.mean()), mean_y=float(yy.mean()), sd_x=float(xx.std(ddof=1)), sd_y=float(yy.std(ddof=1)),
+                    correlation=float(np.clip(sxy / math.sqrt(sxx * syy), -1, 1)), slope=slope, intercept=0.,
+                    vertical_residual_rmse=float(np.sqrt(np.mean(residuals**2))), residuals=residuals)
     try:
         with np.errstate(all="raise"):
             mean_x, mean_y = float(xx.mean()), float(yy.mean())
@@ -122,7 +163,7 @@ def t_test_record(t, df):
     return {"t": t, "df": df, "p_value": 0.0, "p_value_underflow": True, "log10_p_value": _log10_t_two_sided(t, df)}
 
 
-def rma_inference(xx, yy, fit, confidence, null_magnitude):
+def rma_inference(xx, yy, fit, confidence, null_magnitude, origin=False):
     """Exact interval and Pitman-Morgan test for sd(y)/sd(x), and the correlation test of direction.
 
     Both are exact for independent pairs from a nonsingular bivariate normal on the analysed scale."""
@@ -130,7 +171,7 @@ def rma_inference(xx, yy, fit, confidence, null_magnitude):
     n = len(xx)
     if n < 3:
         raise PalaeoError("inference_unavailable", "Inference needs at least three complete pairs", n=n)
-    df, r, magnitude = n - 2, fit["correlation"], abs(fit["slope"])
+    df, r, magnitude = n - 2 + int(origin), fit["correlation"], abs(fit["slope"])
     try:
         with np.errstate(all="raise"):
             if not 1 - r * r > 0:
@@ -138,9 +179,10 @@ def rma_inference(xx, yy, fit, confidence, null_magnitude):
             b_term = (1 - r * r) * float(f_distribution.ppf(confidence, 1, df)) / df
             h = math.sqrt(1 + b_term) + math.sqrt(b_term)
             interval = [magnitude / h, magnitude * h]
-            zx = (xx - fit["mean_x"]) / fit["sd_x"]
-            zy = (yy - fit["mean_y"]) / fit["sd_y"]
-            log_ratio = math.log(null_magnitude) + math.log(fit["sd_x"]) - math.log(fit["sd_y"])
+            sx, sy = (np.sqrt(np.mean(xx**2)), np.sqrt(np.mean(yy**2))) if origin else (fit["sd_x"], fit["sd_y"])
+            zx = (xx - (0 if origin else fit["mean_x"])) / sx
+            zy = (yy - (0 if origin else fit["mean_y"])) / sy
+            log_ratio = math.log(null_magnitude) + math.log(sx) - math.log(sy)
             u, v = (zy, math.exp(log_ratio) * zx) if log_ratio <= 0 else (math.exp(-log_ratio) * zy, zx)
             var_u, var_v, cov_uv = float(np.mean(u * u)), float(np.mean(v * v)), float(np.mean(u * v))
             r_rf = (var_u - var_v) / math.sqrt((var_u + var_v) ** 2 - 4 * cov_uv * cov_uv)
@@ -184,10 +226,10 @@ def inference_settings(confidence, null_magnitude):
                         "B = (1-r^2) F(conf;1,n-2)/(n-2); Pitman-Morgan test of a declared magnitude; "
                         "correlation t-test of direction",
                         "PAST reports the same slope and intercept; its bootstrap interval is not reproduced"),
-           variants=("transform", "missing"), plot="regression:line")
+           variants=("transform", "missing", "zero_intercept"), plot="regression:line")
 def rma(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
         missing: Literal["error", "drop_pairs"] = "error", confidence: float | None = None,
-        null_magnitude: float | None = None, sample_ids=None):
+        null_magnitude: float | None = None, sample_ids=None, zero_intercept: bool = False):
     """Reduced major axis regression of paired measurements.
 
     Pass two sequences, or `data=` a Measurements table with `x` and `y` naming variables. `None` (or a
@@ -201,6 +243,10 @@ def rma(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
 
     Fields: `slope`, `intercept`, `correlation`, `n`, moments, `inference`, and a `pairs` table with
     analysed values and vertical residuals.
+
+    Set zero_intercept=True to fit through the origin on the analysed scale. Durbin–Watson uses
+    the input sample order and Breusch–Pagan tests squared vertical residuals against the predictor.
+    Working–Hotelling and individual prediction bands use a model-II slope-variance approximation.
 
     >>> import palaeokit as pk
     >>> r = pk.rma([1, 2, 3, 4], [2.1, 3.9, 6.2, 7.8])
@@ -218,8 +264,10 @@ def rma(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
     yy = np.asarray([row["y_raw"] for row in used], dtype=np.float64)
     if transform == "log10":
         xx, yy = np.log10(xx), np.log10(yy)
-    fit = fit_rma(xx, yy)
-    inferred = None if settings is None else rma_inference(xx, yy, fit, *settings)
+    if not isinstance(zero_intercept, bool):
+        raise PalaeoError("invalid_option", "zero_intercept must be boolean")
+    fit = fit_rma(xx, yy, zero_intercept)
+    inferred = None if settings is None else rma_inference(xx, yy, fit, *settings, origin=zero_intercept)
     r = fit["correlation"]
     warnings = [{"code": "small_computed_correlation",
                  "message": "Computed |r| is below 1e-8; this numerical diagnostic is not a statistical test of association"}] if abs(r) < 1e-8 else []
@@ -235,7 +283,10 @@ def rma(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
         "transform": transform, "missing": missing, "n_input": len(ids), "n": len(used), "excluded": excluded,
         **{key: fit[key] for key in SUMMARY_KEYS},
         "x_raw_range": [float(raw_x.min()), float(raw_x.max())], "y_raw_range": [float(raw_y.min()), float(raw_y.max())],
-        "inference": inferred, "pairs": pairs},
+        "inference": inferred, "pairs": pairs,
+        **_line_diagnostics(xx, fit["residuals"], fit["slope"], fit["intercept"], confidence or .95, zero_intercept,
+                            (1 - r * r) * fit["slope"]**2 / (len(xx) - 2 + int(zero_intercept))
+                            if len(xx) > 2 or zero_intercept else None)},
         warnings=warnings,
         diagnostics=[{"code": "magnitude_not_association",
                       "message": "RMA slope magnitude is sd(y)/sd(x), independent of correlation strength; a fitted line does not establish association"}]
@@ -305,9 +356,9 @@ def _t_record(t, df):
                         "standard errors from the residual variance RSS/(n-2); intervals estimate +/- t(1-(1-conf)/2; n-2) * SE",
                         "r_squared = MSS/(MSS + RSS) as in R summary.lm; tests are two-sided t-tests of zero coefficients",
                         "transform='log10' fits log10(y) on log10(x)"),
-           variants=("transform", "missing"), plot="regression:line")
+           variants=("transform", "missing", "zero_intercept"), plot="regression:line")
 def ols(x, y, *, data=None, transform: Literal["none", "log10"] = "none", missing: Literal["error", "drop_pairs"] = "error",
-        confidence: float = 0.95, sample_ids=None):
+        confidence: float = 0.95, sample_ids=None, zero_intercept: bool = False):
     """Ordinary least-squares (model I) regression of y on x.
 
     Use it to predict y from x or when x is controlled or measured with negligible error. For
@@ -319,6 +370,10 @@ def ols(x, y, *, data=None, transform: Literal["none", "log10"] = "none", missin
     (t, df, p_value against zero), `r_squared`, `adj_r_squared`, `residual_se`, `df`, `n`, and a `pairs`
     table with fitted values and residuals.
 
+    Set zero_intercept=True to fit through the origin on the analysed scale. Durbin–Watson uses
+    the input sample order and Breusch–Pagan tests squared vertical residuals against the predictor.
+    The fitted-mean Working–Hotelling and individual prediction bands use OLS sampling variance.
+
     >>> import palaeokit as pk
     >>> r = pk.ols([1, 2, 3, 4, 5], [2.0, 4.1, 5.9, 8.2, 9.9])
     >>> round(r.slope, 4), round(r.intercept, 4), round(r.r_squared, 4)
@@ -328,17 +383,19 @@ def ols(x, y, *, data=None, transform: Literal["none", "log10"] = "none", missin
     xx, yy, used, excluded, ids, warnings = _analysed_pairs(x, y, data, sample_ids, transform, missing, "ols")
     from scipy.stats import t as t_distribution
     n = len(xx)
-    df = n - 2
-    mx, my, sxx, syy, sxy = _moments(xx, yy)
+    if not isinstance(zero_intercept, bool):
+        raise PalaeoError("invalid_option", "zero_intercept must be boolean")
+    df = n - 2 + int(zero_intercept)
+    mx, my, sxx, syy, sxy = _origin_moments(xx, yy) if zero_intercept else _moments(xx, yy)
     slope = sxy / sxx
     intercept = my - slope * mx
     fitted = intercept + slope * xx
     residuals = yy - fitted
     rss = float(residuals @ residuals)
-    mss = float((fitted - fitted.mean()) @ (fitted - fitted.mean()))
+    mss = float(fitted @ fitted) if zero_intercept else float((fitted - fitted.mean()) @ (fitted - fitted.mean()))
     sigma2 = rss / df
     slope_se = math.sqrt(sigma2 / sxx)
-    intercept_se = math.sqrt(sigma2 * (1 / n + mx * mx / sxx))
+    intercept_se = 0. if zero_intercept else math.sqrt(sigma2 * (1 / n + mx * mx / sxx))
     q = float(t_distribution.ppf((1 + confidence) / 2, df))
     perfect = rss == 0
     if perfect:
@@ -351,10 +408,11 @@ def ols(x, y, *, data=None, transform: Literal["none", "log10"] = "none", missin
         "slope": slope, "intercept": intercept, "slope_se": slope_se, "intercept_se": intercept_se, "confidence": confidence,
         "slope_interval": [slope - q * slope_se, slope + q * slope_se],
         "intercept_interval": [intercept - q * intercept_se, intercept + q * intercept_se],
-        "slope_test": _t_record(t_slope, df), "intercept_test": _t_record(t_intercept, df),
-        "r_squared": r_squared, "adj_r_squared": 1 - (1 - r_squared) * (n - 1) / df, "residual_se": math.sqrt(sigma2),
+        "slope_test": _t_record(t_slope, df), "intercept_test": None if zero_intercept else _t_record(t_intercept, df),
+        "r_squared": r_squared, "adj_r_squared": 1 - (1 - r_squared) * (n - 1 + int(zero_intercept)) / df, "residual_se": math.sqrt(sigma2),
         "correlation": sxy / math.sqrt(sxx * syy),
-        "pairs": _pairs_table(used, xx, yy, {"fitted": fitted, "residual": residuals})},
+        "pairs": _pairs_table(used, xx, yy, {"fitted": fitted, "residual": residuals}),
+        **_line_diagnostics(xx, residuals, slope, intercept, confidence, zero_intercept, slope_se**2)},
         warnings=warnings,
         diagnostics=[{"code": "model_one", "message": "OLS treats x as fixed and error-free; with error in x the slope is "
                       "attenuated towards zero (use rma or major_axis for symmetric scaling)"}],
@@ -415,10 +473,10 @@ def _null_slope(value):
                         "intercept interval: smatr line.cis large-sample form a +/- sqrt(F(conf;1,n-2) var_a)",
                         "slope test: smatr slope.test F = r^2/(1-r^2) (n-2) for the correlation of residual and fitted axes",
                         "MA depends on the units of x and y; use commensurate units or log10 axes"),
-           variants=("transform", "missing"), plot="regression:line")
+           variants=("transform", "missing", "zero_intercept"), plot="regression:line")
 def major_axis(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
                missing: Literal["error", "drop_pairs"] = "error", confidence: float = 0.95,
-               null_slope: float | None = None, sample_ids=None):
+               null_slope: float | None = None, sample_ids=None, zero_intercept: bool = False):
     """Major axis regression: the line minimising perpendicular distances, with an exact slope interval.
 
     Use it for symmetric (model II) line fitting when x and y share units, or on log10 axes for
@@ -431,6 +489,10 @@ def major_axis(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
     Fields: `slope`, `intercept`, `slope_interval` (or None, with `interval_shape` and `slope_bounds`),
     `intercept_interval`, `slope_test`, `correlation`, `n`, and a `pairs` table.
 
+    Set zero_intercept=True to fit through the origin on the analysed scale. Durbin–Watson uses
+    the input sample order and Breusch–Pagan tests squared vertical residuals against the predictor.
+    Working–Hotelling and individual prediction bands use a model-II slope-variance approximation.
+
     >>> import palaeokit as pk
     >>> r = pk.major_axis([1, 2, 3, 4, 5], [1.2, 1.9, 3.2, 3.8, 5.1])
     >>> round(r.slope, 4), r.interval_shape
@@ -440,19 +502,22 @@ def major_axis(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
     null_slope = _null_slope(null_slope)
     xx, yy, used, excluded, ids, warnings = _analysed_pairs(x, y, data, sample_ids, transform, missing, "major_axis")
     n = len(xx)
-    mx, my, sxx, syy, sxy = _moments(xx, yy)
+    if not isinstance(zero_intercept, bool):
+        raise PalaeoError("invalid_option", "zero_intercept must be boolean")
+    mx, my, sxx, syy, sxy = _origin_moments(xx, yy) if zero_intercept else _moments(xx, yy)
+    df = n - 2 + int(zero_intercept)
     if sxy == 0:
         raise PalaeoError("zero_covariance", "The major axis is undefined (parallel to an axis by tie) at zero covariance")
     perfect = not syy * sxx - sxy * sxy > 0
     from scipy.stats import f as f_distribution
     slope = _ma_slope(sxx, syy, sxy)
     intercept = my - slope * mx
-    interval = _ma_interval(sxx, syy, sxy, slope, n, confidence)
-    var_res = (syy - 2 * slope * sxy + slope * slope * sxx) / (n - 2)
-    var_fit = (slope * slope * syy + 2 * slope * sxy + sxx) / (n - 2)
-    var_slope = 0.0 if var_res == 0 else 1 / (var_res / var_fit + var_fit / var_res - 2) * (1 + slope * slope) ** 2 / (n - 2)
-    var_intercept = var_res / n + var_slope * mx * mx
-    half = math.sqrt(float(f_distribution.ppf(confidence, 1, n - 2)) * var_intercept)
+    interval = _ma_interval(sxx, syy, sxy, slope, n + int(zero_intercept), confidence)
+    var_res = (syy - 2 * slope * sxy + slope * slope * sxx) / df
+    var_fit = (slope * slope * syy + 2 * slope * sxy + sxx) / df
+    var_slope = 0.0 if var_res == 0 else 1 / (var_res / var_fit + var_fit / var_res - 2) * (1 + slope * slope) ** 2 / df
+    var_intercept = 0. if zero_intercept else var_res / n + var_slope * mx * mx
+    half = math.sqrt(float(f_distribution.ppf(confidence, 1, df)) * var_intercept)
     if perfect:
         warnings.append({"code": "perfect_fit", "message": "The points lie exactly on a line; the slope interval collapses to the "
                          "estimate and no slope test is possible"})
@@ -469,9 +534,10 @@ def major_axis(x, y, *, data=None, transform: Literal["none", "log10"] = "none",
         "slope": slope, "intercept": intercept, "confidence": confidence, "interval_shape": interval["shape"],
         "slope_interval": interval["interval"], "slope_bounds": interval["bounds"],
         "intercept_interval": [intercept - half, intercept + half],
-        "slope_test": None if null_slope is None or perfect else _ma_test(sxx, syy, sxy, n, null_slope),
+        "slope_test": None if null_slope is None or perfect else _ma_test(sxx, syy, sxy, n + int(zero_intercept), null_slope),
         "correlation": sxy / math.sqrt(sxx * syy), "mean_x": mx, "mean_y": my,
-        "pairs": _pairs_table(used, xx, yy, {"residual": residuals})},
+        "pairs": _pairs_table(used, xx, yy, {"residual": residuals}),
+        **_line_diagnostics(xx, residuals, slope, intercept, confidence, zero_intercept, var_slope)},
         warnings=warnings,
         diagnostics=[{"code": "scale_dependent", "message": "The major axis depends on the units of x and y; it suits "
                       "commensurate units or log10 axes (use rma otherwise)"}],

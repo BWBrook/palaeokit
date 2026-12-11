@@ -1,0 +1,23 @@
+{
+ "class": "edge",
+ "operation": "read_newick",
+ "source": {
+  "derivation": "Adversarial input and the expected scientific refusal.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "read_newick-invalid_newick",
+   "steps": [
+    {
+     "id": "z",
+     "op": "read_newick",
+     "args": {
+      "source": 4
+     }
+    }
+   ],
+   "raises": "invalid_newick"
+  }
+ ]
+}

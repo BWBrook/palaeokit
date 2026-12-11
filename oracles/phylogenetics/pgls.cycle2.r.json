@@ -1,0 +1,784 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle2_ordination_phylo_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "stats": "4.6.2",
+      "tools": "4.6.2"
+    },
+    "note": "Cholesky-whitened GLS and matrix-normal ML against independently specified non-ultrametric shared-path covariance. R, stats and tools are bundled together."
+  },
+  "cases": [
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-0-FALSE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pgls",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "lambda_": 0,
+            "unit_lengths": false
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.intercept",
+          "value": 2.8292496171516084,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "QR on the Cholesky-whitened design and endpoint-inclusive ML"
+        },
+        {
+          "path": "z.slope",
+          "value": 0.094180704441041332,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "Independent QR regression"
+        },
+        {
+          "path": "z.se_intercept",
+          "value": 2.4699392463177605,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.se_slope",
+          "value": 0.48838478126981921,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.profiles.x",
+          "value": [-14.304883484823423, -14.270913847507313, -14.242535809525572, -14.219423317427639, -14.201325984012676, -14.18806155371961, -14.179510982155646, -14.175615815560297, -14.176377726011996, -14.181860213716174, -14.192192647748127, -14.207577001435306, -14.228297873676851, -14.254736709226941, -14.287391595286634, -14.326904709687215, -14.374100581749319, -14.430040071719896, -14.496097873385366, -14.574076337679694, -14.66637737497901],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.y",
+          "value": [-14.191618325735178, -14.241931156406032, -14.290763243319031, -14.338323988847918, -14.384812300242285, -14.430421027939676, -14.475341215317885, -14.519766385437325, -14.56389709397353, -14.607946004484717, -14.652143796182461, -14.696746303941049, -14.74204343045767, -14.788370586655594, -14.836123751176052, -14.885779765450946, -14.937924323047014, -14.993291495348323, -15.052820975324696, -15.117743314253861, -15.189710872480227],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.joint",
+          "value": [-28.46873986733279, -28.485433642781587, -28.505658135482108, -28.529303795333579, -28.556302343231962, -28.586624445194197, -28.620278633890425, -28.657311425913619, -28.697808654511416, -28.741898114670974, -28.789753708163413, -28.841601391251171, -28.89772738311968, -28.958489313165035, -29.024331309295029, -29.095804522681838, -29.173595359416723, -29.258564946986326, -29.351805475709071, -29.454722743134912, -29.569160959336422],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.residual",
+          "value": [-14.163856382509369, -14.214519795274271, -14.263122325956534, -14.309880477905939, -14.35497635921929, -14.39856289147459, -14.440767651734777, -14.481695610353322, -14.521430928499418, -14.5600379009548, -14.597561060415286, -14.634024389815863, -14.669429509442828, -14.703752603938094, -14.736939714008395, -14.768899812994624, -14.799494777667404, -14.82852487526643, -14.855707602323708, -14.880646405455218, -14.902783584357415],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.lambda_estimates.x",
+          "value": 0.36687201048803758,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.y",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.joint",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.residual",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        }
+      ]
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-1-FALSE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pgls",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "lambda_": 1,
+            "unit_lengths": false
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.intercept",
+          "value": 1.2725892179195135,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "QR on the Cholesky-whitened design and endpoint-inclusive ML"
+        },
+        {
+          "path": "z.slope",
+          "value": 0.32953682611996982,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "Independent QR regression"
+        },
+        {
+          "path": "z.se_intercept",
+          "value": 3.2631702792829911,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.se_slope",
+          "value": 0.52009377576107252,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.profiles.x",
+          "value": [-14.304883484823423, -14.270913847507313, -14.242535809525572, -14.219423317427639, -14.201325984012676, -14.18806155371961, -14.179510982155646, -14.175615815560297, -14.176377726011996, -14.181860213716174, -14.192192647748127, -14.207577001435306, -14.228297873676851, -14.254736709226941, -14.287391595286634, -14.326904709687215, -14.374100581749319, -14.430040071719896, -14.496097873385366, -14.574076337679694, -14.66637737497901],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.y",
+          "value": [-14.191618325735178, -14.241931156406032, -14.290763243319031, -14.338323988847918, -14.384812300242285, -14.430421027939676, -14.475341215317885, -14.519766385437325, -14.56389709397353, -14.607946004484717, -14.652143796182461, -14.696746303941049, -14.74204343045767, -14.788370586655594, -14.836123751176052, -14.885779765450946, -14.937924323047014, -14.993291495348323, -15.052820975324696, -15.117743314253861, -15.189710872480227],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.joint",
+          "value": [-28.46873986733279, -28.485433642781587, -28.505658135482108, -28.529303795333579, -28.556302343231962, -28.586624445194197, -28.620278633890425, -28.657311425913619, -28.697808654511416, -28.741898114670974, -28.789753708163413, -28.841601391251171, -28.89772738311968, -28.958489313165035, -29.024331309295029, -29.095804522681838, -29.173595359416723, -29.258564946986326, -29.351805475709071, -29.454722743134912, -29.569160959336422],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.residual",
+          "value": [-14.163856382509369, -14.214519795274271, -14.263122325956534, -14.309880477905939, -14.35497635921929, -14.39856289147459, -14.440767651734777, -14.481695610353322, -14.521430928499418, -14.5600379009548, -14.597561060415286, -14.634024389815863, -14.669429509442828, -14.703752603938094, -14.736939714008395, -14.768899812994624, -14.799494777667404, -14.82852487526643, -14.855707602323708, -14.880646405455218, -14.902783584357415],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.lambda_estimates.x",
+          "value": 0.36687201048803758,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.y",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.joint",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.residual",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        }
+      ]
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-ml-FALSE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pgls",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "lambda_": "ml",
+            "unit_lengths": false
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.intercept",
+          "value": 2.8292496171516084,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "QR on the Cholesky-whitened design and endpoint-inclusive ML"
+        },
+        {
+          "path": "z.slope",
+          "value": 0.094180704441041332,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "Independent QR regression"
+        },
+        {
+          "path": "z.se_intercept",
+          "value": 2.4699392463177605,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.se_slope",
+          "value": 0.48838478126981921,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.profiles.x",
+          "value": [-14.304883484823423, -14.270913847507313, -14.242535809525572, -14.219423317427639, -14.201325984012676, -14.18806155371961, -14.179510982155646, -14.175615815560297, -14.176377726011996, -14.181860213716174, -14.192192647748127, -14.207577001435306, -14.228297873676851, -14.254736709226941, -14.287391595286634, -14.326904709687215, -14.374100581749319, -14.430040071719896, -14.496097873385366, -14.574076337679694, -14.66637737497901],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.y",
+          "value": [-14.191618325735178, -14.241931156406032, -14.290763243319031, -14.338323988847918, -14.384812300242285, -14.430421027939676, -14.475341215317885, -14.519766385437325, -14.56389709397353, -14.607946004484717, -14.652143796182461, -14.696746303941049, -14.74204343045767, -14.788370586655594, -14.836123751176052, -14.885779765450946, -14.937924323047014, -14.993291495348323, -15.052820975324696, -15.117743314253861, -15.189710872480227],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.joint",
+          "value": [-28.46873986733279, -28.485433642781587, -28.505658135482108, -28.529303795333579, -28.556302343231962, -28.586624445194197, -28.620278633890425, -28.657311425913619, -28.697808654511416, -28.741898114670974, -28.789753708163413, -28.841601391251171, -28.89772738311968, -28.958489313165035, -29.024331309295029, -29.095804522681838, -29.173595359416723, -29.258564946986326, -29.351805475709071, -29.454722743134912, -29.569160959336422],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.residual",
+          "value": [-14.163856382509369, -14.214519795274271, -14.263122325956534, -14.309880477905939, -14.35497635921929, -14.39856289147459, -14.440767651734777, -14.481695610353322, -14.521430928499418, -14.5600379009548, -14.597561060415286, -14.634024389815863, -14.669429509442828, -14.703752603938094, -14.736939714008395, -14.768899812994624, -14.799494777667404, -14.82852487526643, -14.855707602323708, -14.880646405455218, -14.902783584357415],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.lambda_estimates.x",
+          "value": 0.36687201048803758,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.y",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.joint",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.residual",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        }
+      ]
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-0-TRUE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pgls",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "lambda_": 0,
+            "unit_lengths": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.intercept",
+          "value": 2.8292496171516084,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "QR on the Cholesky-whitened design and endpoint-inclusive ML"
+        },
+        {
+          "path": "z.slope",
+          "value": 0.094180704441041332,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "Independent QR regression"
+        },
+        {
+          "path": "z.se_intercept",
+          "value": 2.4699392463177605,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.se_slope",
+          "value": 0.48838478126981921,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.profiles.x",
+          "value": [-14.304883484823423, -14.270913847507313, -14.242535809525572, -14.219423317427639, -14.201325984012676, -14.18806155371961, -14.179510982155646, -14.175615815560297, -14.176377726011996, -14.181860213716174, -14.192192647748127, -14.207577001435306, -14.228297873676851, -14.254736709226941, -14.287391595286634, -14.326904709687215, -14.374100581749319, -14.430040071719896, -14.496097873385366, -14.574076337679694, -14.66637737497901],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.y",
+          "value": [-14.191618325735178, -14.241931156406032, -14.290763243319031, -14.338323988847918, -14.384812300242285, -14.430421027939676, -14.475341215317885, -14.519766385437325, -14.56389709397353, -14.607946004484717, -14.652143796182461, -14.696746303941049, -14.74204343045767, -14.788370586655594, -14.836123751176052, -14.885779765450946, -14.937924323047014, -14.993291495348323, -15.052820975324696, -15.117743314253861, -15.189710872480227],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.joint",
+          "value": [-28.46873986733279, -28.485433642781587, -28.505658135482108, -28.529303795333579, -28.556302343231962, -28.586624445194197, -28.620278633890425, -28.657311425913619, -28.697808654511416, -28.741898114670974, -28.789753708163413, -28.841601391251171, -28.89772738311968, -28.958489313165035, -29.024331309295029, -29.095804522681838, -29.173595359416723, -29.258564946986326, -29.351805475709071, -29.454722743134912, -29.569160959336422],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.residual",
+          "value": [-14.163856382509369, -14.214519795274271, -14.263122325956534, -14.309880477905939, -14.35497635921929, -14.39856289147459, -14.440767651734777, -14.481695610353322, -14.521430928499418, -14.5600379009548, -14.597561060415286, -14.634024389815863, -14.669429509442828, -14.703752603938094, -14.736939714008395, -14.768899812994624, -14.799494777667404, -14.82852487526643, -14.855707602323708, -14.880646405455218, -14.902783584357415],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.lambda_estimates.x",
+          "value": 0.36687201048803758,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.y",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.joint",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.residual",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        }
+      ]
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-1-TRUE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pgls",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "lambda_": 1,
+            "unit_lengths": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.intercept",
+          "value": 1.2725892179195135,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "QR on the Cholesky-whitened design and endpoint-inclusive ML"
+        },
+        {
+          "path": "z.slope",
+          "value": 0.32953682611996982,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "Independent QR regression"
+        },
+        {
+          "path": "z.se_intercept",
+          "value": 3.2631702792829911,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.se_slope",
+          "value": 0.52009377576107252,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.profiles.x",
+          "value": [-14.304883484823423, -14.270913847507313, -14.242535809525572, -14.219423317427639, -14.201325984012676, -14.18806155371961, -14.179510982155646, -14.175615815560297, -14.176377726011996, -14.181860213716174, -14.192192647748127, -14.207577001435306, -14.228297873676851, -14.254736709226941, -14.287391595286634, -14.326904709687215, -14.374100581749319, -14.430040071719896, -14.496097873385366, -14.574076337679694, -14.66637737497901],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.y",
+          "value": [-14.191618325735178, -14.241931156406032, -14.290763243319031, -14.338323988847918, -14.384812300242285, -14.430421027939676, -14.475341215317885, -14.519766385437325, -14.56389709397353, -14.607946004484717, -14.652143796182461, -14.696746303941049, -14.74204343045767, -14.788370586655594, -14.836123751176052, -14.885779765450946, -14.937924323047014, -14.993291495348323, -15.052820975324696, -15.117743314253861, -15.189710872480227],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.joint",
+          "value": [-28.46873986733279, -28.485433642781587, -28.505658135482108, -28.529303795333579, -28.556302343231962, -28.586624445194197, -28.620278633890425, -28.657311425913619, -28.697808654511416, -28.741898114670974, -28.789753708163413, -28.841601391251171, -28.89772738311968, -28.958489313165035, -29.024331309295029, -29.095804522681838, -29.173595359416723, -29.258564946986326, -29.351805475709071, -29.454722743134912, -29.569160959336422],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.residual",
+          "value": [-14.163856382509369, -14.214519795274271, -14.263122325956534, -14.309880477905939, -14.35497635921929, -14.39856289147459, -14.440767651734777, -14.481695610353322, -14.521430928499418, -14.5600379009548, -14.597561060415286, -14.634024389815863, -14.669429509442828, -14.703752603938094, -14.736939714008395, -14.768899812994624, -14.799494777667404, -14.82852487526643, -14.855707602323708, -14.880646405455218, -14.902783584357415],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.lambda_estimates.x",
+          "value": 0.36687201048803758,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.y",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.joint",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.residual",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        }
+      ]
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-ml-TRUE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pgls",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "lambda_": "ml",
+            "unit_lengths": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.intercept",
+          "value": 2.8292496171516084,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "QR on the Cholesky-whitened design and endpoint-inclusive ML"
+        },
+        {
+          "path": "z.slope",
+          "value": 0.094180704441041332,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "Independent QR regression"
+        },
+        {
+          "path": "z.se_intercept",
+          "value": 2.4699392463177605,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.se_slope",
+          "value": 0.48838478126981921,
+          "rtol": 1e-08,
+          "atol": 1.0000000000000001e-09,
+          "reason": "MSE times inverse of whitened design cross-product"
+        },
+        {
+          "path": "z.profiles.x",
+          "value": [-14.304883484823423, -14.270913847507313, -14.242535809525572, -14.219423317427639, -14.201325984012676, -14.18806155371961, -14.179510982155646, -14.175615815560297, -14.176377726011996, -14.181860213716174, -14.192192647748127, -14.207577001435306, -14.228297873676851, -14.254736709226941, -14.287391595286634, -14.326904709687215, -14.374100581749319, -14.430040071719896, -14.496097873385366, -14.574076337679694, -14.66637737497901],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.y",
+          "value": [-14.191618325735178, -14.241931156406032, -14.290763243319031, -14.338323988847918, -14.384812300242285, -14.430421027939676, -14.475341215317885, -14.519766385437325, -14.56389709397353, -14.607946004484717, -14.652143796182461, -14.696746303941049, -14.74204343045767, -14.788370586655594, -14.836123751176052, -14.885779765450946, -14.937924323047014, -14.993291495348323, -15.052820975324696, -15.117743314253861, -15.189710872480227],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.joint",
+          "value": [-28.46873986733279, -28.485433642781587, -28.505658135482108, -28.529303795333579, -28.556302343231962, -28.586624445194197, -28.620278633890425, -28.657311425913619, -28.697808654511416, -28.741898114670974, -28.789753708163413, -28.841601391251171, -28.89772738311968, -28.958489313165035, -29.024331309295029, -29.095804522681838, -29.173595359416723, -29.258564946986326, -29.351805475709071, -29.454722743134912, -29.569160959336422],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.profiles.residual",
+          "value": [-14.163856382509369, -14.214519795274271, -14.263122325956534, -14.309880477905939, -14.35497635921929, -14.39856289147459, -14.440767651734777, -14.481695610353322, -14.521430928499418, -14.5600379009548, -14.597561060415286, -14.634024389815863, -14.669429509442828, -14.703752603938094, -14.736939714008395, -14.768899812994624, -14.799494777667404, -14.82852487526643, -14.855707602323708, -14.880646405455218, -14.902783584357415],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Full matrix-normal determinant and Cholesky likelihood"
+        },
+        {
+          "path": "z.lambda_estimates.x",
+          "value": 0.36687201048803758,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.y",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.joint",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        },
+        {
+          "path": "z.lambda_estimates.residual",
+          "value": 0,
+          "rtol": 9.9999999999999995e-07,
+          "atol": 9.9999999999999995e-08,
+          "reason": "Independent optimizers on a smooth likelihood, bounded by double-precision curvature"
+        }
+      ]
+    }
+  ],
+  "operation": "pgls"
+}

@@ -1,0 +1,215 @@
+{
+ "operation": "sqs",
+ "quorum": 0.7,
+ "approximation": "under",
+ "trials": 100,
+ "seed": 123,
+ "curve": {
+  "index_name": "sample",
+  "index": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "columns": {
+   "sample": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "quorum": [
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7
+   ],
+   "richness": [
+    2.84,
+    2.98,
+    2.66,
+    3.65,
+    3.14,
+    2.64,
+    3.08,
+    3.04,
+    2.87,
+    3.31
+   ],
+   "sd": [
+    0.8957813586050127,
+    0.8759410523960658,
+    0.8192137151629671,
+    0.7833494518006403,
+    0.8991578551538368,
+    0.8935232724354963,
+    0.9814439990301653,
+    0.9311663154725405,
+    0.8836906081367454,
+    1.0317681205316698
+   ]
+  }
+ },
+ "samples": {
+  "index_name": "sample",
+  "index": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "columns": {
+   "total": [
+    103,
+    100,
+    101,
+    101,
+    100,
+    101,
+    101,
+    100,
+    101,
+    100
+   ],
+   "f1": [
+    3,
+    4,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "good_u": [
+    0.970873786407767,
+    0.96,
+    0.9702970297029703,
+    0.9801980198019802,
+    0.97,
+    0.9702970297029703,
+    0.9702970297029703,
+    0.97,
+    0.9702970297029703,
+    0.97
+   ],
+   "observed_richness": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ]
+  }
+ },
+ "sample_ids": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10"
+ ],
+ "values": [
+  2.84,
+  2.98,
+  2.66,
+  3.65,
+  3.14,
+  2.64,
+  3.08,
+  3.04,
+  2.87,
+  3.31
+ ],
+ "sd": [
+  0.8957813586050127,
+  0.8759410523960658,
+  0.8192137151629671,
+  0.7833494518006403,
+  0.8991578551538368,
+  0.8935232724354963,
+  0.9814439990301653,
+  0.9311663154725405,
+  0.8836906081367454,
+  1.0317681205316698
+ ],
+ "warnings": [],
+ "diagnostics": [
+  {
+   "code": "monte_carlo_mean",
+   "message": "Mean richness over 100 random draw orders; the Monte Carlo standard error of each value is sd / sqrt(trials)",
+   "details": {}
+  }
+ ],
+ "record": {
+  "id": "eb93b36becdb692f088973af102d4255868b318258906b343a6bbc83f6a4b044",
+  "operation": "sqs",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "cfb35f35f936889340b4849abd4ba457fe6119bf1e64997c8786a6c74dd9212c"
+   },
+   "quorum": 0.7,
+   "approximation": "under",
+   "trials": 100,
+   "seed": 123
+  },
+  "conventions": [
+   "individual-based SQS of each sample (Alroy 2010), as divDyn::subtrialSQS with one bin, singleton = 'occ', fcorr = 'good', excludeDominant = FALSE, largestColl = FALSE",
+   "share of taxon i = (x_i/N) * u with Good's u = 1 - f1/N (f1 = singleton taxa); no dominant-taxon exclusion",
+   "specimens drawn in random order without replacement; a taxon's share is added when it is first drawn",
+   "approximation='under': richness = number of taxa whose cumulative share is <= quorum (at least 1); 'over': one more, the taxon that crosses the quorum",
+   "a sample with u <= quorum cannot reach the quorum and is reported as NaN with a warning",
+   "comparisons are exact: integer specimen sums against quorum * N^2 / (N - f1), with the quorum read as its decimal value, so a cumulative share equal to the quorum counts as within it (divDyn compares floating-point sums, which can resolve such ties either way)",
+   "Monte Carlo over `trials` random orders; the order of first appearance is drawn exactly by sorting Exp(1)/x_i keys (equivalent to shuffling specimens); every quorum uses the same draws"
+  ],
+  "inputs": {},
+  "rng": {
+   "seed": 123,
+   "seed_drawn": false,
+   "bit_generator": "PCG64",
+   "numpy": "2.5.4"
+  },
+  "parents": {
+   "x": "cfb35f35f936889340b4849abd4ba457fe6119bf1e64997c8786a6c74dd9212c"
+  }
+ }
+}

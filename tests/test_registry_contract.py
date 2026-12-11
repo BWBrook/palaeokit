@@ -2,6 +2,7 @@
 
 import importlib.util
 import inspect
+import json
 import re
 import typing
 from pathlib import Path
@@ -23,7 +24,7 @@ def _builder():
 
 
 def planned_inventory():
-    block = re.search(r"```inventory\n(.*?)```", (ROOT / "docs/cycle-1-plan.md").read_text(), re.S).group(1)
+    block = re.search(r"```inventory\n(.*?)```", (ROOT / "docs/cycle-2-plan.md").read_text(), re.S).group(1)
     return {line.split(":")[0]: line.split(":")[1].split() for line in block.strip().splitlines()}
 
 
@@ -31,6 +32,35 @@ def test_generated_index_is_current():
     text, _, _, unknown = _builder().build()
     assert not unknown, f"oracle files name unregistered operations: {unknown}"
     assert (ROOT / "src/palaeokit/_index.py").read_text() == text, "run: uv run python scripts/build_index.py"
+
+
+@pytest.mark.parametrize("defect", ["missing_tuple", "unapproved_cap"])
+def test_index_check_rejects_an_uncovered_tuple_or_new_cap_breach(defect, tmp_path, monkeypatch, capsys):
+    builder = _builder()
+    text, rows, gaps, unknown = builder.build()
+    path = tmp_path / "index.py"
+    path.write_text(text)
+    monkeypatch.setattr(builder, "INDEX_PATH", path)
+    monkeypatch.setattr(builder.sys, "argv", ["build_index.py", "--check"])
+    if defect == "missing_tuple":
+        rows["dca"]["variants"].pop(("True", "True"))
+    else:
+        row = rows["redfit"]
+        axis = row["parameters"].index("window")
+        for name in ("extra_taper_a", "extra_taper_b"):
+            for original in list(row["variants"]):
+                key = list(original)
+                key[axis] = name
+                row["variants"][tuple(key)] = ("r",)
+    monkeypatch.setattr(builder, "build", lambda: (text, rows, gaps, unknown))
+    assert builder.main() == 1
+    report = json.loads(capsys.readouterr().out)
+    if defect == "missing_tuple":
+        assert report["missing_tuples"] == {"dca": [["True", "True"]]}
+        assert report["unexpected_over_cap"] == {}
+    else:
+        assert report["unexpected_over_cap"] == {"redfit": 16}
+        assert report["missing_tuples"] == {}
 
 
 def test_catalog_matches_the_committed_plan_inventory():
@@ -82,7 +112,22 @@ def test_independent_classes_require_independent_sources():
             builder.independent_source({"class": "exact", "source": source}, generators)
 
 
-def test_result_tiers_follow_the_selected_option():
+def test_shared_definitions_cannot_promote_single_source_options():
+    from palaeokit._registry import maturity_of
+
+    for name, args in [
+        ("cla", {}),
+        ("spherical_summary", {"format": "trend_plunge", "projection": "schmidt"}),
+        ("survival", {"method": "breslow"}),
+        ("survival", {"method": "tarone_ware"}),
+        ("disparity", {"data_type": "discrete"}),
+        ("time_frequency", {"method": "stft", "wavelet": "morlet"}),
+    ]:
+        assert maturity_of(name, args) == "cross-checked"
+    assert maturity_of("survival", {"method": "logrank"}) == "verified"
+
+
+def test_result_tiers_follow_the_selected_option(monkeypatch):
     import json
     from oracle_runner import run_steps
 
@@ -90,9 +135,18 @@ def test_result_tiers_follow_the_selected_option():
     assert pk.distance(counts, "bray_curtis").maturity == pk.distance(counts, "jaccard").maturity == "verified"
     assert pk.distance(counts, "raup_crick").record.maturity == "cross-checked"
     assert pk.pca(pk.hellinger(counts), matrix="covariance", constant="drop").record.maturity == "cross-checked"
-    with pytest.warns(pk.MaturityWarning, match="combination"):
-        untested = pk.mann_whitney([1, 2], [3, 4], alternative="greater", method="normal", correct=False)
+    from palaeokit import _registry
+    with monkeypatch.context() as patch:
+        patch.setattr(_registry, "REGISTRY", {})
+
+        @_registry.operation(domain="univariate", summary="Synthetic operation without oracle evidence")
+        def unindexed():
+            return pk.Result("unindexed", {"value": 0})
+
+        with pytest.warns(pk.MaturityWarning, match="combination"):
+            untested = unindexed()
     assert untested.record.maturity == "experimental"
+    assert pk.mann_whitney([1, 2], [3, 4], alternative="greater", method="normal", correct=False).maturity != "experimental"
     assert pk.catalog().row("distance")["maturity"] == "cross-checked"  # metric is required
     assert pk.catalog().row("ripley_k")["maturity"] == pk.catalog().row("procrustes")["maturity"] == "cross-checked"
     for file, case_id, expected in (

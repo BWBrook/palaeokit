@@ -1,0 +1,250 @@
+{
+ "class": "exact",
+ "operation": "hclust",
+ "source": {
+  "derivation": "Only adjacent intervals can merge. The first is (10,1). Recompute min, max, mean pair distance or sqrt(2ab/(a+b))*centroid distance after each adjacent merge.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "adjacent-single",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        10,
+        1,
+        11
+       ],
+       [
+        10,
+        0,
+        9,
+        1
+       ],
+       [
+        1,
+        9,
+        0,
+        10
+       ],
+       [
+        11,
+        1,
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "single",
+      "constrained": true,
+      "k": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.heights",
+     "value": [
+      9,
+      1,
+      1
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  },
+  {
+   "id": "adjacent-average",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        10,
+        1,
+        11
+       ],
+       [
+        10,
+        0,
+        9,
+        1
+       ],
+       [
+        1,
+        9,
+        0,
+        10
+       ],
+       [
+        11,
+        1,
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "average",
+      "constrained": true,
+      "k": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.heights",
+     "value": [
+      9,
+      5.5,
+      7.333333333333333
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  },
+  {
+   "id": "adjacent-complete",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        10,
+        1,
+        11
+       ],
+       [
+        10,
+        0,
+        9,
+        1
+       ],
+       [
+        1,
+        9,
+        0,
+        10
+       ],
+       [
+        11,
+        1,
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "complete",
+      "constrained": true,
+      "k": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.heights",
+     "value": [
+      9,
+      10,
+      11
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  },
+  {
+   "id": "adjacent-ward",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        10,
+        1,
+        11
+       ],
+       [
+        10,
+        0,
+        9,
+        1
+       ],
+       [
+        1,
+        9,
+        0,
+        10
+       ],
+       [
+        11,
+        1,
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "ward",
+      "constrained": true,
+      "k": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.heights",
+     "value": [
+      9,
+      6.3508529610858835,
+      8.981462390204987
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

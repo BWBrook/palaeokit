@@ -1,0 +1,402 @@
+{
+ "class": "r",
+ "operation": "mardia_watson_wheeler",
+ "source": {
+  "generator": "references/r/b4-geometry/cycle2_circ_oracles.R",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "circular": "0.5.2"
+  },
+  "note": "circular::watson.wheeler.test, tie-free groups. Its two-group statistic receives the N/(N-1) adjustment to the k-group convention. The axial inputs are half the R angles.",
+  "upstream_file": "morphometrics/mardia_watson_wheeler.r.json",
+  "upstream_sha256": "e96b7abfab8bf3f9d5eb0c7678b0a878de4748effbd491b21d7a2238312235f6",
+  "adapter": "scripts/harvest_b4_geometry.py",
+  "generator_sha256": "22bd9ab33931436a31d39cb93fea9410343dabd045b7ea9fad682e95fe3670c8"
+ },
+ "cases": [
+  {
+   "id": "mww-three-groups-degrees",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       85.84,
+       1.08,
+       45.49,
+       318.61,
+       321.91,
+       68.33,
+       26.39,
+       12.04,
+       328.11,
+       45.27,
+       347.65,
+       43.66,
+       68.26,
+       116.49,
+       98.77,
+       120.2,
+       96.78,
+       98.06,
+       45.19,
+       358.11,
+       60.97,
+       98.85,
+       111.81,
+       25.4,
+       197.75,
+       237.49,
+       11.86,
+       77.75,
+       314.19,
+       142.49,
+       129.25,
+       358.94,
+       5.13
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c"
+      ],
+      "unit": "degrees"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 12.633425113054745,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "circular watson.wheeler.test W (k-sample form)"
+    },
+    {
+     "path": "r.df",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "double-precision arithmetic",
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.013213035038528602,
+     "rtol": 1e-10,
+     "atol": 1e-15,
+     "reason": "circular watson.wheeler.test p"
+    }
+   ]
+  },
+  {
+   "id": "mww-three-groups-degrees-axial",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       42.92,
+       0.54,
+       22.745,
+       159.305,
+       160.955,
+       34.165,
+       13.195,
+       6.02,
+       164.055,
+       22.635,
+       173.825,
+       21.83,
+       34.13,
+       58.245,
+       49.385,
+       60.1,
+       48.39,
+       49.03,
+       22.595,
+       179.055,
+       30.485,
+       49.425,
+       55.905,
+       12.7,
+       98.875,
+       118.745,
+       5.93,
+       38.875,
+       157.095,
+       71.245,
+       64.625,
+       179.47,
+       2.565
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c"
+      ],
+      "unit": "degrees",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 12.633425113054745,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "circular watson.wheeler.test W (k-sample form)"
+    },
+    {
+     "path": "r.df",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "double-precision arithmetic",
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.013213035038528602,
+     "rtol": 1e-10,
+     "atol": 1e-15,
+     "reason": "circular watson.wheeler.test p"
+    }
+   ],
+   "upstream_case": "mww-three-groups-degrees"
+  },
+  {
+   "id": "mww-two-groups-radians",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       1.4981906299119325,
+       0.01884955592153876,
+       0.7939502767322205,
+       5.560793529779133,
+       5.618389395094947,
+       1.1925834778877253,
+       0.46059238960130355,
+       0.21013764194011728,
+       5.7265998087185945,
+       0.790110552377833,
+       6.067637144558286,
+       0.7620107514207242,
+       0.44331363000655966,
+       3.4513885958187864,
+       4.144982440561333,
+       0.20699604928652748,
+       1.3569934934255912,
+       5.483649976840984,
+       2.4869196511667204,
+       2.255838058202671,
+       6.264684817108446,
+       0.0895353906273091
+      ],
+      "groups": [
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q"
+      ],
+      "unit": "radians"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 1.350252590742866,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "circular watson.wheeler.test W times N/(N - 1) (its k = 2 form uses N - 1; Mardia's k-sample form uses N)"
+    },
+    {
+     "path": "r.df",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "double-precision arithmetic",
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.5090921205687752,
+     "rtol": 1e-10,
+     "atol": 1e-15,
+     "reason": "pchisq of the rescaled W on 2 df"
+    }
+   ]
+  },
+  {
+   "id": "mww-two-groups-radians-axial",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       0.7490953149559663,
+       0.00942477796076938,
+       0.39697513836611026,
+       2.7803967648895664,
+       2.8091946975474733,
+       0.5962917389438627,
+       0.23029619480065178,
+       0.10506882097005864,
+       2.8632999043592973,
+       0.3950552761889165,
+       3.033818572279143,
+       0.3810053757103621,
+       0.22165681500327983,
+       1.7256942979093932,
+       2.0724912202806665,
+       0.10349802464326374,
+       0.6784967467127956,
+       2.741824988420492,
+       1.2434598255833602,
+       1.1279190291013355,
+       3.132342408554223,
+       0.04476769531365455
+      ],
+      "groups": [
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q",
+       "q"
+      ],
+      "unit": "radians",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 1.350252590742866,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "circular watson.wheeler.test W times N/(N - 1) (its k = 2 form uses N - 1; Mardia's k-sample form uses N)"
+    },
+    {
+     "path": "r.df",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "double-precision arithmetic",
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.5090921205687752,
+     "rtol": 1e-10,
+     "atol": 1e-15,
+     "reason": "pchisq of the rescaled W on 2 df"
+    }
+   ],
+   "upstream_case": "mww-two-groups-radians"
+  }
+ ]
+}

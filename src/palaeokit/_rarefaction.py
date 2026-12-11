@@ -183,7 +183,7 @@ def _sizes(sizes, totals, sample_ids, points):
                         "sizes='minimum_total' resolves to the smallest sample total; sizes larger than any total are refused"),
            variants=("sizes",), plot="diversity:rarefaction")
 def rarefy(x, sizes: Literal["minimum_total", "curve"] | tuple[int, ...] | list[int] = "minimum_total", *,
-           points: int = 20):
+           points: int = 20, unconditional: bool = False, q: int = 0):
     """Exact individual-based rarefaction of each sample of specimen counts.
 
     For every sample and subsample size m, the expected number of taxa in m specimens drawn without
@@ -211,10 +211,16 @@ def rarefy(x, sizes: Literal["minimum_total", "curve"] | tuple[int, ...] | list[
     totals = [sum(row) for row in rows]
     resolved, size_lists = _sizes(sizes, totals, table.samples, points)
     _budget(table.samples, rows, size_lists)
+    if q not in (0,1,2):
+        raise PalaeoError("invalid_option","Rarefied Hill orders available are 0, 1 and 2")
     warnings, diagnostics = list(table.warnings), []
     sample_columns = {"total": [], "observed_richness": [], "f1": [], "f2": [], "full_coverage": [], "coverage_boundary": []}
     long = {"sample": [], "size": [], "expected_richness": [], "variance": [], "conditional_sd": [], "coverage": [],
             "variance_clamped": []}
+    if q:
+        long["hill"] = []
+    if unconditional:
+        long["unconditional_variance"] = []
     unavailable, boundary = [], []
     for sample_id, row, total, sample_sizes in zip(table.samples, rows, totals, size_lists):
         f1, f2 = row.count(1), row.count(2)
@@ -227,6 +233,26 @@ def rarefy(x, sizes: Literal["minimum_total", "curve"] | tuple[int, ...] | list[
             sample_columns[key].append(value)
         for m in sample_sizes:
             estimate = _estimate(row, m, full, total)
+            if unconditional:
+                from ._diversity import _chao1_row
+                inclusion = 1 - (1 - m/total)**np.asarray(row,dtype=float)
+                s_est = _chao1_row(row,"classic")
+                long["unconditional_variance"].append(max(0.,inclusion@inclusion-inclusion.sum()**2/s_est))
+            if q == 1:
+                from scipy.stats import hypergeom
+                entropy = 0.
+                for abundance in row:
+                    bottom = max(1, m-total+abundance)
+                    top = min(m, abundance)
+                    if top-bottom > MAX_PRODUCT_FACTORS:
+                        raise PalaeoError("resource_limit","Rarefied Shannon needs too many hypergeometric terms")
+                    k = np.arange(bottom,top+1)
+                    p = k/m
+                    entropy -= np.sum(p*np.log(p)*hypergeom.pmf(k,total,abundance,m))
+                long["hill"].append(math.exp(entropy))
+            elif q == 2:
+                same = sum(v*(v-1) for v in row)/(total*(total-1)) if total>1 else 0
+                long["hill"].append(1/(1/m + (m-1)/m*same))
             if estimate["variance_clamped"]:
                 warnings.append({"code": "variance_rounding_clamped", "message": "Rounding-scale negative conditional variance set to zero",
                                  "details": {"sample_id": sample_id, "size": m}})
@@ -244,11 +270,13 @@ def rarefy(x, sizes: Literal["minimum_total", "curve"] | tuple[int, ...] | list[
     estimates = Table(long, index=long["sample"], index_name="sample")
     fields = {"sizes_requested": sizes if isinstance(sizes, str) else [int(size) for size in sizes], "sizes": resolved,
               "samples": samples, "estimates": estimates, "taxa": table.taxa, "sample_ids": table.samples}
+    if q:
+        fields["q"] = q
     headline = ("estimates",)
     if resolved is not None and len(resolved) == 1:
-        fields["values"] = np.asarray(long["expected_richness"])
+        fields["values"] = np.asarray(long["hill" if q else "expected_richness"])
         if len(table.samples) == 1:
-            fields["value"] = long["expected_richness"][0]
+            fields["value"] = fields["values"][0]
             headline = ("value",)
     return Result("rarefy", fields, warnings=warnings, diagnostics=diagnostics, headline=headline)
 

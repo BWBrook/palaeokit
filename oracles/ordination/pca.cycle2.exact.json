@@ -1,0 +1,70 @@
+{
+ "class": "exact",
+ "operation": "pca",
+ "source": {
+  "derivation": "For two variables with r=1/2 the correlation determinant is 3/4. Bartlett multiplier is 5-9/6. Partial and ordinary correlations have equal magnitude, giving KMO=1/2.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "two-variable-kmo-and-sphericity",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0
+       ],
+       "y": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "id": "z",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "correlation"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.kmo",
+     "value": 0.5,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.sphericity.df",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.sphericity.statistic",
+     "value": 1.0068872535812332,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

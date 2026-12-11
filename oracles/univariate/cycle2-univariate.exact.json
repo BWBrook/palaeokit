@@ -1,0 +1,5963 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_cycle2_univariate.py",
+  "kind": "analytical references",
+  "note": "Analytical regression and GLM fits, closed moments, risk sets, exhaustive signs and label splits. Location, dispersion, model and resampling statistics have separately computed expectations."
+ },
+ "cases": [
+  {
+   "id": "moments-none",
+   "operation": "summary_stats",
+   "steps": [
+    {
+     "id": "r",
+     "op": "summary_stats",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       4,
+       8
+      ],
+      "bootstrap": "none",
+      "n_boot": 99,
+      "seed": 12,
+      "confidence": 0.8
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistics.estimate.3",
+     "value": 3.8,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.10",
+     "value": 4,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.11",
+     "value": 0.9989840732811563,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.12",
+     "value": 1.2384259259259256,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "moments-basic",
+   "operation": "summary_stats",
+   "steps": [
+    {
+     "id": "r",
+     "op": "summary_stats",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       4,
+       8
+      ],
+      "bootstrap": "basic",
+      "n_boot": 99,
+      "seed": 12,
+      "confidence": 0.8
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistics.estimate.3",
+     "value": 3.8,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.10",
+     "value": 4,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.11",
+     "value": 0.9989840732811563,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.12",
+     "value": 1.2384259259259256,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "moments-percentile",
+   "operation": "summary_stats",
+   "steps": [
+    {
+     "id": "r",
+     "op": "summary_stats",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       4,
+       8
+      ],
+      "bootstrap": "percentile",
+      "n_boot": 99,
+      "seed": 12,
+      "confidence": 0.8
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistics.estimate.3",
+     "value": 3.8,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.10",
+     "value": 4,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.11",
+     "value": 0.9989840732811563,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.12",
+     "value": 1.2384259259259256,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "moments-bca",
+   "operation": "summary_stats",
+   "steps": [
+    {
+     "id": "r",
+     "op": "summary_stats",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       4,
+       8
+      ],
+      "bootstrap": "bca",
+      "n_boot": 99,
+      "seed": 12,
+      "confidence": 0.8
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistics.estimate.3",
+     "value": 3.8,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.10",
+     "value": 4,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.11",
+     "value": 0.9989840732811563,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics.estimate.12",
+     "value": 1.2384259259259256,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "t",
+   "operation": "one_sample_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "one_sample_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "null": 0.0,
+      "method": "t"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.8203031124295959,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.45811210015354653,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "wilcoxon_exact",
+   "operation": "one_sample_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "one_sample_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "null": 0.0,
+      "method": "wilcoxon_exact"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 11.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.4375,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "wilcoxon_asymptotic",
+   "operation": "one_sample_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "one_sample_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "null": 0.0,
+      "method": "wilcoxon_asymptotic"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 11.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.3430278273111821,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "crawford_howell",
+   "operation": "one_sample_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "one_sample_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "null": 0.0,
+      "method": "crawford_howell"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": -0.3348873433115685,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.7545351241843273,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "binomial",
+   "operation": "one_sample_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "one_sample_test",
+     "args": {
+      "x": 3,
+      "null": 0.5,
+      "method": "binomial",
+      "trials": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.447213595499958,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_exact",
+     "value": 1.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.proportion",
+     "value": 0.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.clopper_pearson",
+     "value": [
+      0.14663279963467313,
+      0.9472550494736829
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "t",
+   "operation": "paired_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "paired_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "y": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "method": "t",
+      "permutations": 127,
+      "seed": 29
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.8203031124295959,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.45811210015354653,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "permutation",
+   "operation": "paired_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "paired_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "y": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "method": "permutation",
+      "permutations": 127,
+      "seed": 29
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 1.2,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.5,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.permutations",
+     "value": 32,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "wilcoxon_exact",
+   "operation": "paired_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "paired_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "y": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "method": "wilcoxon_exact",
+      "permutations": 127,
+      "seed": 29
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 11.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.4375,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "wilcoxon_monte_carlo",
+   "operation": "paired_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "paired_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "y": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "method": "wilcoxon_monte_carlo",
+      "permutations": 127,
+      "seed": 29
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 11.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "wilcoxon_asymptotic",
+   "operation": "paired_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "paired_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "y": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "method": "wilcoxon_asymptotic",
+      "permutations": 127,
+      "seed": 29
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 11.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.3430278273111821,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "operation": "paired_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "paired_test",
+     "args": {
+      "x": [
+       -4,
+       1,
+       2,
+       2,
+       5
+      ],
+      "y": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "method": "sign",
+      "permutations": 127,
+      "seed": 29
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.375,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "shapiro_wilk",
+   "operation": "normality_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "normality_test",
+     "args": {
+      "x": [
+       -2,
+       1,
+       5
+      ],
+      "method": "shapiro_wilk",
+      "simulations": 29,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.9932432432432432,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.8428332015350601,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "anderson_darling",
+   "operation": "normality_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "normality_test",
+     "args": {
+      "x": [
+       -4,
+       0,
+       1,
+       3,
+       9
+      ],
+      "method": "anderson_darling",
+      "simulations": 29,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.22271733413873918,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "lilliefors",
+   "operation": "normality_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "normality_test",
+     "args": {
+      "x": [
+       -4,
+       0,
+       1,
+       3,
+       9
+      ],
+      "method": "lilliefors",
+      "simulations": 29,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.2005725954401809,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "jarque_bera",
+   "operation": "normality_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "normality_test",
+     "args": {
+      "x": [
+       -4,
+       0,
+       1,
+       3,
+       9
+      ],
+      "method": "jarque_bera",
+      "simulations": 29,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.2628022913906956,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.8768659528275348,
+     "rtol": 1e-09,
+     "atol": 1e-09,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "grubbs",
+   "operation": "outlier_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "outlier_test",
+     "args": {
+      "x": [
+       0,
+       1,
+       1,
+       1,
+       2,
+       12
+      ],
+      "method": "grubbs",
+      "seed": 11,
+      "simulations": 39
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 2.0212939888890924,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "rosner",
+   "operation": "outlier_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "outlier_test",
+     "args": {
+      "x": [
+       0,
+       1,
+       1,
+       1,
+       2,
+       12
+      ],
+      "method": "rosner",
+      "seed": 11,
+      "simulations": 39,
+      "max_outliers": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 2.0212939888890924,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.indices",
+     "value": [
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistics",
+     "value": [
+      2.0212939888890924,
+      1.414213562373095
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "dixon",
+   "operation": "outlier_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "outlier_test",
+     "args": {
+      "x": [
+       0,
+       1,
+       1,
+       1,
+       2,
+       12
+      ],
+      "method": "dixon",
+      "seed": 11,
+      "simulations": 39
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.8333333333333334,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "operation": "variance_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "variance_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       5,
+       6,
+       12
+      ],
+      "y": [
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      "method": "f",
+      "permutations": 999,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 1.8699999999999999,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_permutation",
+     "value": 0.6507936507936508,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "levene",
+   "operation": "variance_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "variance_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       5,
+       6,
+       12
+      ],
+      "y": [
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      "method": "levene"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.2058705267390431,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "brown_forsythe",
+   "operation": "variance_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "variance_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       5,
+       6,
+       12
+      ],
+      "y": [
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      "method": "brown_forsythe"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.1747572815533981,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "bartlett",
+   "operation": "variance_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "variance_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       5,
+       6,
+       12
+      ],
+      "y": [
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      "method": "bartlett"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.342724506868172,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "fligner_killeen_cv",
+   "operation": "variance_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "variance_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       5,
+       6,
+       12
+      ],
+      "y": [
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      "method": "fligner_killeen_cv"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.4344496105745628,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "ks",
+   "operation": "distribution_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "distribution_test",
+     "args": {
+      "x": [
+       0,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       4,
+       5
+      ],
+      "method": "ks",
+      "permutations": 99,
+      "seed": 7
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.p_permutation",
+     "value": 0.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.permutations",
+     "value": 20,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistic",
+     "value": 0.6666666666666667,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "anderson_darling",
+   "operation": "distribution_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "distribution_test",
+     "args": {
+      "x": [
+       0,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       4,
+       5
+      ],
+      "method": "anderson_darling",
+      "permutations": 99,
+      "seed": 7
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.p_permutation",
+     "value": 0.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.permutations",
+     "value": 20,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "brunner_munzel",
+   "operation": "distribution_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "distribution_test",
+     "args": {
+      "x": [
+       0,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       4,
+       5
+      ],
+      "method": "brunner_munzel",
+      "permutations": 99,
+      "seed": 7
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.p_permutation",
+     "value": 0.4,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.permutations",
+     "value": 20,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.118033988749895,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "mood_median",
+   "operation": "distribution_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "distribution_test",
+     "args": {
+      "x": [
+       0,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       4,
+       5
+      ],
+      "method": "mood_median"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.6666666666666666,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.median",
+     "value": 2.5,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "two-responses-group-means",
+   "operation": "linear_model",
+   "steps": [
+    {
+     "id": "r",
+     "op": "linear_model",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        7,
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       -1.3333333333333333
+      ]
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.wilks.lambda",
+     "value": 0.25581395348837205,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "polynomial-1",
+   "operation": "linear_model",
+   "steps": [
+    {
+     "id": "r",
+     "op": "linear_model",
+     "args": {
+      "x": [
+       -1.0,
+       -0.6666666666666667,
+       -0.33333333333333337,
+       0.0,
+       0.33333333333333326,
+       0.6666666666666667,
+       1.0
+      ],
+      "y": [
+       0.03125,
+       0.27083333333333326,
+       0.6979166666666666,
+       1.0,
+       1.3333333333333333,
+       1.6666666666666667,
+       2.0
+      ],
+      "degree": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.df_residual",
+     "value": 5,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "polynomial-2",
+   "operation": "linear_model",
+   "steps": [
+    {
+     "id": "r",
+     "op": "linear_model",
+     "args": {
+      "x": [
+       -1.0,
+       -0.75,
+       -0.5,
+       -0.25,
+       0.0,
+       0.25,
+       0.5,
+       0.75,
+       1.0
+      ],
+      "y": [
+       1.03125,
+       0.71875,
+       0.84375,
+       0.78125,
+       1.0,
+       1.3125,
+       1.75,
+       2.3125,
+       3.0
+      ],
+      "degree": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.df_residual",
+     "value": 6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "polynomial-3",
+   "operation": "linear_model",
+   "steps": [
+    {
+     "id": "r",
+     "op": "linear_model",
+     "args": {
+      "x": [
+       -1.0,
+       -0.8,
+       -0.6,
+       -0.4,
+       -0.19999999999999996,
+       0.0,
+       0.19999999999999996,
+       0.3999999999999999,
+       0.6000000000000001,
+       0.8,
+       1.0
+      ],
+      "y": [
+       0.03125,
+       0.20299999999999996,
+       0.7315,
+       0.571,
+       0.8632500000000001,
+       1.0,
+       1.248,
+       1.6239999999999999,
+       2.176,
+       2.9520000000000004,
+       4.0
+      ],
+      "degree": 3
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.df_residual",
+     "value": 7,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "polynomial-4",
+   "operation": "linear_model",
+   "steps": [
+    {
+     "id": "r",
+     "op": "linear_model",
+     "args": {
+      "x": [
+       -1.0,
+       -0.8333333333333334,
+       -0.6666666666666667,
+       -0.5,
+       -0.33333333333333337,
+       -0.16666666666666663,
+       0.0,
+       0.16666666666666674,
+       0.33333333333333326,
+       0.5,
+       0.6666666666666667,
+       0.8333333333333333,
+       1.0
+      ],
+      "y": [
+       1.03125,
+       0.6084104938271605,
+       0.9915123456790124,
+       0.375,
+       0.9093364197530864,
+       0.8260030864197531,
+       1.0,
+       1.1998456790123457,
+       1.493827160493827,
+       1.9375,
+       2.6049382716049387,
+       3.588734567901234,
+       5.0
+      ],
+      "degree": 4
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.df_residual",
+     "value": 8,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "polynomial-5",
+   "operation": "linear_model",
+   "steps": [
+    {
+     "id": "r",
+     "op": "linear_model",
+     "args": {
+      "x": [
+       -1.0,
+       -0.8571428571428572,
+       -0.7142857142857143,
+       -0.5714285714285714,
+       -0.4285714285714286,
+       -0.2857142857142857,
+       -0.1428571428571429,
+       0.0,
+       0.1428571428571428,
+       0.2857142857142858,
+       0.4285714285714286,
+       0.5714285714285714,
+       0.7142857142857142,
+       0.8571428571428572,
+       1.0
+      ],
+      "y": [
+       0.03125,
+       0.1374241387517105,
+       0.9746106532992205,
+       -0.010791634438031772,
+       1.1644125215683943,
+       0.5898546736478848,
+       0.9062425626227167,
+       1.0,
+       1.1666567501636222,
+       1.3992384125661927,
+       1.7391563039209854,
+       2.2520973403938833,
+       3.035163919795323,
+       4.224013803772238,
+       6.0
+      ],
+      "degree": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.df_residual",
+     "value": 9,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "stationary-precision",
+   "operation": "ar1_regression",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ar1_regression",
+     "args": {
+      "x": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       3,
+       4,
+       8
+      ],
+      "rho": 0.5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.7311827956989247,
+      2.2903225806451615
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "normal-identity",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "normal",
+      "link": "identity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      2,
+      3
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "normal-log",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "normal",
+      "link": "log"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.6931471805599453,
+      0.916290731874155
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "normal-reciprocal",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "normal",
+      "link": "reciprocal"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.5,
+      -0.3
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "gamma-reciprocal",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "gamma",
+      "link": "reciprocal"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.5,
+      -0.3
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "gamma-log",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "gamma",
+      "link": "log"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.6931471805599453,
+      0.916290731874155
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "gamma-identity",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "gamma",
+      "link": "identity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      2,
+      3
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "binomial-logit",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       0.25,
+       0.5,
+       0.25,
+       0.5,
+       0.75,
+       0.5
+      ],
+      "family": "binomial",
+      "link": "logit",
+      "trials": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      -0.6931471805599454,
+      1.0296194171811583
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.5833333333333334,
+      0.5833333333333334,
+      0.5833333333333334
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "binomial-identity",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       0.25,
+       0.5,
+       0.25,
+       0.5,
+       0.75,
+       0.5
+      ],
+      "family": "binomial",
+      "link": "identity",
+      "trials": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.3333333333333333,
+      0.25000000000000006
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.5833333333333334,
+      0.5833333333333334,
+      0.5833333333333334
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "binomial-log",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       0.25,
+       0.5,
+       0.25,
+       0.5,
+       0.75,
+       0.5
+      ],
+      "family": "binomial",
+      "link": "log",
+      "trials": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      -1.0986122886681098,
+      0.5596157879354229
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.5833333333333334,
+      0.5833333333333334,
+      0.5833333333333334
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "poisson-log",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "poisson",
+      "link": "log"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.6931471805599453,
+      0.916290731874155
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "poisson-identity",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "poisson",
+      "link": "identity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      2,
+      3
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "poisson-sqrt",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       3,
+       5,
+       7
+      ],
+      "family": "poisson",
+      "link": "sqrt"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      1.4142135623730951,
+      0.8218544151266947
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "linear",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       1.5,
+       2.0,
+       3,
+       5,
+       7,
+       9,
+       11,
+       13
+      ],
+      "model": "linear",
+      "start": [
+       2.17,
+       1.09
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      2,
+      1
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      1.5,
+      2.0,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "quadratic",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       2.5625,
+       2.25,
+       2,
+       3,
+       6,
+       11,
+       18,
+       27
+      ],
+      "model": "quadratic",
+      "start": [
+       1.09,
+       -2.1500000000000004,
+       3.25
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      1,
+      -2,
+      3
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2.5625,
+      2.25,
+      2,
+      3,
+      6,
+      11,
+      18,
+      27
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       0.75,
+       1.2071067811865475,
+       2.5,
+       6.156854249492381,
+       10.892304845413264,
+       16.5,
+       22.860679774997898,
+       29.893876913398138
+      ],
+      "model": "power",
+      "start": [
+       2.17,
+       1.6300000000000001,
+       0.55
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      2,
+      1.5,
+      0.5
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      0.75,
+      1.2071067811865475,
+      2.5,
+      6.156854249492381,
+      10.892304845413264,
+      16.5,
+      22.860679774997898,
+      29.893876913398138
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "exponential",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       2.793460981061558,
+       2.8942010912739393,
+       3.119830569091204,
+       3.6865425604686104,
+       4.451523733388339,
+       5.484140307283857,
+       6.878026884405677,
+       8.759576957295533
+      ],
+      "model": "exponential",
+      "start": [
+       1.306,
+       0.334,
+       1.6300000000000001
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      1.2,
+      0.3,
+      1.5
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2.793460981061558,
+      2.8942010912739393,
+      3.119830569091204,
+      3.6865425604686104,
+      4.451523733388339,
+      5.484140307283857,
+      6.878026884405677,
+      8.759576957295533
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "von_bertalanffy",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       2.4914689508796295,
+       3.2587633876370052,
+       4.48760552899823,
+       6.072357043761906,
+       6.942087115381846,
+       7.41940509894776,
+       7.681362762445671,
+       7.825128176337327
+      ],
+      "model": "von_bertalanffy",
+      "start": [
+       8.65,
+       0.8740000000000001,
+       0.658
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      8,
+      0.8,
+      0.6
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2.4914689508796295,
+      3.2587633876370052,
+      4.48760552899823,
+      6.072357043761906,
+      6.942087115381846,
+      7.41940509894776,
+      7.681362762445671,
+      7.825128176337327
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "michaelis_menten",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       0.8888888888888888,
+       1.6,
+       2.6666666666666665,
+       4.0,
+       4.8,
+       5.333333333333333,
+       5.714285714285714,
+       6.0
+      ],
+      "model": "michaelis_menten",
+      "start": [
+       8.65,
+       2.17
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      8,
+      2
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      0.8888888888888888,
+      1.6,
+      2.6666666666666665,
+      4.0,
+      4.8,
+      5.333333333333333,
+      5.714285714285714,
+      6.0
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "logistic",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       2.273779501458546,
+       2.5689900106550683,
+       3.2131663844848046,
+       4.598253754282514,
+       5.850650653901681,
+       6.765727128781063,
+       7.335464497925972,
+       7.655599604090143
+      ],
+      "model": "logistic",
+      "start": [
+       8.65,
+       3.25,
+       0.766
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      8,
+      3,
+      0.7
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      2.273779501458546,
+      2.5689900106550683,
+      3.2131663844848046,
+      4.598253754282514,
+      5.850650653901681,
+      6.765727128781063,
+      7.335464497925972,
+      7.655599604090143
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "gompertz",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       1.3695027756912375,
+       1.6851253884347288,
+       2.3782863854821525,
+       3.8331336703041226,
+       5.120137127373874,
+       6.102942153869018,
+       6.788782002685017,
+       7.241782696916228
+      ],
+      "model": "gompertz",
+      "start": [
+       8.65,
+       -2.1500000000000004,
+       -0.53
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      8,
+      -2,
+      -0.5
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      1.3695027756912375,
+      1.6851253884347288,
+      2.3782863854821525,
+      3.8331336703041226,
+      5.120137127373874,
+      6.102942153869018,
+      6.788782002685017,
+      7.241782696916228
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "gaussian",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       0.5790152206819073,
+       0.9132940800774951,
+       1.9948176702183693,
+       5.65318622286173,
+       8.0,
+       5.65318622286173,
+       1.9948176702183693,
+       0.35149546898725936
+      ],
+      "model": "gaussian",
+      "start": [
+       8.65,
+       3.25,
+       1.306
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      8,
+      3,
+      1.2
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      0.5790152206819073,
+      0.9132940800774951,
+      1.9948176702183693,
+      5.65318622286173,
+      8.0,
+      5.65318622286173,
+      1.9948176702183693,
+      0.35149546898725936
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "hill",
+   "operation": "nonlinear_fit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "nonlinear_fit",
+     "args": {
+      "x": [
+       0.25,
+       0.5,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       1.092307692307692,
+       1.3529411764705879,
+       2.2,
+       4.0,
+       5.153846153846153,
+       5.8,
+       6.172413793103448,
+       6.4
+      ],
+      "model": "hill",
+      "start": [
+       1.09,
+       2.17,
+       2.17,
+       7.57
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients.estimate",
+     "value": [
+      1,
+      2,
+      2,
+      7
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      1.092307692307692,
+      1.3529411764705879,
+      2.2,
+      4.0,
+      5.153846153846153,
+      5.8,
+      6.172413793103448,
+      6.4
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "normal",
+   "operation": "mixture",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       5,
+       8,
+       10
+      ],
+      "family": "normal",
+      "components": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.means",
+     "value": [
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.weights",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -15.421386478210174,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.aicc",
+     "value": 38.84277295642035,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "lognormal",
+   "operation": "mixture",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       5,
+       8,
+       10
+      ],
+      "family": "lognormal",
+      "components": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.means",
+     "value": [
+      5.252196027525102
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.weights",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -15.184065764525112,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.aicc",
+     "value": 38.368131529050224,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "exponential",
+   "operation": "mixture",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       5,
+       8,
+       10
+      ],
+      "family": "exponential",
+      "components": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.means",
+     "value": [
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.weights",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -15.656627474604603,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.aicc",
+     "value": 34.31325494920921,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "poisson",
+   "operation": "mixture",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       5,
+       8,
+       10
+      ],
+      "family": "poisson",
+      "components": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.means",
+     "value": [
+      5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.weights",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -16.08457085648769,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.aicc",
+     "value": 35.16914171297538,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "logrank",
+   "operation": "survival",
+   "steps": [
+    {
+     "id": "r",
+     "op": "survival",
+     "args": {
+      "time": [
+       1,
+       2,
+       3,
+       4,
+       1,
+       2,
+       3,
+       4
+      ],
+      "event": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "method": "logrank"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.23076923076923078,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.curves.survival",
+     "value": [
+      0.75,
+      1.0,
+      0.75,
+      0.6666666666666666,
+      0.375,
+      0.3333333333333333,
+      0.375,
+      0.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "breslow",
+   "operation": "survival",
+   "steps": [
+    {
+     "id": "r",
+     "op": "survival",
+     "args": {
+      "time": [
+       1,
+       2,
+       3,
+       4,
+       1,
+       2,
+       3,
+       4
+      ],
+      "event": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "method": "breslow"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.curves.survival",
+     "value": [
+      0.75,
+      1.0,
+      0.75,
+      0.6666666666666666,
+      0.375,
+      0.3333333333333333,
+      0.375,
+      0.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "tarone_ware",
+   "operation": "survival",
+   "steps": [
+    {
+     "id": "r",
+     "op": "survival",
+     "args": {
+      "time": [
+       1,
+       2,
+       3,
+       4,
+       1,
+       2,
+       3,
+       4
+      ],
+      "event": [
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "method": "tarone_ware"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.05024047358083547,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.curves.survival",
+     "value": [
+      0.75,
+      1.0,
+      0.75,
+      0.6666666666666666,
+      0.375,
+      0.3333333333333333,
+      0.375,
+      0.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "fixed-None",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "fixed"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      5.4,
+      3.2666666666666666,
+      0.06666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "fixed-type2",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "fixed",
+      "ss": "type2"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      5.4,
+      3.2666666666666666,
+      0.06666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "fixed-type3",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "fixed",
+      "ss": "type3"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      5.4,
+      3.2666666666666666,
+      0.06666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "random-None",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "random"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      81.0,
+      49.0,
+      0.06666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "random-type2",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "random",
+      "ss": "type2"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      81.0,
+      49.0,
+      0.06666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "random-type3",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "random",
+      "ss": "type3"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      81.0,
+      49.0,
+      0.06666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "nested-None",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "nested"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      3.24,
+      1.6666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "nested-type2",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "nested",
+      "ss": "type2"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      3.24,
+      1.6666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "nested-type3",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "nested",
+      "ss": "type3"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      3.24,
+      1.6666666666666667
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "blocked-None",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "blocked"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      6.639344262295082,
+      4.016393442622951
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "blocked-type2",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "blocked",
+      "ss": "type2"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      6.639344262295082,
+      4.016393442622951
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "blocked-type3",
+   "operation": "anova_two_way",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_two_way",
+     "args": {
+      "y": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "a": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "b": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "model": "blocked",
+      "ss": "type3"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      6.639344262295082,
+      4.016393442622951
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "two-way-paired-contrasts",
+   "operation": "anova_rm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova_rm",
+     "args": {
+      "x": [
+       [
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       [
+        [
+         3,
+         6
+        ],
+        [
+         6,
+         8
+        ]
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         9
+        ]
+       ],
+       [
+        [
+         2,
+         3
+        ],
+        [
+         6,
+         8
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F",
+     "value": [
+      42.88235294117647,
+      32.111111111111114,
+      1.3738317757009344
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.tests.epsilon_gg",
+     "value": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.tests.epsilon_hf",
+     "value": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "holm",
+   "operation": "friedman",
+   "steps": [
+    {
+     "id": "r",
+     "op": "friedman",
+     "args": {
+      "x": [
+       [
+        1,
+        3,
+        5
+       ],
+       [
+        2,
+        4,
+        8
+       ],
+       [
+        3,
+        6,
+        9
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "adjust": "holm"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 8.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.pairs.p_value",
+     "value": [
+      0.125,
+      0.125,
+      0.125
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.pairs.p_adjusted",
+     "value": [
+      0.375,
+      0.375,
+      0.375
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "bonferroni",
+   "operation": "friedman",
+   "steps": [
+    {
+     "id": "r",
+     "op": "friedman",
+     "args": {
+      "x": [
+       [
+        1,
+        3,
+        5
+       ],
+       [
+        2,
+        4,
+        8
+       ],
+       [
+        3,
+        6,
+        9
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "adjust": "bonferroni"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 8.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.pairs.p_value",
+     "value": [
+      0.125,
+      0.125,
+      0.125
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.pairs.p_adjusted",
+     "value": [
+      0.375,
+      0.375,
+      0.375
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "none",
+   "operation": "friedman",
+   "steps": [
+    {
+     "id": "r",
+     "op": "friedman",
+     "args": {
+      "x": [
+       [
+        1,
+        3,
+        5
+       ],
+       [
+        2,
+        4,
+        8
+       ],
+       [
+        3,
+        6,
+        9
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "adjust": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 8.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.pairs.p_value",
+     "value": [
+      0.125,
+      0.125,
+      0.125
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.pairs.p_adjusted",
+     "value": [
+      0.125,
+      0.125,
+      0.125
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "equal-covariate-means",
+   "operation": "ancova",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ancova",
+     "args": {
+      "x": [
+       0,
+       1,
+       2,
+       0,
+       1,
+       2
+      ],
+      "y": [
+       1,
+       4,
+       5,
+       4,
+       5,
+       7
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.75,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.adjusted_means.mean",
+     "value": [
+      3.3333333333333335,
+      5.333333333333333
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "pearson",
+   "operation": "correlation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "correlation",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ],
+      "y": [
+       2,
+       4,
+       3,
+       7,
+       8
+      ],
+      "method": "pearson"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.9138462483984822,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "spearman",
+   "operation": "correlation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "correlation",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ],
+      "y": [
+       2,
+       4,
+       3,
+       7,
+       8
+      ],
+      "method": "spearman"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.9,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "kendall",
+   "operation": "correlation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "correlation",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ],
+      "y": [
+       2,
+       4,
+       3,
+       7,
+       8
+      ],
+      "method": "kendall"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.8,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "partial",
+   "operation": "correlation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "correlation",
+     "args": {
+      "x": [
+       [
+        1,
+        2,
+        0.0
+       ],
+       [
+        2,
+        4,
+        2.0
+       ],
+       [
+        3,
+        3,
+        1.0
+       ],
+       [
+        4,
+        7,
+        4.0
+       ],
+       [
+        6,
+        8,
+        3.0
+       ]
+      ],
+      "method": "partial"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.8756412833252666,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "phi",
+   "operation": "correlation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "correlation",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ],
+      "y": [
+       2,
+       4,
+       3,
+       7,
+       8
+      ],
+      "method": "phi"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "covariance",
+   "operation": "correlation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "correlation",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ],
+      "y": [
+       2,
+       4,
+       3,
+       7,
+       8
+      ],
+      "method": "covariance"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4.55,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "chi_square",
+   "operation": "contingency",
+   "steps": [
+    {
+     "id": "r",
+     "op": "contingency",
+     "args": {
+      "x": [
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "method": "chi_square",
+      "simulations": 79,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.cramers_v",
+     "value": 0.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "yates",
+   "operation": "contingency",
+   "steps": [
+    {
+     "id": "r",
+     "op": "contingency",
+     "args": {
+      "x": [
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "method": "yates",
+      "simulations": 79,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 1.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.cramers_v",
+     "value": 0.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "monte_carlo",
+   "operation": "contingency",
+   "steps": [
+    {
+     "id": "r",
+     "op": "contingency",
+     "args": {
+      "x": [
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "method": "monte_carlo",
+      "simulations": 79,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.cramers_v",
+     "value": 0.6,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.expected",
+     "value": [
+      [
+       2.5,
+       2.5
+      ],
+      [
+       2.5,
+       2.5
+      ]
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "g_test",
+   "operation": "contingency",
+   "steps": [
+    {
+     "id": "r",
+     "op": "contingency",
+     "args": {
+      "x": [
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "method": "g_test",
+      "simulations": 79,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.85489514043515,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "fisher",
+   "operation": "contingency",
+   "steps": [
+    {
+     "id": "r",
+     "op": "contingency",
+     "args": {
+      "x": [
+       [
+        1,
+        4
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "method": "fisher",
+      "simulations": 79,
+      "seed": 9
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.0625,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.20634920634920634,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "ratio_counts",
+   "operation": "contingency",
+   "steps": [
+    {
+     "id": "r",
+     "op": "contingency",
+     "args": {
+      "x": [
+       2,
+       2,
+       1
+      ],
+      "method": "ratio_counts",
+      "simulations": 99,
+      "seed": 42
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 1.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "separated-components",
+   "operation": "mixture",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       1,
+       1.1,
+       1.2,
+       1.3,
+       8,
+       8.1,
+       8.2,
+       8.3
+      ],
+      "components": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.means",
+     "value": [
+      1.15,
+      8.15
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.weights",
+     "value": [
+      0.5,
+      0.5
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.posterior",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.scales",
+     "value": [
+      0.11180339887498948,
+      0.11180339887498948
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "grouped-integer-successes",
+   "operation": "glm",
+   "steps": [
+    {
+     "id": "r",
+     "op": "glm",
+     "args": {
+      "x": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       2,
+       3
+      ],
+      "trials": [
+       4,
+       4,
+       4,
+       4
+      ],
+      "family": "binomial",
+      "response": "counts"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      -0.5108256237659907,
+      1.0216512475319814
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.fitted",
+     "value": [
+      0.375,
+      0.375,
+      0.625,
+      0.625
+     ],
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "ols-none-error-origin",
+   "operation": "ols",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9
+      ],
+      "transform": "none",
+      "missing": "error",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2.1666666666666665,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 2.192307692307692,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 0.15832398054620236,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "ols-none-drop_pairs-origin",
+   "operation": "ols",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       null
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9,
+       3
+      ],
+      "transform": "none",
+      "missing": "drop_pairs",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2.1666666666666665,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 2.192307692307692,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 0.15832398054620236,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "ols-log10-error-origin",
+   "operation": "ols",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9
+      ],
+      "transform": "log10",
+      "missing": "error",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.6472563844670056,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 1.2273459639832374,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 3.06146906532067,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "ols-log10-drop_pairs-origin",
+   "operation": "ols",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       null
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9,
+       3
+      ],
+      "transform": "log10",
+      "missing": "drop_pairs",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.6472563844670056,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 1.2273459639832374,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 3.06146906532067,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "rma-none-error-origin",
+   "operation": "rma",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9
+      ],
+      "transform": "none",
+      "missing": "error",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2.183269719175042,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 2.176718224086122,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 0.20476501393191213,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "rma-none-drop_pairs-origin",
+   "operation": "rma",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       null
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9,
+       3
+      ],
+      "transform": "none",
+      "missing": "drop_pairs",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2.183269719175042,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 2.176718224086122,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 0.20476501393191213,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "rma-log10-error-origin",
+   "operation": "rma",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9
+      ],
+      "transform": "log10",
+      "missing": "error",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.6894661022805277,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 1.2968058203418649,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 3.015619839622669,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "rma-log10-drop_pairs-origin",
+   "operation": "rma",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       null
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9,
+       3
+      ],
+      "transform": "log10",
+      "missing": "drop_pairs",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.6894661022805277,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 1.2968058203418649,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 3.015619839622669,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "major_axis-none-error-origin",
+   "operation": "major_axis",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9
+      ],
+      "transform": "none",
+      "missing": "error",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2.1942070445570536,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 2.157983954012812,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 0.2311133032896625,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "major_axis-none-drop_pairs-origin",
+   "operation": "major_axis",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       null
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9,
+       3
+      ],
+      "transform": "none",
+      "missing": "drop_pairs",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2.1942070445570536,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 2.157983954012812,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 0.2311133032896625,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "major_axis-log10-error-origin",
+   "operation": "major_axis",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9
+      ],
+      "transform": "log10",
+      "missing": "error",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.7103597055815007,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 1.3202721643138742,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 2.977013119396655,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "major_axis-log10-drop_pairs-origin",
+   "operation": "major_axis",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       null
+      ],
+      "y": [
+       2,
+       3,
+       7,
+       9,
+       3
+      ],
+      "transform": "log10",
+      "missing": "drop_pairs",
+      "zero_intercept": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1.7103597055815007,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.durbin_watson",
+     "value": 1.3202721643138742,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.breusch_pagan.statistic",
+     "value": 2.977013119396655,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "cohen-effect",
+   "operation": "t_test",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       2,
+       4
+      ],
+      "y": [
+       3,
+       4,
+       4,
+       7
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.cohens_d",
+     "value": -1.4863010829205867,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "omega-icc-jzs-two-group",
+   "operation": "anova",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       1,
+       2,
+       2,
+       4,
+       3,
+       4,
+       4,
+       7
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.omega_squared",
+     "value": 0.29936305732484075,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.random_effects.icc",
+     "value": 0.4607843137254902,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  },
+  {
+   "id": "fixed-margin-monte-carlo-null",
+   "operation": "contingency",
+   "steps": [
+    {
+     "id": "r",
+     "op": "contingency",
+     "args": {
+      "x": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "method": "monte_carlo",
+      "seed": 8,
+      "simulations": 49
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1.0,
+     "rtol": 1e-10,
+     "atol": 1e-10,
+     "reason": "Analytical or enumerated reference; floating-point distributions and optimization"
+    }
+   ]
+  }
+ ]
+}

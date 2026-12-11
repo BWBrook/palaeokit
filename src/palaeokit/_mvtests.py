@@ -60,8 +60,9 @@ def _anosim_statistics(ranks, iu, indices, codes):
                         "exact enumeration of distinct group allocations when small (observed once, p = b/M), otherwise "
                         "p = (b+1)/(B+1) from B seeded draws; ties within sqrt(machine epsilon) count as exceedances",
                         "strata: labels permuted only within blocks"),
-           plot="multivariate:null_distribution")
-def anosim(x, groups, *, strata=None, permutations: int = 9999, exchangeable: bool = False, seed: int | None = None):
+           variants=("pairwise",), plot="multivariate:null_distribution")
+def anosim(x, groups, *, strata=None, permutations: int = 9999, exchangeable: bool = False, pairwise: bool = False,
+           seed: int | None = None):
     """Analysis of similarities (Clarke 1993): do between-group dissimilarities rank higher than within-group ones?
 
     `x` is a `Distance`; `groups` is one label per sample or a metadata column name; each group needs
@@ -80,6 +81,8 @@ def anosim(x, groups, *, strata=None, permutations: int = 9999, exchangeable: bo
     """
     from scipy.stats import rankdata
     table = as_container(x, (Distance,), "anosim", "Compute one with distance(x, method)")
+    if not isinstance(pairwise, bool):
+        raise PalaeoError("invalid_option", "pairwise must be True or False")
     requested = check_permutations(permutations)
     n = len(table.samples)
     square_guard(n, 4, "ANOSIM ranked dissimilarities")
@@ -99,6 +102,7 @@ def anosim(x, groups, *, strata=None, permutations: int = 9999, exchangeable: bo
         warnings.append({"code": "unequal_group_sizes", "message": "Unequal group sizes or dispersions can make R large without a shift in location",
                          "details": {"group_sizes": sizes}})
     return Result("anosim", {
+        "pairwise": _distance_posthoc("anosim", table, labels, order, strata_labels, requested, exchangeable, seed) if pairwise else None,
         "statistic": statistic, "p_value": p_value, "exact": mode == "exact", "permutations": len(indices), "n": n,
         "mean_rank_between": float(ranks[~within].mean()), "mean_rank_within": float(ranks[within].mean()),
         "groups": tuple(labels), "group_labels": tuple(order), "group_sizes": sizes,
@@ -176,9 +180,9 @@ def _f_values(between, within, magnitude, df_between, df_within, observed):
                         "vegan permutest: subtract each group's mean distance and permute these full-model residuals across "
                         "fixed group slots within strata; p = (b+1)/(B+1) for B residual shuffles, excluding identity "
                         "when enumerating all nonidentity sample orders"),
-           variants=("centre",), plot="multivariate:distances_by_group")
+           variants=("centre","pairwise"), plot="multivariate:distances_by_group")
 def permdisp(x, groups, *, centre: Literal["centroid", "median"] = "centroid", strata=None, permutations: int = 9999,
-             exchangeable: bool = False, seed: int | None = None):
+             exchangeable: bool = False, pairwise: bool = False, seed: int | None = None):
     """Homogeneity of multivariate dispersions (Anderson 2006): distances of samples to their group centre.
 
     Principal coordinates of the `Distance` (keeping negative-eigenvalue axes, as vegan's
@@ -200,6 +204,8 @@ def permdisp(x, groups, *, centre: Literal["centroid", "median"] = "centroid", s
     """
     from scipy.stats import f as f_distribution
     option(centre, ("centroid", "median"), "centre")
+    if not isinstance(pairwise, bool):
+        raise PalaeoError("invalid_option","pairwise must be True or False")
     table = as_container(x, (Distance,), "permdisp", "Compute one with distance(x, method)")
     requested = check_permutations(permutations)
     n = len(table.samples)
@@ -261,6 +267,7 @@ def permdisp(x, groups, *, centre: Literal["centroid", "median"] = "centroid", s
         warnings.append({"code": "negative_squared_dispersion", "message": "Negative signed squared distances to centres were truncated to zero",
                          "details": {"sample_ids": [s for s, flag in zip(table.samples, truncated) if flag]}})
     return Result("permdisp", {
+        "pairwise": _distance_posthoc("permdisp", table, labels, order, strata_labels, requested, exchangeable, seed, z) if pairwise else None,
         "statistic": statistic, "p_value": p_value, "f_test_p_value": float(f_distribution.sf(statistic, df_between, df_within)),
         "exact": mode == "exact", "permutations": len(indices), "n": n, "centre": centre,
         "df_between": df_between, "df_within": df_within, "ss_between": float(between[0]), "ss_within": float(within[0]),
@@ -347,9 +354,9 @@ MANTEL_CONVENTIONS = ("statistic: Pearson correlation of the upper-triangle diss
 @operation(domain="multivariate", summary="Mantel test: permutation test of correlation between two dissimilarity matrices",
            keywords=("mantel", "matrix correlation", "distance decay", "isolation by distance", "environment", "geography",
                      "spatial", "dissimilarity", "correlation", "permutation"),
-           conventions=MANTEL_CONVENTIONS, variants=("method",), plot="multivariate:null_distribution")
+           conventions=MANTEL_CONVENTIONS, variants=("method","alternative"), plot="multivariate:null_distribution")
 def mantel(x, y, *, method: Literal["pearson", "spearman"] = "pearson", strata=None, permutations: int = 9999,
-           exchangeable: bool = False, seed: int | None = None):
+           exchangeable: bool = False, alternative: Literal["greater","two_sided"] = "greater", seed: int | None = None):
     """Mantel test: is dissimilarity in `x` correlated with dissimilarity in `y` across the same samples?
 
     Both are `Distance` containers over the same samples in the same order (for example assemblage
@@ -368,6 +375,7 @@ def mantel(x, y, *, method: Literal["pearson", "spearman"] = "pearson", strata=N
     (0.9617, True, 0.0167)
     """
     option(method, ("pearson", "spearman"), "method")
+    option(alternative, ("greater","two_sided"), "alternative")
     xt = as_container(x, (Distance,), "mantel", "Compute one with distance(x, method) or as_distance(matrix)")
     yt = as_container(y, (Distance,), "mantel", "Compute one with distance(x, method) or as_distance(matrix)")
     requested, iu, (xv, yv), n, strata_labels, members, mode, space, indices = _mantel_setup(
@@ -376,10 +384,10 @@ def mantel(x, y, *, method: Literal["pearson", "spearman"] = "pearson", strata=N
     unit_y = _unit(yv)
     statistic = float(_permuted_correlations(matrix, iu, [unit_y], np.arange(n)[None, :])[0, 0])
     permuted = _permuted_correlations(matrix, iu, [unit_y], indices)[0]
-    p_value, extreme, denominator = tail(permuted, statistic, mode, space, requested)
+    p_value, extreme, denominator = tail(np.abs(permuted), abs(statistic), mode, space, requested) if alternative == "two_sided" else tail(permuted, statistic, mode, space, requested)
     warnings = list(xt.warnings) + [w for w in yt.warnings if w not in xt.warnings]
     return Result("mantel", {
-        "statistic": statistic, "method": method, "alternative": "greater", "p_value": p_value, "exact": mode == "exact",
+        "statistic": statistic, "method": method, "alternative": alternative, "p_value": p_value, "exact": mode == "exact",
         "permutations": len(indices), "n": n, "pairs": len(xv),
         "strata": None if strata_labels is None else tuple(strata_labels),
         "permuted": permuted, "permutation": record(mode, requested, space, extreme, denominator, seed, strata_labels)},
@@ -467,8 +475,8 @@ def partial_mantel(x, y, z, *, method: Literal["pearson", "spearman"] = "pearson
                         "average contributions sum to the mean between-group Bray-Curtis dissimilarity (overall); "
                         "cumulative = running sum in decreasing order / overall",
                         "PAST reports contributions as percentages of overall; palaeokit reports dissimilarity units"),
-           plot="multivariate:contributions")
-def simper(x, groups):
+           variants=("method",), plot="multivariate:contributions")
+def simper(x, groups, *, method: Literal["bray_curtis","euclidean","cosine","chord"] = "bray_curtis"):
     """Similarity percentages (Clarke 1993): which taxa drive the Bray-Curtis dissimilarity between groups?
 
     `x` is an assemblage table (counts, abundances, occurrences, or a non-negative transform such as
@@ -488,12 +496,14 @@ def simper(x, groups):
     >>> r.contributions["X|Y"].index, round(r.overall["X|Y"], 4)
     (('a', 'b', 'c'), 0.6508)
     """
+    option(method, ("bray_curtis","euclidean","cosine","chord"), "method")
     table = as_container(x, (Counts, Abundance, Occurrences, Transformed), "simper")
     values = np.asarray(table.values, dtype=np.float64)
     if (values < 0).any():
         raise PalaeoError("negative_values", "SIMPER's Bray-Curtis contributions need non-negative values",
                           hint="Use counts, abundances or a non-negative transform such as sqrt or hellinger.")
-    require_nonempty(table, "simper")
+    if method != "euclidean":
+        require_nonempty(table, "simper")
     n = len(table.samples)
     labels = group_labels(groups, table, n)
     order = list(dict.fromkeys(labels))
@@ -510,7 +520,15 @@ def simper(x, groups):
         first, second = np.flatnonzero(group_array == a), np.flatnonzero(group_array == b)
         pairs = np.array([(i, j) for i in first for j in second]).reshape(-1, 2)
         lo, hi = pairs.min(axis=1), pairs.max(axis=1)
-        parts = np.abs(values[lo] - values[hi]) / (totals[lo] + totals[hi])[:, None]
+        if method == "bray_curtis":
+            parts = np.abs(values[lo] - values[hi]) / (totals[lo] + totals[hi])[:, None]
+        else:
+            coordinates = values
+            if method in ("cosine","chord"):
+                coordinates = values / np.linalg.norm(values,axis=1,keepdims=True)
+            delta2 = (coordinates[lo] - coordinates[hi])**2
+            distance = np.sqrt(delta2.sum(axis=1,keepdims=True))
+            parts = delta2/2 if method == "cosine" else np.divide(delta2,distance,out=np.zeros_like(delta2),where=distance>0)
         average = parts.mean(axis=0)
         key = f"{a}|{b}"
         if len(pairs) > 1:
@@ -533,6 +551,7 @@ def simper(x, groups):
                                    index=[table.taxa[k] for k in rank], index_name="taxon")
         overall[key] = total
     return Result("simper", {"contributions": contributions, "overall": overall, "pairs": tuple(contributions),
+                             "method": method,
                              "groups": tuple(labels), "group_labels": tuple(order), "n": n},
                   warnings=warnings,
                   diagnostics=diagnostics + [{"code": "descriptive_only",
@@ -561,6 +580,55 @@ def _holm(p):
         running = max(running, min(1.0, (m - rank) * p[index]))
         adjusted[index] = running
     return adjusted
+
+
+def _distance_posthoc(op, table, group, order, strata, requested, exchangeable, seed, dispersion=None):
+    """Holm-adjusted contrasts, retaining full-data centre distances for PERMDISP."""
+    from ._permanova import permanova
+    group = np.asarray(group)
+    rows, probabilities = [], []
+    for a,b in combinations(order, 2):
+        subset = np.flatnonzero((group==a) | (group==b))
+        labels = group[subset].tolist()
+        distance = table._subset(rows=subset)
+        block = None if strata is None else [strata[i] for i in subset]
+        try:
+            if op == "permdisp":
+                where = [np.flatnonzero(group[subset]==g) for g in (a,b)]
+                _, members = blocks(block,distance,exchangeable,op)
+                if all(len({labels[i] for i in slots}) == 1 for slots in members):
+                    raise PalaeoError("no_alternative_allocation","Strata forbid every between-group rearrangement")
+                mode, _, indices = sample_schedule(len(subset), requested, seed, members)
+                if mode == "exact":
+                    indices = indices[1:]
+                z = dispersion[subset]
+                between, within = _anova(z[None,:],where)
+                statistic = float(_f_values(between,within,float(z@z),1,len(z)-2,True)[0])
+                residual = z.copy()
+                for cells in where:
+                    residual[cells] -= z[cells].mean()
+                extreme = 0
+                for start,stop in _chunks(len(indices),len(z)):
+                    bss,wss = _anova(residual[indices[start:stop]],where)
+                    null = _f_values(bss,wss,float(within[0]),1,len(z)-2,False)
+                    extreme += int(np.count_nonzero(null >= statistic - TIE_TOLERANCE))
+                p = (extreme+1)/(len(indices)+1)
+            else:
+                kernel = (permanova if op=="permanova" else anosim).operation.kernel
+                result = kernel(distance,labels,strata=block,permutations=requested,exchangeable=exchangeable,seed=seed)
+                statistic,p = result.statistic,result.p_value
+            status = "ok"
+        except PalaeoError as error:
+            if error.code not in ("no_alternative_allocation","undefined_observed_statistic","undefined_permutation_statistic",
+                                  "zero_total_variation","zero_within_group_variation"):
+                raise
+            statistic,p,status = np.nan,np.nan,error.code
+        rows.append((a,b,statistic,status))
+        probabilities.append(p)
+    p = np.asarray(probabilities)
+    adjusted = _holm(np.where(np.isfinite(p),p,1.0))
+    return Table({"group_a":[r[0] for r in rows],"group_b":[r[1] for r in rows],"statistic":[r[2] for r in rows],
+                  "p_value":p,"p_holm":np.where(np.isfinite(p),adjusted,np.nan),"status":[r[3] for r in rows]})
 
 
 @operation(domain="multivariate", summary="IndVal: Dufrene-Legendre indicator values of taxa for groups, with permutation p-values",

@@ -1,0 +1,225 @@
+{
+ "class": "r",
+ "operation": "quadrat_dispersion",
+ "source": {
+  "generator": "references/r/b4-geometry/cycle2_spatial_oracles.R",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "vegan": "2.7.6"
+  },
+  "note": "vegan::dispindmorisita clumped, intermediate and even counts with the upper chi-square tail.",
+  "upstream_file": "morphometrics/quadrat_dispersion.r.json",
+  "upstream_sha256": "8caad808024f8ef51dc9b0de33a59a8b68ee79ccbb4fc8f901bb143e88c87e0c",
+  "adapter": "scripts/harvest_b4_geometry.py",
+  "generator_sha256": "3a2cdddafeaec5f8b37f1a71114b09829343ef2dd56e37d91885ed4d1e084572"
+ },
+ "cases": [
+  {
+   "id": "vegan-morisita-clumped-clustered",
+   "steps": [
+    {
+     "id": "r",
+     "op": "quadrat_dispersion",
+     "args": {
+      "counts": [
+       0,
+       0,
+       14,
+       1,
+       0,
+       9,
+       0,
+       0,
+       2,
+       0,
+       11,
+       0
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.morisita",
+     "value": 3.2972972972972974,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "vegan dispindmorisita imor"
+    },
+    {
+     "path": "r.clumped_limit",
+     "value": 1.3033347016950334,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan mclu (qchisq)"
+    },
+    {
+     "path": "r.uniform_limit",
+     "value": 0.8004374514510028,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan muni (qchisq)"
+    },
+    {
+     "path": "r.smith_gill",
+     "value": 0.5932048699288663,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan imst"
+    },
+    {
+     "path": "r.statistic",
+     "value": 93.70270270270271,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "imor (N - 1) + n - N"
+    },
+    {
+     "path": "r.p_value",
+     "value": 3.1255652628709682e-15,
+     "rtol": 1e-09,
+     "atol": 9.999999999999994e-301,
+     "reason": "vegan pchisq"
+    }
+   ]
+  },
+  {
+   "id": "vegan-morisita-mild-clustered",
+   "steps": [
+    {
+     "id": "r",
+     "op": "quadrat_dispersion",
+     "args": {
+      "counts": [
+       3,
+       1,
+       4,
+       2,
+       6,
+       0,
+       3,
+       5,
+       1,
+       2,
+       4,
+       3
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.morisita",
+     "value": 1.0267379679144384,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "vegan dispindmorisita imor"
+    },
+    {
+     "path": "r.clumped_limit",
+     "value": 1.3309105836673092,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan mclu (qchisq)"
+    },
+    {
+     "path": "r.uniform_limit",
+     "value": 0.7822954015829121,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan muni (qchisq)"
+    },
+    {
+     "path": "r.smith_gill",
+     "value": 0.04040059344448197,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan imst"
+    },
+    {
+     "path": "r.statistic",
+     "value": 11.882352941176464,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "imor (N - 1) + n - N"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.37255108755536065,
+     "rtol": 1e-09,
+     "atol": 9.999999999999994e-301,
+     "reason": "vegan pchisq"
+    }
+   ]
+  },
+  {
+   "id": "vegan-morisita-spaced-clustered",
+   "steps": [
+    {
+     "id": "r",
+     "op": "quadrat_dispersion",
+     "args": {
+      "counts": [
+       2,
+       3,
+       2,
+       3,
+       3,
+       2,
+       2,
+       3,
+       2,
+       3,
+       2,
+       2
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.morisita",
+     "value": 0.6502463054187193,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "vegan dispindmorisita imor"
+    },
+    {
+     "path": "r.clumped_limit",
+     "value": 1.3900017593221858,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan mclu (qchisq)"
+    },
+    {
+     "path": "r.uniform_limit",
+     "value": 0.7434195804370035,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan muni (qchisq)"
+    },
+    {
+     "path": "r.smith_gill",
+     "value": -0.5626653356127063,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "vegan imst"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.2068965517241423,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "imor (N - 1) + n - N"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.9998699937683103,
+     "rtol": 1e-09,
+     "atol": 9.999999999999994e-301,
+     "reason": "vegan pchisq"
+    }
+   ]
+  }
+ ]
+}

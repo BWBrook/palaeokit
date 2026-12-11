@@ -1,0 +1,39 @@
+{
+ "format": "palaeokit-bundle/1",
+ "package": "palaeokit 1.0.0",
+ "steps": [
+  "f1b87d14a1c9d656489bee9b69eda59161bc249050ed1cef4c6d56d5e74d64c3",
+  "8eb41b961a31551c3924cccd543bacadb6128985064d9f95755e4e55547f245d",
+  "a3e85dff4abf0121ca9b7a00945076fdde3bf01170744fff86000f82e4d6a766"
+ ],
+ "outputs": [
+  "f1b87d14a1c9d656489bee9b69eda59161bc249050ed1cef4c6d56d5e74d64c3",
+  "8eb41b961a31551c3924cccd543bacadb6128985064d9f95755e4e55547f245d",
+  "a3e85dff4abf0121ca9b7a00945076fdde3bf01170744fff86000f82e4d6a766"
+ ],
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "executable": "python"
+ },
+ "files": {
+  "results/f1b87d14a1c9d656489bee9b69eda59161bc249050ed1cef4c6d56d5e74d64c3.json": {
+   "sha256": "d8feae50c643375ea71b781f29dae0fe47cdb3e980b7f42d1796221c259805dc",
+   "bytes": 2352
+  },
+  "results/8eb41b961a31551c3924cccd543bacadb6128985064d9f95755e4e55547f245d.json": {
+   "sha256": "e020cd657fcefc50b61e3a805de5422b00c0c6a2eb2078134c6884cdd48e169e",
+   "bytes": 2716
+  },
+  "results/a3e85dff4abf0121ca9b7a00945076fdde3bf01170744fff86000f82e4d6a766.json": {
+   "sha256": "300c79dcbc3c41ef5022fdfddd747d81e725e0262044d5b9c4fc46cf7480d918",
+   "bytes": 3271
+  },
+  "records.json": {
+   "sha256": "d8ba91fcdd278c3b55f5dec5312d08530e38495948ab1a7ec0f33ab48015c0cc",
+   "bytes": 2777
+  }
+ }
+}

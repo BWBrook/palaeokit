@@ -1,0 +1,163 @@
+{
+ "operation": "watson_u2",
+ "class": "exact",
+ "source": {
+  "kind": "closed forms and finite enumeration",
+  "generator": "scripts/reference_cycle2_legacy.py",
+  "note": "Six equally spaced doubled axes fit kappa=0 and attain the lower bound 1/(12n) for Watson's centred Cramer-von Mises statistic, so every parametric sample equals or exceeds it. Two-sample evidence integrates squared centred empirical-CDF differences at the six ranks and enumerates all 20 label splits."
+ },
+ "cases": [
+  {
+   "id": "one-axial-degrees",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       0,
+       30,
+       60,
+       90,
+       120,
+       150
+      ],
+      "unit": "degrees",
+      "axial": true,
+      "simulations": 19,
+      "seed": 43
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.test",
+     "value": "one_sample_von_mises",
+     "compare": "exact"
+    },
+    {
+     "path": "r.statistic",
+     "value": 0.013888888888888888,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.kappa",
+     "value": 0,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "one-axial-radians",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       3.141592653589793,
+       0.5235987755982988,
+       4.1887902047863905,
+       1.5707963267948966,
+       5.235987755982989,
+       2.6179938779914944
+      ],
+      "unit": "radians",
+      "axial": true,
+      "simulations": 19,
+      "seed": 43
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.test",
+     "value": "one_sample_von_mises",
+     "compare": "exact"
+    },
+    {
+     "path": "r.statistic",
+     "value": 0.013888888888888888,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.kappa",
+     "value": 0,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "two-axial-radians",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       0.0,
+       0.22689280275926285,
+       3.4557519189487724
+      ],
+      "y": [
+       1.0471975511965976,
+       4.537856055185257,
+       4.799655442984406
+      ],
+      "unit": "radians",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.test",
+     "value": "two_sample",
+     "compare": "exact"
+    },
+    {
+     "path": "r.exact",
+     "value": true,
+     "compare": "exact"
+    },
+    {
+     "path": "r.permutations",
+     "value": 20,
+     "compare": "exact"
+    },
+    {
+     "path": "r.statistic",
+     "value": 0.1527777777777778,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.3,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  }
+ ]
+}

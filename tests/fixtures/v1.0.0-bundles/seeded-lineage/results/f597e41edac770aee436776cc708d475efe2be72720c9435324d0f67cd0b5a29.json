@@ -1,0 +1,174 @@
+{
+ "operation": "pcoa",
+ "scores": {
+  "index_name": "sample",
+  "index": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "columns": {
+   "PCo1": [
+    -0.4078563788295406,
+    -0.2895747741276228,
+    0.4121138506724994,
+    0.4049346788343425,
+    -0.4702827813111085,
+    0.35066540476143
+   ],
+   "PCo2": [
+    -0.0020404573756427147,
+    -0.0030164225544867893,
+    0.02006195981465505,
+    -0.10989621612736057,
+    -0.0015253646423632318,
+    0.09641650088519865
+   ]
+  }
+ },
+ "eigenvalues": [
+  0.9281424160960059,
+  0.0217913912022831,
+  0.00022010705468746423,
+  9.67928554148259e-17,
+  2.1585730026662874e-17,
+  -0.0014719281688876072
+ ],
+ "axis_positive_inertia": [
+  0.9768337551164438,
+  0.022934590778508047
+ ],
+ "dimensions": 2,
+ "metric": "bray_curtis",
+ "samples": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6"
+ ],
+ "positive_gram": [
+  [
+   0.1663525101280203,
+   0.11809818555493201,
+   -0.16811618983826712,
+   -0.1649327636599955,
+   0.1918200703193725,
+   -0.14322181250406216
+  ],
+  [
+   0.11809818555493201,
+   0.0839718616651153,
+   -0.11946615445267594,
+   -0.11691203322988983,
+   0.13610930094122434,
+   -0.10180116047870578
+  ],
+  [
+   -0.16811618983826712,
+   -0.11946615445267594,
+   0.17028247807539298,
+   0.1646649232378611,
+   -0.19379259740288482,
+   0.14642754038057373
+  ],
+  [
+   -0.1649327636599955,
+   -0.11691203322988983,
+   0.1646649232378611,
+   0.17605142751188374,
+   -0.19027703805366245,
+   0.13140548419380288
+  ],
+  [
+   0.1918200703193725,
+   0.13610930094122434,
+   -0.19379259740288482,
+   -0.19027703805366245,
+   0.22122297638006175,
+   -0.1650827121841113
+  ],
+  [
+   -0.14322181250406216,
+   -0.10180116047870578,
+   0.14642754038057373,
+   0.13140548419380288,
+   -0.1650827121841113,
+   0.13227266059250267
+  ]
+ ],
+ "eigenvalue_tolerance": 1.3322676295501878e-15,
+ "negative_eigenvalues": [
+  -0.0014719281688876072
+ ],
+ "negative_inertia_magnitude": 0.0014719281688876072,
+ "negative_to_positive_inertia": 0.0015491470872800032,
+ "identifiability": {
+  "identifiable": true,
+  "requested_dimensions": 2,
+  "positive_rank": 3,
+  "relative_cutoff_gap": 0.02324135151405938,
+  "threshold": 1e-08,
+  "allowed_identifiable_dimensions": [
+   1,
+   2,
+   3
+  ],
+  "largest_allowed_dimensions_at_or_below_requested": 2
+ },
+ "metadata": {
+  "group": [
+   "A",
+   "A",
+   "B",
+   "B",
+   "A",
+   "B"
+  ]
+ },
+ "warnings": [
+  {
+   "code": "negative_eigenvalues",
+   "message": "Dissimilarities have material negative PCoA eigenvalues; no correction applied",
+   "details": {
+    "count": 1,
+    "threshold": 1.3322676295501878e-15,
+    "negative_inertia_magnitude": 0.0014719281688876072
+   }
+  }
+ ],
+ "diagnostics": [
+  {
+   "code": "axis_orientation",
+   "message": "Eigenaxis signs and orientations within tied eigenspaces are arbitrary",
+   "details": {}
+  }
+ ],
+ "record": {
+  "id": "f597e41edac770aee436776cc708d475efe2be72720c9435324d0f67cd0b5a29",
+  "operation": "pcoa",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+   },
+   "dimensions": 2
+  },
+  "conventions": [
+   "Gower double centring of -d^2/2; coordinates = eigenvectors * sqrt(eigenvalue)",
+   "positive axes only; negative eigenvalues are reported, never corrected (no Cailliez or Lingoes)",
+   "axis proportions are of positive inertia, not of total variance",
+   "PAST's transformation exponent c = 2 corresponds to this convention"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+  }
+ }
+}

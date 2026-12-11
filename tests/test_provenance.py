@@ -18,7 +18,7 @@ def test_every_result_carries_a_record_without_being_asked():
     result = pipeline()
     record = result.record
     assert [step.operation for step in record.lineage()] == ["counts", "relative", "distance", "pcoa"]
-    assert record.package == "palaeokit 1.0.0" and record.maturity == pk.catalog().row("pcoa")["maturity"]
+    assert record.package == f"palaeokit {pk.__version__}" and record.maturity == pk.catalog().row("pcoa")["maturity"]
     assert record.args["dimensions"] == 2 and record.conventions
     leaf = record.lineage()[0]
     assert set(leaf.inputs) == {"x"} and len(leaf.inputs["x"]) == 64

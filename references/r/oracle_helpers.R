@@ -31,7 +31,8 @@ case <- function(id, steps, expect, operation = NULL) {
   out
 }
 
-write_oracle <- function(path, cases, packages, generator, note = NULL, operation = NULL) {
+write_oracle <- function(path, cases, packages, generator, note = NULL, operation = NULL, shared = FALSE) {
+  if (shared) cases <- lapply(cases, function(row) { row$evidence <- "shared-definition"; row })
   out <- list(class = "r",
               source = list(generator = generator, R = R.version.string, packages = versions(packages), note = note),
               cases = cases)

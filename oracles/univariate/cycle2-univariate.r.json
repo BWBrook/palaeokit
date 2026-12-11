@@ -1,0 +1,1045 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle2_univariate.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "stats": "4.6.2",
+      "survival": "3.8.12",
+      "jsonlite": "2.0.0"
+    },
+    "note": "Authoritative R statistics, linear model, nls, IRLS and risk-set comparators with fixed inputs."
+  },
+  "cases": [
+    {
+      "id": "r-mean-variance-quartiles",
+      "steps": [
+        {
+          "id": "r",
+          "op": "summary_stats",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistics.estimate.3",
+          "value": 7,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.statistics.estimate.5",
+          "value": 18.666666666666668,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.statistics.estimate.8",
+          "value": 3,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "summary_stats"
+    },
+    {
+      "id": "r-single-t",
+      "steps": [
+        {
+          "id": "r",
+          "op": "one_sample_test",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "null": 4
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 1.8371173070873836,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.11583999999999989,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "one_sample_test"
+    },
+    {
+      "id": "r-paired-t",
+      "steps": [
+        {
+          "id": "r",
+          "op": "paired_test",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 0,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 1,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "paired_test"
+    },
+    {
+      "id": "r-shapiro",
+      "steps": [
+        {
+          "id": "r",
+          "op": "normality_test",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 0.9190953007227789,
+          "rtol": 2e-08,
+          "atol": 2e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.46239656550139746,
+          "rtol": 2e-08,
+          "atol": 2e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "normality_test"
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "r-grubbs-t",
+      "steps": [
+        {
+          "id": "r",
+          "op": "outlier_test",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 1.3887301496588271,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 1,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "outlier_test"
+    },
+    {
+      "id": "r-var-test",
+      "steps": [
+        {
+          "id": "r",
+          "op": "variance_test",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 1.7500000000000002,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.51342742361115445,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "variance_test"
+    },
+    {
+      "id": "r-ks",
+      "steps": [
+        {
+          "id": "r",
+          "op": "distribution_test",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 0.14285714285714285,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "distribution_test"
+    },
+    {
+      "id": "r-two-way-aov",
+      "steps": [
+        {
+          "id": "r",
+          "op": "anova_two_way",
+          "args": {
+            "y": [1, 2, 2, 4, 3, 4, 4, 7],
+            "a": ["a", "a", "a", "a", "b", "b", "b", "b"],
+            "b": ["x", "x", "y", "y", "x", "x", "y", "y"]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.tests.F",
+          "value": [5.400000000000003, 3.2666666666666675, 0.066666666666666652],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.tests.p_value",
+          "value": [0.080800137218884571, 0.14498626099066012, 0.8089941627230568],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "anova_two_way"
+    },
+    {
+      "id": "r-within-subject-aov",
+      "steps": [
+        {
+          "id": "r",
+          "op": "anova_rm",
+          "args": {
+            "x": [
+              [2, 3, 8],
+              [4, 5, 5],
+              [3, 7, 9],
+              [1, 3, 6]
+            ]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.tests.F",
+          "value": [10.166666666666652],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.tests.p_value",
+          "value": [0.011828678867189045],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "anova_rm"
+    },
+    {
+      "id": "r-friedman",
+      "steps": [
+        {
+          "id": "r",
+          "op": "friedman",
+          "args": {
+            "x": [
+              [2, 3, 8],
+              [4, 5, 5],
+              [3, 7, 9],
+              [1, 3, 6]
+            ]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 7.5999999999999996,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.022370771856165601,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "friedman"
+    },
+    {
+      "id": "r-parallel-adjusted-means",
+      "steps": [
+        {
+          "id": "r",
+          "op": "ancova",
+          "args": {
+            "y": [1, 2, 2, 4, 3, 4, 4, 7],
+            "x": [1, 2, 3, 4, 1, 2, 3, 4],
+            "groups": ["a", "a", "a", "a", "b", "b", "b", "b"]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": 1.0500000000000003,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.adjusted_means.mean",
+          "value": [2.25, 4.5],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "ancova"
+    },
+    {
+      "id": "r-pearson",
+      "steps": [
+        {
+          "id": "r",
+          "op": "correlation",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 0.90947701317845298,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0045077344757381566,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "correlation"
+    },
+    {
+      "id": "r-chi-square",
+      "steps": [
+        {
+          "id": "r",
+          "op": "contingency",
+          "args": {
+            "x": [
+              [3, 6, 5],
+              [8, 4, 7]
+            ]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 2.3013157894736844,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.31642852422419482,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.adjusted_residuals",
+          "value": [
+            [-1.2452918853422472, 1.3470391780633775, -0.066563651164006615],
+            [1.2452918853422472, -1.3470391780633775, 0.066563651164006615]
+          ],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "contingency"
+    },
+    {
+      "id": "r-lm",
+      "steps": [
+        {
+          "id": "r",
+          "op": "linear_model",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.coefficients",
+          "value": [2.1874999999999996, 0.6875],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.aic",
+          "value": 29.068695493816566,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "linear_model"
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "r-whitened-lm",
+      "steps": [
+        {
+          "id": "r",
+          "op": "ar1_regression",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12],
+            "rho": 0.27000000000000002
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.coefficients",
+          "value": [2.0125172187993208, 0.7144469541382179],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "ar1_regression"
+    },
+    {
+      "id": "r-normal-identity",
+      "steps": [
+        {
+          "id": "r",
+          "op": "glm",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.coefficients",
+          "value": [2.1874999999999996, 0.6875],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.deviance",
+          "value": 11.0625,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.aic",
+          "value": 29.068695493816559,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "glm"
+    },
+    {
+      "id": "r-nls",
+      "steps": [
+        {
+          "id": "r",
+          "op": "nonlinear_fit",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.coefficients.estimate",
+          "value": [0.68749999999999989, 2.1875000000000018],
+          "rtol": 2e-08,
+          "atol": 2e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.aic",
+          "value": 29.068695493816559,
+          "rtol": 2e-08,
+          "atol": 2e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "nonlinear_fit"
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "r-single-component-normal",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mixture",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "components": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.means",
+          "value": [7],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.scales",
+          "value": [4],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.log_likelihood",
+          "value": -19.636630260271943,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "mixture"
+    },
+    {
+      "id": "r-survdiff",
+      "steps": [
+        {
+          "id": "r",
+          "op": "survival",
+          "args": {
+            "time": [1, 2, 3, 4, 1, 2, 3, 4],
+            "event": [1, 0, 1, 0, 0, 1, 1, 1],
+            "groups": ["a", "a", "a", "a", "b", "b", "b", "b"]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 0.23076923076923078,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.63095404118417076,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "survival"
+    },
+    {
+      "id": "r-through-origin",
+      "steps": [
+        {
+          "id": "r",
+          "op": "ols",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12],
+            "zero_intercept": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": 0.92307692307692302,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.durbin_watson",
+          "value": 1.9212381244253753,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.bands.prediction_lower",
+          "value": [-2.5625256575488065, -1.6633961105467421, -0.77362978820719652, 1.8417993166308007, 2.6966341523719217, 6.0405766375685506, 6.8596288167107726],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "ols"
+    },
+    {
+      "id": "r-pooled-effect",
+      "steps": [
+        {
+          "id": "r",
+          "op": "t_test",
+          "args": {
+            "x": [2, 3, 4, 7, 8, 12, 13],
+            "y": [3, 6, 3, 8, 8, 9, 12]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.cohens_d",
+          "value": 0,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "t_test"
+    },
+    {
+      "id": "r-welch-omega",
+      "steps": [
+        {
+          "id": "r",
+          "op": "anova",
+          "args": {
+            "x": [1, 2, 2, 4, 3, 4, 4, 7],
+            "groups": ["a", "a", "a", "a", "b", "b", "b", "b"]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.welch.F",
+          "value": 4.418181818181818,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.welch.p_value",
+          "value": 0.084687663790801462,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "anova"
+    },
+    {
+      "id": "r-fisher-2x3",
+      "steps": [
+        {
+          "id": "r",
+          "op": "contingency",
+          "args": {
+            "x": [
+              [1, 4, 2],
+              [3, 2, 4]
+            ],
+            "method": "fisher"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.p_value",
+          "value": 0.54545454545454752,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "contingency"
+    },
+    {
+      "id": "r-relative-scale-fligner",
+      "steps": [
+        {
+          "id": "r",
+          "op": "variance_test",
+          "args": {
+            "x": [1, 2, 5, 6, 12],
+            "y": [2, 4, 6, 8, 10],
+            "method": "fligner_killeen_cv"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 0.43444961057456272,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.50981363028904225,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "variance_test"
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "r-stationary-covariance-fixed-point",
+      "steps": [
+        {
+          "id": "r",
+          "op": "ar1_regression",
+          "args": {
+            "x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "y": [1.2, 1.8999999999999999, 2.1000000000000001, 1.8, 2.7000000000000002, 3.3999999999999999, 3.7000000000000002, 3.3999999999999999, 4.0999999999999996, 4.9000000000000004],
+            "tolerance": 9.9999999999999998e-13
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.rho",
+          "value": -0.068755596894690241,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.coefficients",
+          "value": [1.2450479135578274, 0.37183503175653038],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "ar1_regression"
+    },
+    {
+      "id": "r-unequal-cells type2",
+      "steps": [
+        {
+          "id": "r",
+          "op": "anova_two_way",
+          "args": {
+            "y": [1, 2, 4, 3, 4, 7, 5, 9, 8, 11],
+            "a": ["a", "a", "a", "a", "a", "b", "b", "b", "b", "b"],
+            "b": ["a", "a", "a", "b", "b", "a", "a", "b", "b", "b"],
+            "ss": "type2"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.tests.F",
+          "value": [27.456338028169004, 6.1605633802816877, 1.4281690140845076],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "anova_two_way"
+    },
+    {
+      "id": "r-unequal-cells type3",
+      "steps": [
+        {
+          "id": "r",
+          "op": "anova_two_way",
+          "args": {
+            "y": [1, 2, 4, 3, 4, 7, 5, 9, 8, 11],
+            "a": ["a", "a", "a", "a", "a", "b", "b", "b", "b", "b"],
+            "b": ["a", "a", "a", "b", "b", "a", "a", "b", "b", "b"],
+            "ss": "type3"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.tests.F",
+          "value": [27.456338028169007, 6.1605633802816886, 1.4281690140845076],
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "anova_two_way"
+    },
+    {
+      "id": "r-restricted-freedman-lane",
+      "steps": [
+        {
+          "id": "r",
+          "op": "anova_two_way",
+          "args": {
+            "y": [1, 2, 2, 4, 3, 4, 4, 7],
+            "a": ["a", "a", "a", "a", "b", "b", "b", "b"],
+            "b": ["x", "x", "y", "y", "x", "x", "y", "y"],
+            "strata": ["a", "b", "c", "d", "a", "b", "c", "d"],
+            "permutations": 99,
+            "seed": 9
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.interaction_permutation.p_value",
+          "value": 0.5,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.interaction_permutation.permutations",
+          "value": 16,
+          "rtol": 1.9999999999999999e-11,
+          "atol": 1.9999999999999999e-11,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "anova_two_way"
+    },
+    {
+      "id": "r-binomial-multiple-design",
+      "steps": [
+        {
+          "id": "r",
+          "op": "glm",
+          "args": {
+            "x": [
+              [0, 0],
+              [1, 1],
+              [0, 2],
+              [1, 1],
+              [2, 0],
+              [0, 1],
+              [2, 2],
+              [1, 2]
+            ],
+            "y": [2, 4, 5, 3, 6, 4, 6, 7],
+            "trials": [8, 8, 8, 8, 8, 8, 8, 8],
+            "family": "binomial",
+            "response": "counts"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.coefficients",
+          "value": [-0.89085106941926784, 0.63641730134999452, 0.60760199137402993],
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.fitted",
+          "value": [0.29093422781055667, 0.58738565339517057, 0.58038472263742702, 0.58738565339517057, 0.59435141782351131, 0.42965740194152935, 0.83162493456598907, 0.72327598843063567],
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.deviance",
+          "value": 4.2741705485118464,
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.aic",
+          "value": 29.397815593742386,
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "glm"
+    },
+    {
+      "id": "r-poisson-multiple-design",
+      "steps": [
+        {
+          "id": "r",
+          "op": "glm",
+          "args": {
+            "x": [
+              [0, 0],
+              [1, 1],
+              [0, 2],
+              [1, 1],
+              [2, 0],
+              [0, 1],
+              [2, 2],
+              [1, 2]
+            ],
+            "y": [2, 4, 5, 3, 6, 4, 6, 7],
+            "family": "poisson"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.coefficients",
+          "value": [1.0197996945642271, 0.24288124973887476, 0.23432480076118767],
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.fitted",
+          "value": [2.7726393336083359, 4.4682898211139301, 4.4302202297649318, 4.4682898211139301, 4.5066865505532068, 3.5047685894497529, 7.200941602269971, 5.648164052126349],
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.deviance",
+          "value": 1.9336370552972859,
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.aic",
+          "value": 34.673656027244988,
+          "rtol": 1e-08,
+          "atol": 1e-08,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "glm"
+    },
+    {
+      "id": "r-gamma-profiled-shape",
+      "steps": [
+        {
+          "id": "r",
+          "op": "glm",
+          "args": {
+            "x": [
+              [0, 0],
+              [1, 1],
+              [0, 2],
+              [1, 1],
+              [2, 0],
+              [0, 1],
+              [2, 2],
+              [1, 2]
+            ],
+            "y": [2, 4, 5, 3, 6, 4, 6, 7],
+            "family": "gamma",
+            "link": "log"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.coefficients",
+          "value": [0.93962561420037605, 0.28170761768735525, 0.27045919687341979],
+          "rtol": 7.9999999999999996e-07,
+          "atol": 7.9999999999999996e-07,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.deviance",
+          "value": 0.43975163572382381,
+          "rtol": 7.9999999999999996e-07,
+          "atol": 7.9999999999999996e-07,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.log_likelihood",
+          "value": -11.487253118085615,
+          "rtol": 7.9999999999999996e-07,
+          "atol": 7.9999999999999996e-07,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        },
+        {
+          "path": "r.aic",
+          "value": 30.97450623617123,
+          "rtol": 7.9999999999999996e-07,
+          "atol": 7.9999999999999996e-07,
+          "reason": "Independent R fit or test; numeric optimization and floating-point rounding"
+        }
+      ],
+      "operation": "glm"
+    }
+  ]
+}
