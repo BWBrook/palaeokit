@@ -1,0 +1,214 @@
+{
+ "operation": "anova",
+ "test": "One-way analysis of variance",
+ "statistic": 108.0,
+ "df": [
+  2,
+  6
+ ],
+ "p_value": 1.974216729512566e-05,
+ "sums_of_squares": {
+  "between": 54.0,
+  "within": 1.5,
+  "total": 55.5
+ },
+ "mean_square_error": 0.25,
+ "eta_squared": 0.972972972972973,
+ "confidence": 0.95,
+ "n": 9,
+ "groups": {
+  "index_name": "group",
+  "index": [
+   "A",
+   "B",
+   "C"
+  ],
+  "columns": {
+   "n": [
+    3,
+    3,
+    3
+   ],
+   "mean": [
+    1.5,
+    4.5,
+    7.5
+   ],
+   "sd": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "median": [
+    1.5,
+    4.5,
+    7.5
+   ],
+   "min": [
+    1.0,
+    4.0,
+    7.0
+   ],
+   "max": [
+    2.0,
+    5.0,
+    8.0
+   ]
+  }
+ },
+ "tukey": {
+  "index_name": "pair",
+  "index": [
+   "B - A",
+   "C - A",
+   "C - B"
+  ],
+  "columns": {
+   "group_1": [
+    "B",
+    "C",
+    "C"
+   ],
+   "group_2": [
+    "A",
+    "A",
+    "B"
+   ],
+   "diff": [
+    3.0,
+    6.0,
+    3.0
+   ],
+   "lower": [
+    1.747382161782295,
+    4.747382161782295,
+    1.747382161782295
+   ],
+   "upper": [
+    4.252617838217705,
+    7.252617838217705,
+    4.252617838217705
+   ],
+   "p_adjusted": [
+    0.0007942179104911684,
+    1.543960190997229e-05,
+    0.0007942179104911684
+   ]
+  }
+ },
+ "checks": {
+  "levene": {
+   "statistic": 0.0,
+   "df": [
+    2,
+    6
+   ],
+   "p_value": 1.0,
+   "test": "Levene (Brown-Forsythe, median-centred)"
+  },
+  "bartlett": {
+   "statistic": 0.0,
+   "df": 2,
+   "p_value": 1.0,
+   "test": "Bartlett"
+  },
+  "residual_normality": {
+   "group": "residuals",
+   "W": 0.8230370089309248,
+   "p_value": 0.03728747065986074,
+   "note": null
+  }
+ },
+ "values": {
+  "index_name": "observation",
+  "index": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "columns": {
+   "group": [
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "C",
+    "C",
+    "C"
+   ],
+   "value": [
+    1.0,
+    2.0,
+    1.5,
+    4.0,
+    5.0,
+    4.5,
+    7.0,
+    8.0,
+    7.5
+   ]
+  }
+ },
+ "assumptions": [
+  "independent observations",
+  "normally distributed residuals",
+  "equal variances among groups"
+ ],
+ "warnings": [],
+ "diagnostics": [
+  {
+   "code": "assumption_checks",
+   "message": "Checked: equal variances (Levene, Bartlett) and residual normality (Shapiro-Wilk); not checked: independence, which follows from the design",
+   "details": {}
+  }
+ ],
+ "record": {
+  "id": "a3e85dff4abf0121ca9b7a00945076fdde3bf01170744fff86000f82e4d6a766",
+  "operation": "anova",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": [
+    1.0,
+    2.0,
+    1.5,
+    4.0,
+    5.0,
+    4.5,
+    7.0,
+    8.0,
+    7.5
+   ],
+   "groups": [
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "C",
+    "C",
+    "C"
+   ],
+   "data": null,
+   "confidence": 0.95
+  },
+  "conventions": [
+   "F = (SS_between/(k-1)) / (SS_within/(N-k)); eta_squared = SS_between/SS_total",
+   "Tukey HSD: diff = mean_j - mean_i for pair 'b - a', q = |diff|/sqrt(MSE/2 (1/n_i + 1/n_j)), p from the studentised range on (k, N-k), interval diff +/- q(conf; k, N-k) sqrt(MSE/2 (1/n_i + 1/n_j)) (R TukeyHSD)",
+   "checks: Levene (median-centred, Brown-Forsythe), Bartlett, Shapiro-Wilk on residuals; warned at p < 0.01",
+   "groups ordered by sorted label"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {}
+ }
+}

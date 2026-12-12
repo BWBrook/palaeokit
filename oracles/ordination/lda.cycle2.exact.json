@@ -1,0 +1,89 @@
+{
+ "class": "exact",
+ "operation": "lda",
+ "source": {
+  "derivation": "At the midpoint of two means with common covariance the group densities agree, leaving the prior probabilities as the posterior.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "out-of-sample-custom-priors",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        4
+       ],
+       [
+        5
+       ],
+       [
+        6
+       ]
+      ],
+      "variables": [
+       "a"
+      ]
+     }
+    },
+    {
+     "id": "q",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        3
+       ]
+      ],
+      "variables": [
+       "a"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "lda",
+     "args": {
+      "x": "@m",
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ],
+      "priors": {
+       "a": 0.2,
+       "b": 0.8
+      },
+      "predict": "@q"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.new_predictions.posterior:b",
+     "value": [
+      0.8
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

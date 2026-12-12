@@ -59,16 +59,20 @@ def _linkage(condensed, method):
                         "cophenetic correlation is Pearson's r between cophenetic and input dissimilarities",
                         "bootstrap resamples taxa (columns) with replacement; support is the percentage of valid replicates whose "
                         "tree contains the node's exact leaf set",
-                        "tied dissimilarities are merged in the order SciPy's linkage meets them"),
-           variants=("method",), plot="ordination:dendrogram")
+                        "tied dissimilarities are merged in the order SciPy's linkage meets them",
+                        "constrained=True limits candidates to adjacent clusters and resolves ties from the first sample"),
+           variants=("method", "constrained"), plot="ordination:dendrogram")
 def hclust(x, method: Literal["average", "ward", "complete", "single"], *, metric: METHOD | None = None,
-           k: int | None = None, bootstrap: int = 0, seed: int | None = None):
+           k: int | None = None, bootstrap: int = 0, constrained: bool = False, seed: int | None = None):
     """Agglomerative hierarchical clustering of samples.
 
     `x` is a `Distance`, or a table (counts, abundances, occurrences, measurements or a transformed table)
     together with `metric=` naming a `distance()` index. Pass the table form when you want `bootstrap`
     node support, because resampling taxa needs the original columns. `method` is "average" (UPGMA),
     "ward" (minimum variance; meaningful for Euclidean-type distances), "complete" or "single".
+
+    With constrained=True only adjacent clusters in the supplied sample order may join.
+    The leftmost eligible pair wins a tie. A cut with k >= 2 also reports silhouette widths.
 
     Fields: `merge` (n - 1 rows of the two joined nodes, SciPy numbering), `heights`, `sizes`,
     `leaf_order` (sample labels left to right in the dendrogram), `cophenetic` (matrix),
@@ -105,7 +109,10 @@ def hclust(x, method: Literal["average", "ward", "complete", "single"], *, metri
         raise PalaeoError("invalid_option", f"k must be an integer from 1 to the number of samples ({n})")
     condensed = dist.condensed()
     from scipy.cluster.hierarchy import cophenet, leaves_list
-    Z = _linkage(condensed, method)
+    if type(constrained) is not bool:
+        raise PalaeoError("invalid_option", "constrained must be a boolean")
+    from ._cluster_extensions import adjacent_linkage, silhouette_fields
+    Z = adjacent_linkage(dist.values, method) if constrained else _linkage(condensed, method)
     merge = Z[:, :2].astype(np.int64)
     heights = Z[:, 2].copy()
     coph = cophenet(Z)
@@ -132,7 +139,9 @@ def hclust(x, method: Literal["average", "ward", "complete", "single"], *, metri
               "cophenetic_correlation": correlation, "method": method, "metric": dist.metric, "samples": labels,
               "metadata": dist.metadata}
     if k is not None:
-        fields["membership"] = Table({"cluster": _cut(merge, n, k)}, index=labels, index_name="sample")
+        membership = _cut(merge, n, k)
+        fields["membership"] = Table({"cluster": membership}, index=labels, index_name="sample")
+        fields.update(silhouette_fields(dist.values, membership, labels))
         fields["k"] = k
     if bootstrap:
         rng = np.random.default_rng(used_seed(seed))
@@ -147,7 +156,8 @@ def hclust(x, method: Literal["average", "ward", "complete", "single"], *, metri
                 replicate = distance.operation.kernel(sample, metric)
             except PalaeoError:
                 continue
-            found = set(_clusters(_linkage(replicate.condensed(), method)[:, :2].astype(np.int64), n))
+            merged = adjacent_linkage(replicate.values, method) if constrained else _linkage(replicate.condensed(), method)
+            found = set(_clusters(merged[:, :2].astype(np.int64), n))
             hits += [mask in found for mask in targets]
             valid += 1
         if valid < bootstrap:
@@ -156,6 +166,7 @@ def hclust(x, method: Literal["average", "ward", "complete", "single"], *, metri
                              "details": {"failed": bootstrap - valid, "valid": valid}})
         fields.update({"support": 100 * hits / valid if valid else np.full(n - 1, np.nan), "bootstrap": bootstrap,
                        "bootstrap_valid": valid})
+    fields["constrained"] = constrained
     return Result("hclust", fields, warnings=warnings, diagnostics=diagnostics, headline=("cophenetic_correlation",))
 
 
@@ -198,15 +209,17 @@ def _kmeans_pp(X, k, rng):
                         "starting centres by k-means++ (seeded), best of `starts` by total within-cluster sum of squares; with init= the "
                         "given centres are the only start and keep their order",
                         "k-means++ solutions are numbered by first appearance in sample order"),
-           plot=None)
+           variants=("silhouette",), plot=None)
 def kmeans(x, k: int, *, starts: int | None = None, init=None, max_iter: int = 100, counts_reason: str | None = None,
-           seed: int | None = None):
+           silhouette: bool = False, seed: int | None = None):
     """Partition samples into `k` clusters minimising the within-cluster sum of squares.
 
     Accepts the same tables as `pca` (raw counts need `counts_reason`; transform assemblages first, for
     example with `hellinger()`). `starts` k-means++ starts are run (default 10) and the best kept; or give
     `init`, a k-by-variables array of starting centres, for a single reproducible run. k-means finds a
     local optimum of a criterion that favours compact, similar-sized spherical clusters.
+
+    Set silhouette=True for Euclidean silhouette widths and their mean.
 
     Fields: `membership` (table of cluster numbers), `centres` (table), `within_ss` (per cluster),
     `total_within_ss`, `between_ss`, `total_ss`, `sizes`, `iterations`, `converged`, `starts`.
@@ -270,7 +283,15 @@ def kmeans(x, k: int, *, starts: int | None = None, init=None, max_iter: int = 1
         warnings.append({"code": "not_converged", "message": f"Lloyd's algorithm did not converge within max_iter={max_iter}",
                          "details": {"iterations": passes}})
     role = "variable" if isinstance(table, Measurements) else "taxon"
-    return Result("kmeans", {
+    if type(silhouette) is not bool:
+        raise PalaeoError("invalid_option", "silhouette must be a boolean")
+    extras = {}
+    if silhouette:
+        from scipy.spatial.distance import cdist
+        from ._cluster_extensions import silhouette_fields
+        square_guard(n, 3, "K-means silhouette distances")
+        extras = silhouette_fields(cdist(X, X), labels + 1, table.samples)
+    return Result("kmeans", {**extras,
         "membership": Table({"cluster": labels + 1}, index=table.samples, index_name="sample"),
         "centres": Table({name: centres[:, j] for j, name in enumerate(table.columns)}, index=list(range(1, k + 1)), index_name="cluster"),
         "within_ss": within, "total_within_ss": float(within.sum()), "between_ss": total - float(within.sum()), "total_ss": total,

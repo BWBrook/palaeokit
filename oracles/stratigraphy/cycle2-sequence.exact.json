@@ -1,0 +1,1258 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_cycle2_series.py",
+  "kind": "closed forms and finite permutations",
+  "note": "Independent fixed-count arrangements, Markov transitions, zero spline roughness, 3-tap minimax equioscillation, Savitzky-Golay impulse coefficients and endpoint spacings."
+ },
+ "cases": [
+  {
+   "operation": "runs_test",
+   "id": "zero",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       0,
+       1,
+       1
+      ],
+      "mode": "zero"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.runs",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.expected_binary",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.6666666666666666,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.permutations",
+     "value": 6,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "runs_test",
+   "id": "mean",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       3,
+       3,
+       5,
+       5
+      ],
+      "mode": "mean"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.runs",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.expected_binary",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.6666666666666666,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.permutations",
+     "value": 6,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "runs_test",
+   "id": "up-down-original-orders",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       2,
+       4,
+       3
+      ],
+      "mode": "up_down"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.runs",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.permutations",
+     "value": 24,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "runs_test",
+   "id": "strictly-increasing",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "mode": "up_down"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.runs",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.expected_runs",
+     "value": 3.0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.variance_runs",
+     "value": 0.5666666666666667,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.statistic",
+     "value": -2.6568446566202857,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.permutations",
+     "value": 120,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.016666666666666666,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    }
+   ]
+  },
+  {
+   "operation": "runs_test",
+   "id": "tied-monotone",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       3,
+       3,
+       3,
+       2,
+       1
+      ],
+      "mode": "up_down"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.runs",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.expected_runs",
+     "value": 2.8,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.variance_runs",
+     "value": 0.66,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.statistic",
+     "value": -2.215646837627989,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.permutations",
+     "value": 20,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.05,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    }
+   ]
+  },
+  {
+   "operation": "runs_test",
+   "id": "tied-turns",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       3,
+       3,
+       3,
+       2
+      ],
+      "mode": "up_down"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.runs",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.expected_runs",
+     "value": 2.8,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.variance_runs",
+     "value": 0.66,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.statistic",
+     "value": -0.9847319278346619,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.permutations",
+     "value": 20,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.55,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    }
+   ]
+  },
+  {
+   "operation": "runs_test",
+   "id": "all-flat",
+   "steps": [
+    {
+     "op": "runs_test",
+     "id": "r",
+     "args": {
+      "x": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "mode": "up_down"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.runs",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.expected_runs",
+     "value": 1.0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.variance_runs",
+     "value": 0.0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.statistic",
+     "value": null,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.permutations",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Ratios of counts from enumeration of labelled original observations; tied steps are non-increasing."
+    }
+   ]
+  },
+  {
+   "operation": "markov_chain",
+   "id": "ordinary",
+   "steps": [
+    {
+     "op": "markov_chain",
+     "id": "r",
+     "args": {
+      "x": [
+       "a",
+       "a",
+       "b",
+       "a",
+       "b",
+       "b"
+      ],
+      "mode": "ordinary"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.counts",
+     "value": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.probabilities",
+     "value": [
+      [
+       0.3333333333333333,
+       0.6666666666666666
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "markov_chain",
+   "id": "embedded",
+   "steps": [
+    {
+     "op": "markov_chain",
+     "id": "r",
+     "args": {
+      "x": [
+       "a",
+       "a",
+       "b",
+       "a",
+       "b",
+       "b"
+      ],
+      "mode": "embedded"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.counts",
+     "value": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.probabilities",
+     "value": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "markov_chain",
+   "id": "tight-off-diagonal-margins",
+   "steps": [
+    {
+     "op": "markov_chain",
+     "id": "r",
+     "args": {
+      "x": [
+       "a",
+       "b",
+       "a",
+       "c",
+       "a"
+      ],
+      "mode": "embedded"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.df",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.counts",
+     "value": [
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.feasible_support",
+     "value": [
+      [
+       false,
+       true,
+       true
+      ],
+      [
+       true,
+       false,
+       false
+      ],
+      [
+       true,
+       false,
+       false
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.expected",
+     "value": [
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.statistic",
+     "value": 0.0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.p_value",
+     "value": null,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    }
+   ]
+  },
+  {
+   "operation": "markov_chain",
+   "id": "complete-cycle",
+   "steps": [
+    {
+     "op": "markov_chain",
+     "id": "r",
+     "args": {
+      "x": [
+       "a",
+       "b",
+       "c",
+       "a",
+       "b",
+       "c",
+       "a"
+      ],
+      "mode": "embedded"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.df",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.counts",
+     "value": [
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ],
+      [
+       2,
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.feasible_support",
+     "value": [
+      [
+       false,
+       true,
+       true
+      ],
+      [
+       true,
+       false,
+       true
+      ],
+      [
+       true,
+       true,
+       false
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.expected",
+     "value": [
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.statistic",
+     "value": 8.317766166719343,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    }
+   ]
+  },
+  {
+   "operation": "markov_chain",
+   "id": "terminal-state",
+   "steps": [
+    {
+     "op": "markov_chain",
+     "id": "r",
+     "args": {
+      "x": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "mode": "embedded"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.df",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.counts",
+     "value": [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    },
+    {
+     "path": "r.feasible_support",
+     "value": [
+      [
+       false,
+       true,
+       true,
+       true
+      ],
+      [
+       false,
+       false,
+       true,
+       true
+      ],
+      [
+       false,
+       true,
+       false,
+       true
+      ],
+      [
+       false,
+       false,
+       false,
+       false
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Enumerate feasible transition tables by destination-label allocation. Effective df equals their affine dimension. The balanced cycle has six equal null cells by symmetry."
+    }
+   ]
+  },
+  {
+   "operation": "smoothing_spline",
+   "id": "zero-roughness-gcv",
+   "steps": [
+    {
+     "op": "smoothing_spline",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       3,
+       5,
+       7,
+       9
+      ],
+      "method": "gcv",
+      "penalty": 0.5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "smoothing_spline",
+   "id": "zero-roughness-cv",
+   "steps": [
+    {
+     "op": "smoothing_spline",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       3,
+       5,
+       7,
+       9
+      ],
+      "method": "cv",
+      "penalty": 0.5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "fir_filter",
+   "id": "three-tap-minimax",
+   "steps": [
+    {
+     "op": "fir_filter",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "cutoff": 0.2,
+      "transition": 0.1,
+      "taps": 3
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      0.38196601125010515,
+      0.5,
+      0.38196601125010515
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "smooth_series",
+   "id": "five-point-impulse",
+   "steps": [
+    {
+     "op": "smooth_series",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "method": "savgol"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.3",
+     "value": 0.4857142857142857,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "smooth_series",
+   "id": "ema-geometric",
+   "steps": [
+    {
+     "op": "smooth_series",
+     "id": "r",
+     "args": {
+      "x": [
+       8,
+       0,
+       0,
+       0
+      ],
+      "method": "ema",
+      "alpha": 0.5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      8,
+      4,
+      2,
+      1
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "smooth_series",
+   "id": "hampel-spike",
+   "steps": [
+    {
+     "op": "smooth_series",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       7,
+       0,
+       0,
+       0
+      ],
+      "method": "hampel"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "smooth_series",
+   "id": "gaussian-center",
+   "steps": [
+    {
+     "op": "smooth_series",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "method": "gaussian"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.8",
+     "value": 0.39894346935609776,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "smooth_series",
+   "id": "nonlocal-patches",
+   "steps": [
+    {
+     "op": "smooth_series",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "window": 3,
+      "method": "nonlocal"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0",
+     "value": 0.2944976854873674,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "range_ci",
+   "id": "asymmetric-local-spacing",
+   "steps": [
+    {
+     "op": "range_ci",
+     "id": "r",
+     "args": {
+      "method": "solow",
+      "confidence": 0.8,
+      "occurrences": [
+       0,
+       2,
+       5,
+       6
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.lower",
+     "value": -8,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.upper",
+     "value": 10,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "range_through_diversity",
+   "id": "standing-larger",
+   "steps": [
+    {
+     "id": "x",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "op": "range_through_diversity",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "older": "larger",
+      "endpoint_adjusted": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.endpoint_adjusted",
+     "value": [
+      0.8333333333333334,
+      1,
+      0.8333333333333334
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "range_through_diversity",
+   "id": "standing-smaller",
+   "steps": [
+    {
+     "id": "x",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "op": "range_through_diversity",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "older": "smaller",
+      "endpoint_adjusted": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.endpoint_adjusted",
+     "value": [
+      0.8333333333333334,
+      1,
+      0.8333333333333334
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  }
+ ]
+}

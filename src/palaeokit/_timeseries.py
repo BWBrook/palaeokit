@@ -511,7 +511,7 @@ def _window_values(y, half, statistic):
                         "uses the samples available; 'keep' copies the data; 'constant' repeats the nearest full-window "
                         "value (stats::runmed endrule 'constant'); 'tukey' applies Tukey's end-point rule to the running "
                         "median with kept ends (median only; stats::runmed endrule 'median', i.e. stats::smoothEnds)"),
-           variants=("statistic", "edges"), plot="stratigraphy:smoother")
+           unreachable=({"statistic": "mean", "edges": "tukey"},), variants=("statistic", "edges"), plot="stratigraphy:smoother")
 def running_smooth(x, *, data=None, t=None, statistic: Literal["mean", "median"], window: int,
                    edges: Literal["nan", "shrink", "keep", "constant", "tukey"]):
     """Running mean or median of a series over a centred window of samples.

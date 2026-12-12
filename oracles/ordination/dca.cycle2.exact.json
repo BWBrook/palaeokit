@@ -1,0 +1,92 @@
+{
+ "class": "exact",
+ "operation": "dca",
+ "source": {
+  "derivation": "For reciprocal profiles (3/4,1/4) and (1/4,3/4), any centered species vector gives centered site scores exactly half as large, so their weighted variance ratio is 1/4, including after nonlinear rescaling.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "reciprocal-profile-False",
+   "steps": [
+    {
+     "id": "a",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "dca",
+     "args": {
+      "x": "@a",
+      "dimensions": 1,
+      "rescale": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.eigenvalues",
+     "value": [
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  },
+  {
+   "id": "reciprocal-profile-True",
+   "steps": [
+    {
+     "id": "a",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "dca",
+     "args": {
+      "x": "@a",
+      "dimensions": 1,
+      "rescale": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.eigenvalues",
+     "value": [
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

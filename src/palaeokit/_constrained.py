@@ -133,7 +133,7 @@ def _permutation_test(Ybar, Q, Xraw, weights, statistic, permutations, seed, mem
 
 
 def _constrained(op, table, columns, Ybar, weights, colweights, env, scaling, permutations, strata, exchangeable, seed, warnings,
-                 diagnostics):
+                 diagnostics, passive=None, passive_env=None):
     option(scaling, SCALINGS, "scaling")
     if not isinstance(permutations, int) or isinstance(permutations, bool) or permutations < 0:
         raise PalaeoError("invalid_option", "permutations must be a non-negative integer")
@@ -183,6 +183,35 @@ def _constrained(op, table, columns, Ybar, weights, colweights, env, scaling, pe
         "constrained_proportion": constrained / total, "explained": lam / total, "rank": rank,
         "constraints": tuple(kept), "scaling": scaling, "statistic": statistic, "df": (rank, df_resid),
         "samples": table.samples, "metadata": table.metadata}
+    if passive is not None or passive_env is not None:
+        from ._ordination_extensions import aligned_columns
+        if passive is not None:
+            if not isinstance(passive, type(table)):
+                raise PalaeoError("wrong_kind", "Passive responses must have the same semantic kind as the fitted response")
+            query = aligned_columns(passive, table.columns)
+            if weights is not None:
+                remove = [j for j, label in enumerate(table.columns) if label not in columns]
+                if remove and np.any(query[:, remove] > 0):
+                    raise PalaeoError("unknown_taxa", "A passive sample contains taxa absent from the fit")
+                keep = [table.columns.index(label) for label in columns]
+                query = query[:, keep]
+                totals = query.sum(axis=1)
+                if np.any(totals <= 0):
+                    raise PalaeoError("empty_samples", "Passive CA rows need positive totals")
+                projection = (query/totals[:, None] - colweights) @ v
+            else:
+                projection = ((query-table.values.mean(axis=0))/np.sqrt(n-1)) @ v
+            fields["passive_scores"] = axis_table(projection * site/np.sqrt(lam), passive.samples, prefix)
+        if passive_env is not None:
+            if not isinstance(passive_env, Measurements):
+                raise PalaeoError("wrong_kind", "Passive explanatory predictors must be Measurements")
+            query = aligned_columns(passive_env, env.columns)
+            query = query[:, [env.columns.index(label) for label in kept]]
+            fit_design = np.column_stack((np.ones(n), Xraw))
+            rootw = np.ones(n) if weights is None else np.sqrt(weights)
+            regression = np.linalg.lstsq(fit_design*rootw[:, None], u*rootw[:, None], rcond=None)[0]
+            projection = np.column_stack((np.ones(len(query)), query)) @ regression
+            fields["passive_lc_scores"] = axis_table(projection*site, passive_env.samples, prefix)
     if permutations:
         test = _permutation_test(Ybar, Q, Xraw, weights, statistic, permutations, seed, members)
         fields.update(test)
@@ -201,9 +230,11 @@ def _constrained(op, table, columns, Ybar, weights, colweights, env, scaling, pe
                         "eigenvalues sum to the total inertia (Pearson chi-square / grand total)",
                         "unscaled scores have weighted mean 0 and weighted variance 1 (row and column masses)",
                         *SCALING_CONVENTIONS,
-                        "each axis is oriented so that its largest-magnitude species score is positive"),
+                        "each axis is oriented so that its largest-magnitude species score is positive",
+                        "CTR is the point's fraction of axis inertia; COR is the axis fraction of point inertia; relay orders use unscaled species scores"),
            variants=("scaling",), plot="ordination:plot")
-def ca(x, dimensions: int = 2, *, scaling: Literal["sites", "species", "symmetric"] = "species"):
+def ca(x, dimensions: int = 2, *, scaling: Literal["sites", "species", "symmetric"] = "species",
+       supplementary: Measurements | None = None):
     """Correspondence analysis of counts, abundances or occurrences.
 
     Samples and taxa are placed so that each sample sits near the taxa that dominate it. Use it for
@@ -211,6 +242,11 @@ def ca(x, dimensions: int = 2, *, scaling: Literal["sites", "species", "symmetri
     zero total are dropped with a warning. `scaling` decides which scores carry the eigenvalues:
     "species" (default, vegan scaling 2) suits relations among taxa, "sites" (vegan scaling 1) relations
     among samples, and "symmetric" (vegan scaling 3) is a compromise.
+
+    Row and column CTR quantify contribution to each axis and COR is the fraction of the
+    point's squared distance explained by that axis. Both are independent of display scaling.
+    Relay order follows first-axis taxon scores. Supplementary Measurements are correlated
+    with fitted site axes and are excluded from the fit.
 
     Fields: `scores` (samples), `species_scores` (taxa), `eigenvalues` (all axes), `total_inertia`,
     `explained` (eigenvalue / total inertia), `row_weights`, `column_weights`.
@@ -235,7 +271,20 @@ def ca(x, dimensions: int = 2, *, scaling: Literal["sites", "species", "symmetri
     v, u = orient(v, u)
     site, species, _ = _scale(scaling, lam, total, "cca", n)
     k = dimensions
-    return Result("ca", {
+    row_inertia, col_inertia = (u*u)*lam, (v*v)*lam
+    def representation(point_inertia, names, role):
+        total_point = point_inertia.sum(axis=1, keepdims=True)
+        correlation = np.divide(point_inertia[:, :k], total_point, out=np.zeros((len(names), k)), where=total_point > 0)
+        return axis_table(correlation, names, "CA", role)
+    extras = {"row_ctr": axis_table(r[:, None]*u[:, :k]**2, table.samples, "CA"),
+              "column_ctr": axis_table(c[:, None]*v[:, :k]**2, columns, "CA", "taxon"),
+              "row_cor": representation(row_inertia, table.samples, "sample"),
+              "column_cor": representation(col_inertia, columns, "taxon"),
+              "relay_order": tuple(columns[j] for j in np.argsort(v[:, 0], kind="stable"))}
+    if supplementary is not None:
+        from ._ordination_extensions import supplementary_correlations
+        extras["supplementary_correlations"] = supplementary_correlations(supplementary, table.samples, u[:, :k], "CA")
+    return Result("ca", {**extras,
         "scores": axis_table(u[:, :k] * site[:k], table.samples, "CA"),
         "species_scores": axis_table(v[:, :k] * species[:k], columns, "CA", "taxon"),
         "eigenvalues": lam, "total_inertia": total, "explained": lam / total, "dimensions": k, "scaling": scaling,
@@ -255,10 +304,11 @@ def ca(x, dimensions: int = 2, *, scaling: Literal["sites", "species", "symmetri
                         *SCALING_CONVENTIONS,
                         "statistic = pseudo-F (constrained inertia / rank) / (residual inertia / (n - rank - 1)); permutation p-value "
                         "(b + 1)/(m + 1), or exact b/M over all M permitted row orders when M <= min(10,000, permutations + 1); "
-                        "finite F ties use sqrt(machine epsilon) times max(1, observed F); perfect fits have F = +inf"),
+                        "finite F ties use sqrt(machine epsilon) times max(1, observed F); perfect fits have F = +inf",
+                        "passive assemblages and explanatory rows project independently to WA and LC scores in the fitted scaling"),
            variants=("scaling",), plot="ordination:plot")
 def cca(x, env, *, scaling: Literal["sites", "species", "symmetric"] = "species", permutations: int = 0, strata=None,
-        exchangeable: bool = False, seed: int | None = None):
+        exchangeable: bool = False, passive=None, passive_env: Measurements | None = None, seed: int | None = None):
     """Canonical correspondence analysis of an assemblage constrained by an explanatory `Measurements` table.
 
     `env` must list the same samples in the same order; constant or collinear variables are dropped with
@@ -266,6 +316,9 @@ def cca(x, env, *, scaling: Literal["sites", "species", "symmetric"] = "species"
     one level out). With `permutations` > 0 the overall model is tested by permuting samples (rows of the
     response) against the fixed explanatory table. Samples carrying ordered positions require `strata`
     (exchange only within blocks) or `exchangeable=True` to declare free exchange justified.
+
+    Passive response rows can be projected through the fitted species scores with passive=.
+    Set passive_env= to predict site positions from their explanatory variables alone.
 
     Fields: `scores` (WA site scores), `lc_scores`, `species_scores`, `biplot_scores` (constrained axes),
     `residual_scores` and `residual_species_scores` (unconstrained axes), `constrained_eigenvalues`,
@@ -283,7 +336,8 @@ def cca(x, env, *, scaling: Literal["sites", "species", "symmetric"] = "species"
     n, p = values.shape
     guard_bytes(8 * n * p * 6, "Constrained ordination matrices")
     Ybar, r, c = _ca_matrix(values)
-    return _constrained("cca", table, columns, Ybar, r, c, env, scaling, permutations, strata, exchangeable, seed, warnings, [])
+    return _constrained("cca", table, columns, Ybar, r, c, env, scaling, permutations, strata, exchangeable, seed, warnings, [],
+                        passive, passive_env)
 
 
 @operation(domain="ordination", summary="Redundancy analysis: PCA constrained by explanatory variables (multivariate regression)",
@@ -296,16 +350,20 @@ def cca(x, env, *, scaling: Literal["sites", "species", "symmetric"] = "species"
                         "scaling as vegan's scores.rda: multipliers use sqrt(eigenvalue / total variance) and the general constant "
                         "((n - 1) * total variance)^(1/4)",
                         *SCALING_CONVENTIONS,
-                        "statistic and permutation test as for cca"),
+                        "statistic and permutation test as for cca",
+                        "passive responses and explanatory rows project independently to WA and LC scores in the fitted scaling"),
            variants=("scaling",), plot="ordination:plot")
 def rda(x, env, *, scaling: Literal["sites", "species", "symmetric"] = "species", permutations: int = 0, strata=None,
-        exchangeable: bool = False, counts_reason: str | None = None, seed: int | None = None):
+        exchangeable: bool = False, counts_reason: str | None = None, passive=None,
+        passive_env: Measurements | None = None, seed: int | None = None):
     """Redundancy analysis of a response table constrained by an explanatory `Measurements` table.
 
     The response is a `Measurements`, `Transformed` (for example `hellinger(counts)`, the usual choice for
     assemblages) or `Abundance` table; raw counts need `counts_reason`. The response is analysed on its
     covariance scale (standardise it first if its variables are in different units). Everything else is as
     in `cca`: same fields, the same alignment rule for `env`, and the same permutation test.
+
+    Supply passive response rows or passive_env predictors to obtain projections in the fitted axes.
 
     >>> import palaeokit as pk
     >>> h = pk.hellinger(pk.counts([[10, 5, 0, 1], [2, 8, 6, 0], [0, 3, 9, 4], [1, 0, 4, 12], [6, 6, 2, 1]]))
@@ -322,4 +380,4 @@ def rda(x, env, *, scaling: Literal["sites", "species", "symmetric"] = "species"
     if not (Ybar**2).sum() > 0:
         raise PalaeoError("no_variation", "The response table has no variance")
     return _constrained("rda", table, list(table.columns), Ybar, None, None, env, scaling, permutations, strata, exchangeable, seed,
-                        list(table.warnings), diagnostics)
+                        list(table.warnings), diagnostics, passive, passive_env)

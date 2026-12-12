@@ -59,7 +59,7 @@ def test_mcp_describe_schema_comes_from_the_typed_signature(tmp_path):
     assert schema["required"] == ["x", "method"] and "bray_curtis" in schema["properties"]["method"]["enum"]
     assert described["maturity"] == pk.catalog().row("distance")["maturity"] and described["conventions"]
     clr = Session(tmp_path).dispatch("describe", {"operation": "clr"})["arguments"]["properties"]
-    assert clr["zeros"] == {"enum": ["error", "pseudocount"], "default": "error"}
+    assert clr["zeros"] == {"enum": ["error", "pseudocount", "multiplicative"], "default": "error"}
 
 
 def test_mcp_call_chain_get_and_bundle(tmp_path):

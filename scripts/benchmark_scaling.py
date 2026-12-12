@@ -3,7 +3,8 @@
     uv run python scripts/benchmark_scaling.py [output.json]
 
 Workload A: a 2,000 x 200 count assemblage through diversity, Hellinger transform, PCA, Bray-Curtis
-distance and average-linkage clustering. Workload B: exact-rational CONISS on a 500 x 100 table.
+distance and average-linkage clustering. Workload B: exact-rational CONISS on a 500 x 100 table. Four further jobs exercise PGLS on 512 tips,
+PAM on 2,000 x 200 counts, a 1,000-landmark TPS and a 16,384-sample Morlet CWT.
 The controller samples its own RSS plus the workload and every descendant in one ps snapshot about
 every 10 ms. Each run must stay below the limit; the worker also reports its own OS high-water mark.
 """
@@ -56,6 +57,60 @@ print(json.dumps({"timings_s": {"total": total}, "ru_maxrss": resource.getrusage
                   "zones": int(z.selected_zones)}))
 """,
 }
+
+
+def analysis_workload(setup, expression, summary):
+    return f"""
+import json, resource, time, warnings
+import numpy as np
+import palaeokit as pk
+warnings.simplefilter("ignore")
+rng = np.random.default_rng(20261206)
+start = time.perf_counter()
+{setup}
+def analyse():
+    return {expression}
+result = analyse()
+quantity = float({summary})
+if not np.isfinite(quantity):
+    raise ValueError("Nonfinite benchmark result")
+pk.limits(matrix_bytes=1_000_000)
+try:
+    analyse()
+except pk.PalaeoError as exc:
+    if exc.code != "resource_limit":
+        raise
+else:
+    raise ValueError("The imposed allocation limit did not fire")
+print(json.dumps({{"timings_s": {{"total": time.perf_counter()-start}}, "check_value": quantity,
+                  "guard": "resource_limit", "ru_maxrss": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}}))
+"""
+
+
+WORKLOADS.update({
+    "pgls_512_tips": analysis_workload("""
+labels = [f"t{i:03}" for i in range(512)]
+level = list(labels)
+while len(level)>1:
+    level = [f"({a}:1,{b}:1)" for a,b in zip(level[::2],level[1::2])]
+tree = pk.read_newick(("[&R]" + level[0] + ";").encode())
+x = rng.normal(size=512)
+data = pk.measurements({"x":x,"y":x+rng.normal(size=512)},samples=labels)
+""", 'pk.pgls(tree,data,lambda_="ml")', "result.slope"),
+    "kmedoids_2000x200_k5": analysis_workload("""
+sz = rng.gamma(.4, 12., size=200) * rng.lognormal(0., .6, size=(2000, 1))
+counts = rng.poisson(sz)
+counts[:, 0] += 1
+x = pk.counts(counts)
+""", 'pk.kmedoids(x, 5, metric="bray_curtis")', "result.objective"),
+    "tps_1000_grid40": analysis_workload("""
+x = rng.uniform(-1,1,size=(1000,2))
+y = x + .1*np.column_stack((x[:,0]*x[:,1],x[:,0]**2))
+""", "pk.tps(x,y,grid_size=40)", "result.bending_energy"),
+    "cwt_16384": analysis_workload("""
+x = np.sin(2*np.pi*np.arange(16384)/64)+.25*rng.normal(size=16384)
+""", 'pk.time_frequency(x,method="cwt")', "result.power.max()"),
+})
 
 
 def tree_rss_kib(controller, worker):

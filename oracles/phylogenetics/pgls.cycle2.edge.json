@@ -1,0 +1,60 @@
+{
+ "class": "edge",
+ "operation": "pgls",
+ "source": {
+  "derivation": "Adversarial input and the expected scientific refusal.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "pgls-missing_branch_lengths",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/unit.nwk",
+       "sha256": "01a23706f5158260b1d74b2fbef81071f6a8a9c23767d006e5ea205b3d63bcbc"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m"
+     }
+    }
+   ],
+   "raises": "missing_branch_lengths"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "class": "exact",
+ "operation": "kmeans",
+ "source": {
+  "derivation": "With the fixed two-pair partition, within distances are 1 and opposite cluster means are 10.5 or 9.5.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "fixed-partition-widths",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        10
+       ],
+       [
+        11
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "kmeans",
+     "args": {
+      "x": "@m",
+      "k": 2,
+      "init": [
+       [
+        0
+       ],
+       [
+        10
+       ]
+      ],
+      "silhouette": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.silhouette.width",
+     "value": [
+      0.9047619047619048,
+      0.8947368421052632,
+      0.8947368421052632,
+      0.9047619047619048
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

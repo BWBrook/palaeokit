@@ -1,0 +1,2586 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "elementary Cartesian geometry, finite permutation enumeration and analytical distributions",
+  "generator": "oracles/morphometrics/cycle2_geometry.py"
+ },
+ "cases": [
+  {
+   "id": "oriented-baseline",
+   "operation": "bookstein",
+   "derivation": "Rotate the vertical length-two baseline clockwise and divide both axes by its length.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "bookstein",
+     "args": {
+      "x": [
+       [
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         0,
+         2
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "size-ray-burnaby_isometric",
+   "operation": "remove_size",
+   "derivation": "On the original scale all lengths lie on (1,2). Logs lie on (1,1) plus (0,log 2). Elliott has both slopes one.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "remove_size",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        8
+       ]
+      ],
+      "method": "burnaby_isometric"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "size-ray-burnaby_allometric",
+   "operation": "remove_size",
+   "derivation": "On the original scale all lengths lie on (1,2). Logs lie on (1,1) plus (0,log 2). Elliott has both slopes one.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "remove_size",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        8
+       ]
+      ],
+      "method": "burnaby_allometric"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       -0.34657359027997264,
+       0.34657359027997264
+      ],
+      [
+       -0.34657359027997264,
+       0.34657359027997264
+      ],
+      [
+       -0.34657359027997264,
+       0.34657359027997264
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "size-ray-elliott",
+   "operation": "remove_size",
+   "derivation": "On the original scale all lengths lie on (1,2). Logs lie on (1,1) plus (0,log 2). Elliott has both slopes one.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "remove_size",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        8
+       ]
+      ],
+      "method": "elliott"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       2.3333333333333335,
+       4.666666666666667
+      ],
+      [
+       2.3333333333333335,
+       4.666666666666667
+      ],
+      [
+       2.3333333333333335,
+       4.666666666666667
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "allometric-squares",
+   "operation": "multivariate_allometry",
+   "derivation": "Log points lie along (1,2); divide by the mean loading.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "multivariate_allometry",
+     "args": {
+      "x": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        16
+       ],
+       [
+        8,
+        64
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.pc1_fraction",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coefficients.coefficient",
+     "value": [
+      0.6666666666666666,
+      1.3333333333333333
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "affine-strains",
+   "operation": "tps",
+   "derivation": "Symmetric positive map with trace five and determinant five; zero radial coefficients and known stretches.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "tps",
+     "args": {
+      "source": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "target": [
+       [
+        3,
+        -1
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "grid_size": 3
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.bending_energy",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.affine",
+     "value": [
+      [
+       3,
+       -1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.area_factor",
+     "value": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.principal_stretches",
+     "value": [
+      [
+       3.618033988749895,
+       1.381966011250105
+      ],
+      [
+       3.618033988749895,
+       1.381966011250105
+      ],
+      [
+       3.618033988749895,
+       1.381966011250105
+      ],
+      [
+       3.618033988749895,
+       1.381966011250105
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.principal_strains",
+     "value": [
+      [
+       6.045084971874737,
+       0.45491502812526285
+      ],
+      [
+       6.045084971874737,
+       0.45491502812526285
+      ],
+      [
+       6.045084971874737,
+       0.45491502812526285
+      ],
+      [
+       6.045084971874737,
+       0.45491502812526285
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "single-square-bend",
+   "operation": "tps",
+   "derivation": "The sole non-affine unit vector (1,-1,1,-1)/2 has kernel eigenvalue 2 log 2 for the Bookstein kernel. Its y score has magnitude 1/2.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "tps",
+     "args": {
+      "source": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "target": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.bending_energy",
+     "value": 0.18033688011112042,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.warp_energies",
+     "value": [
+      0.7213475204444817
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.evaluated",
+     "value": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "symmetric-rectangles-align-True",
+   "operation": "shape_regression",
+   "derivation": "Three centred unit rectangles are already optimally aligned. The OLS slope is half the endpoint difference.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "shape_regression",
+     "args": {
+      "x": [
+       [
+        [
+         -0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         0.4
+        ],
+        [
+         -0.3,
+         0.4
+        ]
+       ],
+       [
+        [
+         -0.3535533905932738,
+         -0.3535533905932738
+        ],
+        [
+         0.3535533905932738,
+         -0.3535533905932738
+        ],
+        [
+         0.3535533905932738,
+         0.3535533905932738
+        ],
+        [
+         -0.3535533905932738,
+         0.3535533905932738
+        ]
+       ],
+       [
+        [
+         -0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         0.3
+        ],
+        [
+         -0.4,
+         0.3
+        ]
+       ]
+      ],
+      "covariate": [
+       -1,
+       0,
+       1
+      ],
+      "align": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": [
+      [
+       -0.05000000000000002,
+       0.05000000000000002
+      ],
+      [
+       0.05000000000000002,
+       0.05000000000000002
+      ],
+      [
+       0.05000000000000002,
+       -0.05000000000000002
+      ],
+      [
+       -0.05000000000000002,
+       -0.05000000000000002
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "symmetric-rectangles-align-False",
+   "operation": "shape_regression",
+   "derivation": "Three centred unit rectangles are already optimally aligned. The OLS slope is half the endpoint difference.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "shape_regression",
+     "args": {
+      "x": [
+       [
+        [
+         -0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         0.4
+        ],
+        [
+         -0.3,
+         0.4
+        ]
+       ],
+       [
+        [
+         -0.3535533905932738,
+         -0.3535533905932738
+        ],
+        [
+         0.3535533905932738,
+         -0.3535533905932738
+        ],
+        [
+         0.3535533905932738,
+         0.3535533905932738
+        ],
+        [
+         -0.3535533905932738,
+         0.3535533905932738
+        ]
+       ],
+       [
+        [
+         -0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         0.3
+        ],
+        [
+         -0.4,
+         0.3
+        ]
+       ]
+      ],
+      "covariate": [
+       -1,
+       0,
+       1
+      ],
+      "align": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": [
+      [
+       -0.05000000000000002,
+       0.05000000000000002
+      ],
+      [
+       0.05000000000000002,
+       0.05000000000000002
+      ],
+      [
+       0.05000000000000002,
+       -0.05000000000000002
+      ],
+      [
+       -0.05000000000000002,
+       -0.05000000000000002
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "full-midpoint-reflection-True",
+   "operation": "procrustes",
+   "derivation": "The unit preshape dot product is 24/25. Optimal mean bisects their angle; scale=cos(angle/2), distance=sin(angle/2).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "procrustes",
+     "args": {
+      "x": [
+       [
+        [
+         -0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         0.4
+        ],
+        [
+         -0.3,
+         0.4
+        ]
+       ],
+       [
+        [
+         -0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         0.3
+        ],
+        [
+         -0.4,
+         0.3
+        ]
+       ]
+      ],
+      "scaling": "full",
+      "reflection": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.scale_factors",
+     "value": [
+      0.9899494936611666,
+      0.9899494936611666
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.distances.procrustes_distance",
+     "value": [
+      0.14142135623730956,
+      0.14142135623730956
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "full-midpoint-reflection-False",
+   "operation": "procrustes",
+   "derivation": "The unit preshape dot product is 24/25. Optimal mean bisects their angle; scale=cos(angle/2), distance=sin(angle/2).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "procrustes",
+     "args": {
+      "x": [
+       [
+        [
+         -0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         -0.4
+        ],
+        [
+         0.3,
+         0.4
+        ],
+        [
+         -0.3,
+         0.4
+        ]
+       ],
+       [
+        [
+         -0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         -0.3
+        ],
+        [
+         0.4,
+         0.3
+        ],
+        [
+         -0.4,
+         0.3
+        ]
+       ]
+      ],
+      "scaling": "full",
+      "reflection": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.scale_factors",
+     "value": [
+      0.9899494936611666,
+      0.9899494936611666
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.distances.procrustes_distance",
+     "value": [
+      0.14142135623730956,
+      0.14142135623730956
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "three-specimens-coordinates",
+   "operation": "disparity",
+   "derivation": "Coordinate axes and three unordered pairs can be counted directly. The binary character embeds at positions 0,1,1.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "disparity",
+     "args": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "data_type": "coordinates",
+      "rarefy_to": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.sum_variance",
+     "value": [
+      0.6666666666666666
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.mean_variance",
+     "value": [
+      0.3333333333333333
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.sum_range",
+     "value": [
+      2
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.sum_distance",
+     "value": [
+      3.414213562373095
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.mean_distance",
+     "value": [
+      1.1380711874576983
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.rarefied.sum_range",
+     "value": [
+      1.3333333333333333
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "three-specimens-discrete",
+   "operation": "disparity",
+   "derivation": "Coordinate axes and three unordered pairs can be counted directly. The binary character embeds at positions 0,1,1.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "disparity",
+     "args": {
+      "x": [
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      "data_type": "discrete",
+      "rarefy_to": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.sum_variance",
+     "value": [
+      0.3333333333333333
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.mean_variance",
+     "value": [
+      0.3333333333333333
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.sum_range",
+     "value": [
+      1
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.sum_distance",
+     "value": [
+      2
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.mean_distance",
+     "value": [
+      0.6666666666666666
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.rarefied.sum_range",
+     "value": [
+      0.6666666666666666
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "six-ranks-degreesFalse",
+   "operation": "mardia_watson_wheeler",
+   "derivation": "Uniform rank vectors in the two groups have squared lengths four; chi-square(2) tail is exp(-W/2).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       0.0,
+       30.0,
+       60.0,
+       90.0,
+       120.0,
+       150.0
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ],
+      "unit": "degrees",
+      "axial": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 5.333333333333333,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.06948345122280154,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "opposite-sines-degreesFalse",
+   "operation": "circular_correlation",
+   "derivation": "Reflected sine deviations are \u00b11/2 about their respective means; the two-sided normal tail is erfc(1).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_correlation",
+     "args": {
+      "x": [
+       0.0,
+       30.0,
+       60.0
+      ],
+      "y": [
+       0.0,
+       -30.0,
+       -60.0
+      ],
+      "unit": "degrees",
+      "axial": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficient",
+     "value": -1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": -1.4142135623730951,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.15729920705028516,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "six-ranks-degreesTrue",
+   "operation": "mardia_watson_wheeler",
+   "derivation": "Uniform rank vectors in the two groups have squared lengths four; chi-square(2) tail is exp(-W/2).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       0.0,
+       15.0,
+       30.0,
+       45.0,
+       60.0,
+       75.0
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ],
+      "unit": "degrees",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 5.333333333333333,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.06948345122280154,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "opposite-sines-degreesTrue",
+   "operation": "circular_correlation",
+   "derivation": "Reflected sine deviations are \u00b11/2 about their respective means; the two-sided normal tail is erfc(1).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_correlation",
+     "args": {
+      "x": [
+       0.0,
+       15.0,
+       30.0
+      ],
+      "y": [
+       0.0,
+       -15.0,
+       -30.0
+      ],
+      "unit": "degrees",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficient",
+     "value": -1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": -1.4142135623730951,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.15729920705028516,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "six-ranks-radiansFalse",
+   "operation": "mardia_watson_wheeler",
+   "derivation": "Uniform rank vectors in the two groups have squared lengths four; chi-square(2) tail is exp(-W/2).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       0.0,
+       0.5235987755982988,
+       1.0471975511965976,
+       1.5707963267948966,
+       2.0943951023931953,
+       2.6179938779914944
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ],
+      "unit": "radians",
+      "axial": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 5.333333333333333,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.06948345122280154,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "opposite-sines-radiansFalse",
+   "operation": "circular_correlation",
+   "derivation": "Reflected sine deviations are \u00b11/2 about their respective means; the two-sided normal tail is erfc(1).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_correlation",
+     "args": {
+      "x": [
+       0.0,
+       0.5235987755982988,
+       1.0471975511965976
+      ],
+      "y": [
+       0.0,
+       -0.5235987755982988,
+       -1.0471975511965976
+      ],
+      "unit": "radians",
+      "axial": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficient",
+     "value": -1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": -1.4142135623730951,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.15729920705028516,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "six-ranks-radiansTrue",
+   "operation": "mardia_watson_wheeler",
+   "derivation": "Uniform rank vectors in the two groups have squared lengths four; chi-square(2) tail is exp(-W/2).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mardia_watson_wheeler",
+     "args": {
+      "angles": [
+       0.0,
+       0.2617993877991494,
+       0.5235987755982988,
+       0.7853981633974483,
+       1.0471975511965976,
+       1.3089969389957472
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ],
+      "unit": "radians",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 5.333333333333333,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.06948345122280154,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "opposite-sines-radiansTrue",
+   "operation": "circular_correlation",
+   "derivation": "Reflected sine deviations are \u00b11/2 about their respective means; the two-sided normal tail is erfc(1).",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_correlation",
+     "args": {
+      "x": [
+       0.0,
+       0.2617993877991494,
+       0.5235987755982988
+      ],
+      "y": [
+       0.0,
+       -0.2617993877991494,
+       -0.5235987755982988
+      ],
+      "unit": "radians",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficient",
+     "value": -1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": -1.4142135623730951,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.15729920705028516,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "constant-direction-kernel-and-bin-test",
+   "operation": "circular_summary",
+   "derivation": "Zero concentration is uniform per degree, all counts enter the first bin, and every resample is identical.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "bins": 3,
+      "kde_kappa": 0,
+      "bootstrap": 9,
+      "seed": 313
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.kde.density.0",
+     "value": 0.002777777777777778,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.uniformity.statistic",
+     "value": 24,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.uniformity.p_value",
+     "value": 6.14421235332821e-06,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.bootstrap_ci",
+     "value": [
+      15,
+      15
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "orthogonal-triad-plus-pole-trend_plunge-schmidt",
+   "operation": "spherical_summary",
+   "derivation": "Scatter=(I+vv')/4 for three orthogonal unit axes and one oblique pole; test stereographic radii and the central kernel.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "spherical_summary",
+     "args": {
+      "bearing": [
+       0,
+       90,
+       0,
+       45
+      ],
+      "inclination": [
+       0,
+       0,
+       90,
+       45
+      ],
+      "format": "trend_plunge",
+      "projection": "schmidt",
+      "grid_size": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      0.5,
+      0.25,
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.east",
+     "value": [
+      0,
+      1,
+      0,
+      0.3826834323650898
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.north",
+     "value": [
+      1,
+      0,
+      0,
+      0.3826834323650898
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.density.z.6",
+     "value": 0.45412157296676275,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "orthogonal-triad-plus-pole-trend_plunge-wulff",
+   "operation": "spherical_summary",
+   "derivation": "Scatter=(I+vv')/4 for three orthogonal unit axes and one oblique pole; test stereographic radii and the central kernel.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "spherical_summary",
+     "args": {
+      "bearing": [
+       0,
+       90,
+       0,
+       45
+      ],
+      "inclination": [
+       0,
+       0,
+       90,
+       45
+      ],
+      "format": "trend_plunge",
+      "projection": "wulff",
+      "grid_size": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      0.5,
+      0.25,
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.east",
+     "value": [
+      0,
+      1,
+      0,
+      0.2928932188134525
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.north",
+     "value": [
+      1,
+      0,
+      0,
+      0.2928932188134525
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.density.z.6",
+     "value": 0.45412157296676275,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "orthogonal-triad-plus-pole-dip_azimuth-schmidt",
+   "operation": "spherical_summary",
+   "derivation": "Scatter=(I+vv')/4 for three orthogonal unit axes and one oblique pole; test stereographic radii and the central kernel.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "spherical_summary",
+     "args": {
+      "bearing": [
+       180,
+       270,
+       180,
+       225
+      ],
+      "inclination": [
+       90,
+       90,
+       0,
+       45
+      ],
+      "format": "dip_azimuth",
+      "projection": "schmidt",
+      "grid_size": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      0.5,
+      0.25,
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.east",
+     "value": [
+      0,
+      1,
+      0,
+      0.3826834323650898
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.north",
+     "value": [
+      1,
+      0,
+      0,
+      0.3826834323650898
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.density.z.6",
+     "value": 0.45412157296676275,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "orthogonal-triad-plus-pole-dip_azimuth-wulff",
+   "operation": "spherical_summary",
+   "derivation": "Scatter=(I+vv')/4 for three orthogonal unit axes and one oblique pole; test stereographic radii and the central kernel.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "spherical_summary",
+     "args": {
+      "bearing": [
+       180,
+       270,
+       180,
+       225
+      ],
+      "inclination": [
+       90,
+       90,
+       0,
+       45
+      ],
+      "format": "dip_azimuth",
+      "projection": "wulff",
+      "grid_size": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      0.5,
+      0.25,
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.east",
+     "value": [
+      0,
+      1,
+      0,
+      0.2928932188134525
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.north",
+     "value": [
+      1,
+      0,
+      0,
+      0.2928932188134525
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.density.z.6",
+     "value": 0.45412157296676275,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "orthogonal-triad-plus-pole-strike_dip-schmidt",
+   "operation": "spherical_summary",
+   "derivation": "Scatter=(I+vv')/4 for three orthogonal unit axes and one oblique pole; test stereographic radii and the central kernel.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "spherical_summary",
+     "args": {
+      "bearing": [
+       90,
+       180,
+       90,
+       135
+      ],
+      "inclination": [
+       90,
+       90,
+       0,
+       45
+      ],
+      "format": "strike_dip",
+      "projection": "schmidt",
+      "grid_size": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      0.5,
+      0.25,
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.east",
+     "value": [
+      0,
+      1,
+      0,
+      0.3826834323650898
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.north",
+     "value": [
+      1,
+      0,
+      0,
+      0.3826834323650898
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.density.z.6",
+     "value": 0.45412157296676275,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "orthogonal-triad-plus-pole-strike_dip-wulff",
+   "operation": "spherical_summary",
+   "derivation": "Scatter=(I+vv')/4 for three orthogonal unit axes and one oblique pole; test stereographic radii and the central kernel.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "spherical_summary",
+     "args": {
+      "bearing": [
+       90,
+       180,
+       90,
+       135
+      ],
+      "inclination": [
+       90,
+       90,
+       0,
+       45
+      ],
+      "format": "strike_dip",
+      "projection": "wulff",
+      "grid_size": 5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      0.5,
+      0.25,
+      0.25
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.east",
+     "value": [
+      0,
+      1,
+      0,
+      0.2928932188134525
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.coordinates.north",
+     "value": [
+      1,
+      0,
+      0,
+      0.2928932188134525
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.density.z.6",
+     "value": 0.45412157296676275,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "all-individuals-in-one-quadrat",
+   "operation": "quadrat_dispersion",
+   "derivation": "One of four quadrats contains every individual: maximal clumping; Pearson X\u00b2=36.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "quadrat_dispersion",
+     "args": {
+      "counts": [
+       12,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.morisita",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.smith_gill",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 36,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "four-point-exhaustive-randomisation",
+   "operation": "moran_correlogram",
+   "derivation": "Enumerate all 24 permutations of the observed values on the path and its complementary graph.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "moran_correlogram",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "values": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "bins": [
+       0,
+       1.1,
+       4
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.pairs",
+     "value": [
+      3,
+      3
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.moran_i",
+     "value": [
+      0.3333333333333333,
+      -1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.table.variance",
+     "value": [
+      0.1777777777777778,
+      0.1777777777777778
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "pythagorean-pair-histogram",
+   "operation": "cla",
+   "derivation": "Each edge of the 3-4-5 triangle falls in a different bin.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "cla",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "bins": [
+       0,
+       3.5,
+       4.5,
+       5
+      ],
+      "simulations": 0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.count",
+     "value": [
+      1,
+      1,
+      1
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.mean_distance",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "nine-tile-torus-box-two_sided",
+   "operation": "clark_evans",
+   "derivation": "Exhaustive search of the nine translated neighbouring copies of all other points.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "window": "bounding_box",
+      "correction": "torus",
+      "alternative": "two_sided"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      1.4142135623730951,
+      1.4142135623730951,
+      1.0,
+      1.0,
+      1.4142135623730951
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.3958968935504719,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.09035283091805789,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "nine-tile-torus-box-clustered",
+   "operation": "clark_evans",
+   "derivation": "Exhaustive search of the nine translated neighbouring copies of all other points.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "window": "bounding_box",
+      "correction": "torus",
+      "alternative": "clustered"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      1.4142135623730951,
+      1.4142135623730951,
+      1.0,
+      1.0,
+      1.4142135623730951
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.3958968935504719,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.954823584540971,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "nine-tile-torus-box-regular",
+   "operation": "clark_evans",
+   "derivation": "Exhaustive search of the nine translated neighbouring copies of all other points.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "window": "bounding_box",
+      "correction": "torus",
+      "alternative": "regular"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      1.4142135623730951,
+      1.4142135623730951,
+      1.0,
+      1.0,
+      1.4142135623730951
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.3958968935504719,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.045176415459028944,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "nine-tile-torus-rectangle-two_sided",
+   "operation": "clark_evans",
+   "derivation": "Exhaustive search of the nine translated neighbouring copies of all other points.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "window": [
+       0,
+       5,
+       0,
+       6
+      ],
+      "correction": "torus",
+      "alternative": "two_sided"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      1.4142135623730951,
+      1.4142135623730951,
+      2.23606797749979,
+      1.4142135623730951,
+      1.4142135623730951
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.2889088023735122,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.21650561036556135,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "nine-tile-torus-rectangle-clustered",
+   "operation": "clark_evans",
+   "derivation": "Exhaustive search of the nine translated neighbouring copies of all other points.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "window": [
+       0,
+       5,
+       0,
+       6
+      ],
+      "correction": "torus",
+      "alternative": "clustered"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      1.4142135623730951,
+      1.4142135623730951,
+      2.23606797749979,
+      1.4142135623730951,
+      1.4142135623730951
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.2889088023735122,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.8917471948172193,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "nine-tile-torus-rectangle-regular",
+   "operation": "clark_evans",
+   "derivation": "Exhaustive search of the nine translated neighbouring copies of all other points.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "window": [
+       0,
+       5,
+       0,
+       6
+      ],
+      "correction": "torus",
+      "alternative": "regular"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      1.4142135623730951,
+      1.4142135623730951,
+      2.23606797749979,
+      1.4142135623730951,
+      1.4142135623730951
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.2889088023735122,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.10825280518278067,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  },
+  {
+   "id": "square-log-slope",
+   "operation": "ripley_k",
+   "derivation": "Four edges at radius one and six pairs at radius two; log K slope = log(6/4)/log2.",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ripley_k",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "radii": [
+       1,
+       2
+      ],
+      "window": [
+       -1,
+       2,
+       -1,
+       2
+      ],
+      "correction": "none",
+      "simulations": 0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.fractal_dimension",
+     "value": 0.5849625007211562,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "rounding in elementary functions, linear algebra or exact enumeration"
+    }
+   ]
+  }
+ ]
+}

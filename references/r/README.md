@@ -5,6 +5,15 @@ check Palaeo-Agent's numerical outputs. R is a validation-time dependency
 only. The toolkit runtime and CI need no R: `tests/test_vegan_reference.py`
 compares against the committed JSON.
 
+
+## Reproducing the Cycle 2 comparisons
+
+Run the eight `cycle2_*.R` generators from the repository root in the environment pinned by [`renv.lock`](renv.lock). Their JSON records name the generating R and comparator versions. The new references use R 4.6.2, including its stats, graphics and tools libraries. Tests read these files offline. The generators may use a local library under `references/r/renv/library/b2`.
+
+For B4, `b4_dca_oracles.R` and `b4_models_and_series_oracles.R` evaluate the package functions on the committed fixture inputs. The geometry and phylogeny R generators live in `b4-geometry/`. Run `scripts/harvest_b4_geometry.py` on their raw exports. For the other nine harvested operations, `scripts/harvest_b4_comparators.py` takes the frozen export directory containing `oracles/` and `references-r/`. The adapted JSON records the SHA-256 of both the original export and its R generator. The default input location of both adapters is the B4 reference packet.
+
+The same lock pins the named comparators used by the inherited JSON. The archived `community-base-r.r.json` records stats from R 4.6.1. The original R release pin is available with `git show 32673ef:references/r/renv.lock`. Momocs 1.4.1 comes from the CRAN archive.
+
 ## Community workflow: vegan
 
 [`community_vegan.R`](community_vegan.R) parses the frozen Llanvirn file with

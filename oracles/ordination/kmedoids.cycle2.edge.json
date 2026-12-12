@@ -1,0 +1,56 @@
+{
+ "class": "edge",
+ "operation": "kmedoids",
+ "source": {
+  "derivation": "Adversarial input and the expected scientific refusal.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "kmedoids-invalid_option",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        10,
+        1,
+        11
+       ],
+       [
+        10,
+        0,
+        9,
+        1
+       ],
+       [
+        1,
+        9,
+        0,
+        10
+       ],
+       [
+        11,
+        1,
+        10,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "kmedoids",
+     "args": {
+      "x": "@d",
+      "k": 0
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

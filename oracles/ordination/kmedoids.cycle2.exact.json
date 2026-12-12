@@ -1,0 +1,111 @@
+{
+ "class": "exact",
+ "operation": "kmedoids",
+ "source": {
+  "derivation": "Each disjoint triple has a unique sample median one unit from both neighbors. For sample at 1, a=1 and b=10.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "two-median-partition",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        2,
+        10,
+        11,
+        12
+       ],
+       [
+        1,
+        0,
+        1,
+        9,
+        10,
+        11
+       ],
+       [
+        2,
+        1,
+        0,
+        8,
+        9,
+        10
+       ],
+       [
+        10,
+        9,
+        8,
+        0,
+        1,
+        2
+       ],
+       [
+        11,
+        10,
+        9,
+        1,
+        0,
+        1
+       ],
+       [
+        12,
+        11,
+        10,
+        2,
+        1,
+        0
+       ]
+      ],
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "kmedoids",
+     "args": {
+      "x": "@d",
+      "k": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.medoids",
+     "value": [
+      "B",
+      "E"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "z.objective",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.silhouette.width.1",
+     "value": 0.9,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

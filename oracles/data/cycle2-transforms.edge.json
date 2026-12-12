@@ -1,0 +1,253 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "domain refusals"
+ },
+ "cases": [
+  {
+   "operation": "log10",
+   "id": "log10-nonpositive_values",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "op": "log10",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "nonpositive_values"
+  },
+  {
+   "operation": "detrend",
+   "id": "detrend-rank_deficient",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "detrend",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "rank_deficient"
+  },
+  {
+   "operation": "box_cox",
+   "id": "box_cox-nonpositive_values",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "box_cox",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "nonpositive_values"
+  },
+  {
+   "operation": "box_cox",
+   "id": "box_cox-unidentifiable_power",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "box_cox",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "unidentifiable_power"
+  },
+  {
+   "operation": "replace_zeros",
+   "id": "replace_zeros-invalid_delta",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "op": "replace_zeros",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "delta": 1
+     }
+    }
+   ],
+   "raises": "invalid_delta"
+  },
+  {
+   "operation": "alr",
+   "id": "alr-insufficient_variables",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "alr",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "insufficient_variables"
+  },
+  {
+   "operation": "ilr",
+   "id": "ilr-nonpositive_values",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "ilr",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "nonpositive_values"
+  },
+  {
+   "operation": "distance",
+   "id": "distance-rank_deficient",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "mahalanobis"
+     }
+    }
+   ],
+   "raises": "rank_deficient"
+  },
+  {
+   "operation": "interpolate_series",
+   "id": "outside",
+   "steps": [
+    {
+     "op": "interpolate_series",
+     "id": "r",
+     "args": {
+      "x": [
+       1,
+       2
+      ],
+      "new_t": [
+       -1
+      ],
+      "t": [
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "extrapolation"
+  }
+ ]
+}

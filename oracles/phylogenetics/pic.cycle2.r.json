@@ -1,0 +1,128 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle2_ordination_phylo_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "stats": "4.6.2",
+      "tools": "4.6.2"
+    },
+    "note": "Each daughter mean uses its marginal Brownian precision block; the full covariance gives the variance of their difference."
+  },
+  "cases": [
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-gls-contrasts FALSE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pic",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "unit_lengths": false
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.contrasts",
+          "value": [
+            [-2.091657158826187, 0.85518274462424737],
+            [2.7194799110210365e-16, -1.8371173070873836],
+            [-1.7320508075688774, 0],
+            [1.2185435916898846, -2.0889318714683744],
+            [-2.8867513459481291, -3.4641016151377548]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-13,
+          "reason": "Contrasts of daughter GLS estimates scaled by their joint variance"
+        }
+      ]
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "six-tip-gls-contrasts TRUE",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": {
+              "$file": "tests/fixtures/phylogenetics/six.nwk",
+              "sha256": "b1fd46639ca0fede257ea6f5b23581a94f8a6400d0dc36c75f15c6489e3371a0"
+            }
+          }
+        },
+        {
+          "id": "m",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [8, 9],
+              [2, 5],
+              [1, 2],
+              [4, 2],
+              [3, 3],
+              [7, 1]
+            ],
+            "samples": ["F", "C", "A", "B", "E", "D"],
+            "variables": ["x", "y"]
+          }
+        },
+        {
+          "id": "z",
+          "op": "pic",
+          "args": {
+            "tree": "@t",
+            "traits": "@m",
+            "unit_lengths": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "z.contrasts",
+          "value": [
+            [-2.091657158826187, 0.85518274462424737],
+            [2.7194799110210365e-16, -1.8371173070873836],
+            [-1.7320508075688774, 0],
+            [1.2185435916898846, -2.0889318714683744],
+            [-2.8867513459481291, -3.4641016151377548]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-13,
+          "reason": "Contrasts of daughter GLS estimates scaled by their joint variance"
+        }
+      ]
+    }
+  ],
+  "operation": "pic"
+}

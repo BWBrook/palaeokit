@@ -1,0 +1,345 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_b4_sampling.py",
+  "kind": "Finite enumeration and direct finite transform"
+ },
+ "cases": [
+  {
+   "id": "b4-sqs-under-dominant-False-singletons-False",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "under",
+      "exclude_dominant": false,
+      "ignore_singletons": false,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1.0,
+     "rtol": 0,
+     "atol": 0.0,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  },
+  {
+   "id": "b4-sqs-under-dominant-False-singletons-True",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "under",
+      "exclude_dominant": false,
+      "ignore_singletons": true,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1.0,
+     "rtol": 0,
+     "atol": 0.0,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  },
+  {
+   "id": "b4-sqs-under-dominant-True-singletons-False",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "under",
+      "exclude_dominant": true,
+      "ignore_singletons": false,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1.838095238095238,
+     "rtol": 0,
+     "atol": 0.017473011258766463,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  },
+  {
+   "id": "b4-sqs-under-dominant-True-singletons-True",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "under",
+      "exclude_dominant": true,
+      "ignore_singletons": true,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1.0,
+     "rtol": 0,
+     "atol": 0.0,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  },
+  {
+   "id": "b4-sqs-over-dominant-False-singletons-False",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "over",
+      "exclude_dominant": false,
+      "ignore_singletons": false,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1.4666666666666666,
+     "rtol": 0,
+     "atol": 0.023664319132398463,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  },
+  {
+   "id": "b4-sqs-over-dominant-False-singletons-True",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "over",
+      "exclude_dominant": false,
+      "ignore_singletons": true,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1.0,
+     "rtol": 0,
+     "atol": 0.0,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  },
+  {
+   "id": "b4-sqs-over-dominant-True-singletons-False",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "over",
+      "exclude_dominant": true,
+      "ignore_singletons": false,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 2.8380952380952382,
+     "rtol": 0,
+     "atol": 0.017473011258766463,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  },
+  {
+   "id": "b4-sqs-over-dominant-True-singletons-True",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.2,
+      "approximation": "over",
+      "exclude_dominant": true,
+      "ignore_singletons": true,
+      "trials": 16000,
+      "seed": 2026
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 1.5714285714285714,
+     "rtol": 0,
+     "atol": 0.023473823893078546,
+     "reason": "Six Monte Carlo standard errors about the exact specimen-weighted permutation mean."
+    }
+   ]
+  }
+ ]
+}

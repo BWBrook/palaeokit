@@ -1,0 +1,108 @@
+[
+ {
+  "id": "f1b87d14a1c9d656489bee9b69eda59161bc249050ed1cef4c6d56d5e74d64c3",
+  "operation": "mann_whitney",
+  "package": "palaeokit 1.0.0",
+  "maturity": "experimental",
+  "args": {
+   "x": [
+    1.0,
+    2.0,
+    5.0,
+    7.0
+   ],
+   "y": [
+    4.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "alternative": "greater",
+   "method": "normal",
+   "correct": false
+  },
+  "conventions": [
+   "U = sum of x ranks - n_x(n_x+1)/2 with mid-ranks for ties (R wilcox.test's W)",
+   "exact: permutation distribution of U without ties; two-sided p = min(1, 2 min(P(U<=u), P(U>=u)))",
+   "normal: z = (U - n_x n_y/2 - c)/sigma with the tie-corrected variance; continuity correction c = 0.5 sign (R correct=TRUE) unless correct=False",
+   "auto: exact when there are no ties and both samples have fewer than 50 values (R's rule), else normal",
+   "effect size: probability of superiority U/(n_x n_y) and rank-biserial 2U/(n_x n_y) - 1"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "8eb41b961a31551c3924cccd543bacadb6128985064d9f95755e4e55547f245d",
+  "operation": "t_test",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "y": [
+    2.5,
+    3.5,
+    4.5,
+    5.5
+   ],
+   "variance": "welch",
+   "alternative": "two_sided",
+   "confidence": 0.95
+  },
+  "conventions": [
+   "statistic t = (mean(x) - mean(y)) / SE; 'less' and 'greater' refer to mean(x) - mean(y), as in R t.test",
+   "welch: SE^2 = var_x/n_x + var_y/n_y, Welch-Satterthwaite df; student: pooled variance, df = n_x + n_y - 2",
+   "variances with N-1; interval for the mean difference at `confidence`, one-sided intervals are half-open",
+   "checks: Shapiro-Wilk per group and the F ratio of variances (R var.test), warned at p < 0.01"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "a3e85dff4abf0121ca9b7a00945076fdde3bf01170744fff86000f82e4d6a766",
+  "operation": "anova",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": [
+    1.0,
+    2.0,
+    1.5,
+    4.0,
+    5.0,
+    4.5,
+    7.0,
+    8.0,
+    7.5
+   ],
+   "groups": [
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "C",
+    "C",
+    "C"
+   ],
+   "data": null,
+   "confidence": 0.95
+  },
+  "conventions": [
+   "F = (SS_between/(k-1)) / (SS_within/(N-k)); eta_squared = SS_between/SS_total",
+   "Tukey HSD: diff = mean_j - mean_i for pair 'b - a', q = |diff|/sqrt(MSE/2 (1/n_i + 1/n_j)), p from the studentised range on (k, N-k), interval diff +/- q(conf; k, N-k) sqrt(MSE/2 (1/n_i + 1/n_j)) (R TukeyHSD)",
+   "checks: Levene (median-centred, Brown-Forsythe), Bartlett, Shapiro-Wilk on residuals; warned at p < 0.01",
+   "groups ordered by sorted label"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {}
+ }
+]

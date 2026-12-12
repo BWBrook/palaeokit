@@ -1,0 +1,151 @@
+{
+ "operation": "t_test",
+ "test": "Welch two-sample t-test",
+ "variance": "welch",
+ "alternative": "two_sided",
+ "statistic": -1.6431676725154982,
+ "df": 6.0,
+ "p_value": 0.1514540016475501,
+ "mean_difference": -1.5,
+ "standard_error": 0.9128709291752769,
+ "confidence": 0.95,
+ "interval": [
+  -3.7337146951647138,
+  0.7337146951647138
+ ],
+ "n": 8,
+ "groups": {
+  "index_name": "group",
+  "index": [
+   "x",
+   "y"
+  ],
+  "columns": {
+   "n": [
+    4,
+    4
+   ],
+   "mean": [
+    2.5,
+    4.0
+   ],
+   "sd": [
+    1.2909944487358056,
+    1.2909944487358056
+   ],
+   "median": [
+    2.5,
+    4.0
+   ],
+   "min": [
+    1.0,
+    2.5
+   ],
+   "max": [
+    4.0,
+    5.5
+   ]
+  }
+ },
+ "assumptions": [
+  "independent observations within and between samples",
+  "approximately normal sampling distribution of each mean",
+  "variances may differ (Welch-Satterthwaite df)"
+ ],
+ "checks": {
+  "normality": [
+   {
+    "group": "x",
+    "W": 0.9929120068006195,
+    "p_value": 0.9718770576208987,
+    "note": null
+   },
+   {
+    "group": "y",
+    "W": 0.9929120068006195,
+    "p_value": 0.9718770576208987,
+    "note": null
+   }
+  ],
+  "variance_ratio": {
+   "ratio": 1.0,
+   "p_value": 0.9999999999999996,
+   "test": "F test of var(x)/var(y) = 1 (R var.test), two-sided"
+  }
+ },
+ "values": {
+  "index_name": "observation",
+  "index": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "columns": {
+   "group": [
+    "x",
+    "x",
+    "x",
+    "x",
+    "y",
+    "y",
+    "y",
+    "y"
+   ],
+   "value": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    2.5,
+    3.5,
+    4.5,
+    5.5
+   ]
+  }
+ },
+ "warnings": [],
+ "diagnostics": [
+  {
+   "code": "assumption_checks",
+   "message": "Checked: Shapiro-Wilk normality per sample and the F ratio of variances; not checked: independence, which follows from the design",
+   "details": {}
+  }
+ ],
+ "record": {
+  "id": "8eb41b961a31551c3924cccd543bacadb6128985064d9f95755e4e55547f245d",
+  "operation": "t_test",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "y": [
+    2.5,
+    3.5,
+    4.5,
+    5.5
+   ],
+   "variance": "welch",
+   "alternative": "two_sided",
+   "confidence": 0.95
+  },
+  "conventions": [
+   "statistic t = (mean(x) - mean(y)) / SE; 'less' and 'greater' refer to mean(x) - mean(y), as in R t.test",
+   "welch: SE^2 = var_x/n_x + var_y/n_y, Welch-Satterthwaite df; student: pooled variance, df = n_x + n_y - 2",
+   "variances with N-1; interval for the mean difference at `confidence`, one-sided intervals are half-open",
+   "checks: Shapiro-Wilk per group and the F ratio of variances (R var.test), warned at p < 0.01"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {}
+ }
+}

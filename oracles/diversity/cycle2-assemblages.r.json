@@ -1,0 +1,328 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle2_assemblages.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "stats": "4.6.2",
+      "vegan": "2.7.6"
+    },
+    "note": null
+  },
+  "cases": [
+    {
+      "id": "vegan-specpool",
+      "steps": [
+        {
+          "id": "x",
+          "op": "counts",
+          "args": {
+            "x": [
+              [1, 0, 1],
+              [0, 1, 1],
+              [1, 1, 0],
+              [0, 0, 1]
+            ]
+          }
+        },
+        {
+          "id": "r",
+          "op": "incidence_richness",
+          "args": {
+            "x": "@x"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.jack1",
+          "value": 3,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.jack2",
+          "value": 2.3333333333333335,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.bootstrap",
+          "value": 3.12890625,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "incidence_richness"
+    },
+    {
+      "id": "vegan-cumulative",
+      "steps": [
+        {
+          "id": "x",
+          "op": "counts",
+          "args": {
+            "x": [
+              [2, 3, 0],
+              [1, 0, 4],
+              [3, 1, 1]
+            ]
+          }
+        },
+        {
+          "id": "r",
+          "op": "she",
+          "args": {
+            "x": "@x"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.shannon",
+          "value": [0.67301166700925652, 1.0888999753452238, 1.0851886129676505],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "she"
+    },
+    {
+      "id": "vegan-taxondive",
+      "steps": [
+        {
+          "id": "x",
+          "op": "counts",
+          "args": {
+            "x": [
+              [4, 2, 3]
+            ],
+            "taxa": ["a", "b", "c"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "taxonomic_distinctness",
+          "args": {
+            "x": "@x",
+            "taxonomy": {
+              "a": ["A", "F"],
+              "b": ["A", "F"],
+              "c": ["B", "G"]
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.delta",
+          "value": [1.7222222222222223],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.table.delta_star",
+          "value": [2.3846153846153846],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.table.delta_plus",
+          "value": [2.3333333333333335],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "taxonomic_distinctness"
+    },
+    {
+      "evidence": "shared-definition",
+      "id": "r-hutcheson",
+      "steps": [
+        {
+          "id": "x",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 2, 1],
+              [6, 7, 4]
+            ]
+          }
+        },
+        {
+          "id": "r",
+          "op": "diversity_test",
+          "args": {
+            "x": "@x",
+            "method": "hutcheson"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -1.9205181174662325,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.070122793036852732,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "diversity_test"
+    },
+    {
+      "id": "r-log-rank",
+      "steps": [
+        {
+          "id": "x",
+          "op": "counts",
+          "args": {
+            "x": [
+              [39, 15, 8, 6, 3, 2, 2, 1, 1, 1]
+            ]
+          }
+        },
+        {
+          "id": "r",
+          "op": "sad_fit",
+          "args": {
+            "x": "@x",
+            "model": "geometric"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.parameters.ratio",
+          "value": 0.6702107078572469,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "sad_fit"
+    },
+    {
+      "id": "vegan-fisher",
+      "steps": [
+        {
+          "id": "x",
+          "op": "counts",
+          "args": {
+            "x": [
+              [39, 15, 8, 6, 3, 2, 2, 1, 1, 1]
+            ]
+          }
+        },
+        {
+          "id": "r",
+          "op": "sad_fit",
+          "args": {
+            "x": "@x",
+            "model": "logseries"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.parameters.alpha",
+          "value": 3.0483733708400393,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.parameters.x",
+          "value": 0.96238822268656665,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "sad_fit"
+    },
+    {
+      "id": "fisher-chao-confidence",
+      "steps": [
+        {
+          "id": "x",
+          "op": "counts",
+          "args": {
+            "x": [
+              [7, 3, 2, 1, 1, 1]
+            ]
+          }
+        },
+        {
+          "id": "r",
+          "op": "diversity",
+          "args": {
+            "x": "@x",
+            "indices": ["fisher_alpha", "chao1_classic", "chao1"],
+            "ci": 0.94999999999999996,
+            "interval": "analytical"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.fisher_alpha_lower",
+          "value": [0.67782194673521312],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.table.fisher_alpha_upper",
+          "value": [6.7351308743993741],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.table.chao1_classic_lower",
+          "value": [6.460123595881667],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.table.chao1_classic_upper",
+          "value": [44.337525303824243],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.table.chao1_lower",
+          "value": [6.1379259783458329],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.table.chao1_upper",
+          "value": [20.210520914961624],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 9.9999999999999994e-12,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "diversity"
+    }
+  ]
+}

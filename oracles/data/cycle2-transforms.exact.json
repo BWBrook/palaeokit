@@ -1,0 +1,855 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_cycle2_data.py",
+  "kind": "hand solutions",
+  "note": "Decimal powers, OLS residual orthogonality, Helmert contrasts, symmetry of log-spaced triples, trend polynomials and explicit two-profile overlaps."
+ },
+ "cases": [
+  {
+   "operation": "log10",
+   "id": "decimal-powers",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0.1,
+        1,
+        100
+       ]
+      ]
+     }
+    },
+    {
+     "op": "log10",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       -1,
+       0,
+       2
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "detrend",
+   "id": "three-unequal-residuals",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        1
+       ],
+       [
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "op": "detrend",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0.5
+      ],
+      [
+       -1
+      ],
+      [
+       0.5
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    },
+    {
+     "path": "r.attrs.slope",
+     "value": [
+      1.5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "box_cox",
+   "id": "ml-geometric-triple",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0.5
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "box_cox",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "ml"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       -0.6931471805599453
+      ],
+      [
+       0
+      ],
+      [
+       0.6931471805599453
+      ]
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Symmetric triple has optimal power zero; a bounded numerical optimizer locates the flat maximum to order sqrt(machine epsilon)."
+    },
+    {
+     "path": "r.attrs.powers",
+     "value": [
+      0
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Symmetric triple has optimal power zero; a bounded numerical optimizer locates the flat maximum to order sqrt(machine epsilon)."
+    }
+   ]
+  },
+  {
+   "operation": "box_cox",
+   "id": "shapiro_wilk-geometric-triple",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0.5
+       ],
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "box_cox",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "shapiro_wilk"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       -0.6931471805599453
+      ],
+      [
+       0
+      ],
+      [
+       0.6931471805599453
+      ]
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Symmetric triple has optimal power zero; a bounded numerical optimizer locates the flat maximum to order sqrt(machine epsilon)."
+    },
+    {
+     "path": "r.attrs.powers",
+     "value": [
+      0
+     ],
+     "rtol": 3e-07,
+     "atol": 3e-07,
+     "reason": "Symmetric triple has optimal power zero; a bounded numerical optimizer locates the flat maximum to order sqrt(machine epsilon)."
+    }
+   ]
+  },
+  {
+   "operation": "replace_zeros",
+   "id": "closure-20",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0,
+        8,
+        12
+       ],
+       [
+        5,
+        15,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "op": "replace_zeros",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "delta": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       2,
+       7.2,
+       10.8
+      ],
+      [
+       4.5,
+       13.5,
+       2
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "alr",
+   "id": "denominator-last",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        4,
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "alr",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       1.3862943611198906,
+       0.6931471805599453
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "ilr",
+   "id": "helmert-balances",
+   "steps": [
+    {
+     "id": "x",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        4,
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "ilr",
+     "id": "r",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0.49012907173427356,
+       0.8489284545103327
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "clr",
+   "id": "multiplicative-clr",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        8,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "op": "clr",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "zeros": "multiplicative",
+      "delta": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       -0.9891109330107642,
+       0.2918229124513001,
+       0.6972880205594645
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "interpolate_series",
+   "id": "linear",
+   "steps": [
+    {
+     "op": "interpolate_series",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       2,
+       4,
+       6
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "new_t": [
+       0.5,
+       1.5,
+       2.5
+      ],
+      "method": "linear"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      1,
+      3,
+      5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "interpolate_series",
+   "id": "cubic",
+   "steps": [
+    {
+     "op": "interpolate_series",
+     "id": "r",
+     "args": {
+      "x": [
+       0,
+       1,
+       8,
+       27
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "new_t": [
+       0.5,
+       1.5,
+       2.5
+      ],
+      "method": "cubic"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      0.125,
+      3.375,
+      15.625
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "interpolate_series",
+   "id": "sinc",
+   "steps": [
+    {
+     "op": "interpolate_series",
+     "id": "r",
+     "args": {
+      "x": [
+       4,
+       4,
+       4,
+       4
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "new_t": [
+       0.5,
+       1.5,
+       2.5
+      ],
+      "method": "sinc"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      4,
+      4,
+      4
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-simpson",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "simpson"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-ochiai",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "ochiai"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 0.29289321881345254,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-morisita",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "morisita"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-correlation",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        2,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "correlation"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-spearman",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        3
+       ],
+       [
+        3,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "spearman"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-horn",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "horn"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-similarity_ratio",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "similarity_ratio"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 0.3333333333333333,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  },
+  {
+   "operation": "distance",
+   "id": "new-mahalanobis",
+   "steps": [
+    {
+     "id": "x",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "op": "distance",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "method": "mahalanobis"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values.0.1",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "roundoff in evaluating the stated closed form"
+    }
+   ]
+  }
+ ]
+}

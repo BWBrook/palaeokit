@@ -1,0 +1,842 @@
+{
+ "operation": "clark_evans",
+ "class": "exact",
+ "source": {
+  "kind": "closed forms and finite enumeration",
+  "generator": "scripts/reference_cycle2_legacy.py",
+  "note": "A 3-4-5 right triangle gives nearest distances 3, 3 and 4. Its hull, bounding box and declared rectangle have (area, perimeter) of (6,12), (12,14) and (30,22). Evaluate the Clark-Evans Poisson mean and standard error, with Donnelly's stated rectangular correction where requested. Normal tails use erfc."
+ },
+ "cases": [
+  {
+   "id": "donnelly-clustered-bounding_box",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "donnelly",
+      "alternative": "clustered",
+      "window": "bounding_box"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 12,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 14,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 1.3508718784228588,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 2.467542175224638,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.22340710881507128,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 6.568914404775806,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.9999999999746583,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "donnelly-regular-rectangle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "donnelly",
+      "alternative": "regular",
+      "window": {
+       "$tuple": [
+        -1,
+        4,
+        -1,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 30,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 22,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 2.132508924748682,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.5631040483106862,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.2237640408198318,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 2.5165082211045737,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.0059262067510364135,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "donnelly-regular-bounding_box",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "donnelly",
+      "alternative": "regular",
+      "window": "bounding_box"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 12,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 14,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 1.3508718784228588,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 2.467542175224638,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.22340710881507128,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 6.568914404775806,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 2.5341703381330838e-11,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "donnelly-two_sided-rectangle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "donnelly",
+      "alternative": "two_sided",
+      "window": {
+       "$tuple": [
+        -1,
+        4,
+        -1,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 30,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 22,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 2.132508924748682,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 1.5631040483106862,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.2237640408198318,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 2.5165082211045737,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.011852413502072827,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "none-clustered-rectangle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "none",
+      "alternative": "clustered",
+      "window": {
+       "$tuple": [
+        -1,
+        4,
+        -1,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 30,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 22,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 1.5811388300841898,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 2.1081851067789197,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.30179438073803533,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 3.671987212183551,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.9998796641360487,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "none-clustered-bounding_box",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "none",
+      "alternative": "clustered",
+      "window": "bounding_box"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 12,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 14,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 1.0,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 3.3333333333333335,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.3017943807380354,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 7.7315333957749255,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.9999999999999947,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "none-clustered-convex_hull",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "none",
+      "alternative": "clustered",
+      "window": "convex_hull"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 6,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 12,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 0.7071067811865476,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 4.714045207910317,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.30179438073803533,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 12.306541953589903,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1.0,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "none-regular-bounding_box",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "none",
+      "alternative": "regular",
+      "window": "bounding_box"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 12,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 14,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 1.0,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 3.3333333333333335,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.3017943807380354,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 7.7315333957749255,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 5.312939626688742e-15,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "none-regular-convex_hull",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ]
+      ],
+      "correction": "none",
+      "alternative": "regular",
+      "window": "convex_hull"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.nearest_neighbour_distances",
+     "value": [
+      3,
+      3,
+      4
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.area",
+     "value": 6,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.perimeter",
+     "value": 12,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 0.7071067811865476,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.statistic",
+     "value": 4.714045207910317,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.standard_error",
+     "value": 0.30179438073803533,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.z",
+     "value": 12.306541953589903,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 4.176293414529456e-35,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  }
+ ]
+}

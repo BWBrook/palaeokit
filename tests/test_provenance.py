@@ -18,7 +18,7 @@ def test_every_result_carries_a_record_without_being_asked():
     result = pipeline()
     record = result.record
     assert [step.operation for step in record.lineage()] == ["counts", "relative", "distance", "pcoa"]
-    assert record.package == "palaeokit 1.0.0" and record.maturity == pk.catalog().row("pcoa")["maturity"]
+    assert record.package == f"palaeokit {pk.__version__}" and record.maturity == pk.catalog().row("pcoa")["maturity"]
     assert record.args["dimensions"] == 2 and record.conventions
     leaf = record.lineage()[0]
     assert set(leaf.inputs) == {"x"} and len(leaf.inputs["x"]) == 64
@@ -292,3 +292,30 @@ def test_removing_a_terminal_result_and_its_declarations_is_detected(tmp_path):
     assert not pk.inspect_bundle(root).intact
     with pytest.raises(pk.PalaeoError, match="refusing to replay"):
         pk.replay(root)
+
+
+def test_pcoa_replay_tolerates_axis_sign_flip_while_enforcing_gram(tmp_path):
+    import hashlib
+    bundle = tmp_path / "bundle"
+    pk.save(pipeline(), bundle)
+    stored = next((bundle / "results").iterdir())
+    body = json.loads(stored.read_text(encoding="utf-8"))
+    body["scores"]["columns"]["PCo2"] = [-v for v in body["scores"]["columns"]["PCo2"]]
+    stored.write_text(json.dumps(body), encoding="utf-8")
+    manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
+    manifest["files"][f"results/{stored.name}"] = {
+        "sha256": hashlib.sha256(stored.read_bytes()).hexdigest(),
+        "bytes": stored.stat().st_size,
+    }
+    (bundle / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    assert pk.replay(bundle).ok
+
+    body["scores"]["columns"]["PCo2"][0] += 0.1
+    stored.write_text(json.dumps(body), encoding="utf-8")
+    manifest["files"][f"results/{stored.name}"] = {
+        "sha256": hashlib.sha256(stored.read_bytes()).hexdigest(),
+        "bytes": stored.stat().st_size,
+    }
+    (bundle / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    report = pk.replay(bundle)
+    assert not report.ok and report.differences[0]["field"] == "scores.columns.PCo2"

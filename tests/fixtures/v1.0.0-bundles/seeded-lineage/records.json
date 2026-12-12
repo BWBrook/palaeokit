@@ -1,0 +1,145 @@
+[
+ {
+  "id": "6c2bc946702f77830ea9dbf28fd855d0e8cba09c73d7b4032927942de0e07640",
+  "operation": "counts",
+  "package": "palaeokit 1.0.0",
+  "maturity": "cross-checked",
+  "args": {
+   "x": {
+    "$input": "94a88ab55b2cbdee80813445f3491975300a4010a88d2aaadf25a74acc337c3e"
+   },
+   "samples": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "taxa": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "positions": null,
+   "metadata": {
+    "$input": "afd64519edbb982e2255def9a583ec47bda8cc669795b0e98cd75e34a05d2142"
+   },
+   "orientation": "samples_by_taxa",
+   "id_column": null,
+   "metadata_columns": []
+  },
+  "conventions": [],
+  "inputs": {
+   "x": "94a88ab55b2cbdee80813445f3491975300a4010a88d2aaadf25a74acc337c3e",
+   "metadata": "afd64519edbb982e2255def9a583ec47bda8cc669795b0e98cd75e34a05d2142"
+  },
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "8fc3b451884789022c8dd9e9b53e4c898fcf4ccb2f281b7de8c60c1d393bf239",
+  "operation": "relative",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "6c2bc946702f77830ea9dbf28fd855d0e8cba09c73d7b4032927942de0e07640"
+   }
+  },
+  "conventions": [
+   "row total = 1"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "6c2bc946702f77830ea9dbf28fd855d0e8cba09c73d7b4032927942de0e07640"
+  }
+ },
+ {
+  "id": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8",
+  "operation": "distance",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "8fc3b451884789022c8dd9e9b53e4c898fcf4ccb2f281b7de8c60c1d393bf239"
+   },
+   "method": "bray_curtis",
+   "categorical": []
+  },
+  "conventions": [
+   "bray_curtis: sum|a-b| / sum(a+b) on the values as given (no implicit standardisation)",
+   "jaccard: binary, 1 - shared/union of taxa present; ruzicka is the quantitative form 1 - sum(min)/sum(max)",
+   "sorensen: binary Dice, 1 - 2*shared/(n_a + n_b)",
+   "kulczynski: 1 - (sum(min)/sum(a) + sum(min)/sum(b))/2",
+   "chord: Euclidean distance between unit-length samples (0..sqrt 2)",
+   "hellinger: Euclidean distance between square-rooted proportions (0..sqrt 2); squared_chord is its square (0..2)",
+   "chi_square: Euclidean distance after x_ij*sqrt(N)/(row_i*sqrt(col_j)), taxa with zero total dropped",
+   "canberra: mean over taxa present in either sample of |a-b|/(|a|+|b|) (vegan form, 0..1)",
+   "gower: mean over variables of |a-b|/range, categorical mismatches counting 1; missing cells skipped pairwise",
+   "morisita_horn: 1 - 2*sum(ab) / ((sum(a^2)/Na^2 + sum(b^2)/Nb^2) * Na*Nb)",
+   "raup_crick: analytic hypergeometric form, 1 - P(shared < observed) given both richnesses and the pool of taxa observed in at least one sample",
+   "distances are dissimilarities d; PAST reports similarities s = 1 - d for bounded indices"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "8fc3b451884789022c8dd9e9b53e4c898fcf4ccb2f281b7de8c60c1d393bf239"
+  }
+ },
+ {
+  "id": "f597e41edac770aee436776cc708d475efe2be72720c9435324d0f67cd0b5a29",
+  "operation": "pcoa",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+   },
+   "dimensions": 2
+  },
+  "conventions": [
+   "Gower double centring of -d^2/2; coordinates = eigenvectors * sqrt(eigenvalue)",
+   "positive axes only; negative eigenvalues are reported, never corrected (no Cailliez or Lingoes)",
+   "axis proportions are of positive inertia, not of total variance",
+   "PAST's transformation exponent c = 2 corresponds to this convention"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+  }
+ },
+ {
+  "id": "5ddc7fa95122294db4b9e718e2560ecbb380de3b6efc67dfeb1f5a65a46c255d",
+  "operation": "permanova",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+   },
+   "groups": "group",
+   "strata": null,
+   "permutations": 999,
+   "exchangeable": false,
+   "seed": null
+  },
+  "conventions": [
+   "squared distances q: SS_total = sum_{i<j} q / n; SS_within = sum_groups sum_{i<j in group} q / n_g; SS_between = SS_total - SS_within (exactly rounded sums)",
+   "pseudo-F = (SS_between/(G-1)) / (SS_within/(n-G)); R^2 = SS_between/SS_total; signed values kept for semimetrics",
+   "exact enumeration of the M distinct group allocations (observed once, p = b/M) when M - 1 <= permutations and M <= 10,000; otherwise p = (b+1)/(B+1) from B seeded uniform permutations (PCG64)",
+   "ties count as exceedances when F_perm >= F_obs - sqrt(machine epsilon) (vegan adonis2's tolerance)",
+   "a permuted allocation with zero residual and positive between-group variation is F = +inf and counts as extreme",
+   "strata: samples are permuted only within blocks; the statistic is unchanged",
+   "dispersion: vegan betadisper centroid convention (bias.adjust=FALSE, sqrt.dist=FALSE, add=FALSE) over the full double-centred eigensystem, axes with |lambda| > max(sqrt(eps), sqrt(eps)*lambda_1); negative squared distances are truncated to zero"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8"
+  }
+ }
+]

@@ -1,0 +1,86 @@
+{
+ "class": "exact",
+ "operation": "read_newick",
+ "source": {
+  "derivation": "The fixture spells out the root and both daughter clades. Canonical tips A-D have IDs 0-3 and internal clades 4-6.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "read-labelled-daughters",
+   "steps": [
+    {
+     "id": "z",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/four.nwk",
+       "sha256": "78e7340f0a60e40673aaceefda004cc18ab74da8216522bb85c4a177a38b316a"
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.edges",
+     "value": [
+      [
+       4,
+       5,
+       1
+      ],
+      [
+       5,
+       0,
+       1
+      ],
+      [
+       5,
+       1,
+       1
+      ],
+      [
+       4,
+       6,
+       1
+      ],
+      [
+       6,
+       2,
+       1
+      ],
+      [
+       6,
+       3,
+       1
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "z.node_labels",
+     "value": [
+      [
+       4,
+       "root"
+      ],
+      [
+       5,
+       "ab"
+      ],
+      [
+       6,
+       "cd"
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "z.rooted",
+     "value": true,
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

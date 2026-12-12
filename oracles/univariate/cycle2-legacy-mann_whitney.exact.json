@@ -1,0 +1,462 @@
+{
+ "operation": "mann_whitney",
+ "class": "exact",
+ "source": {
+  "kind": "closed forms and finite enumeration",
+  "generator": "scripts/reference_cycle2_legacy.py",
+  "note": "Enumerate all 35 assignments of seven items to groups of three and four. U counts pairwise wins and half ties. Exact tails are inclusive. For the normal tails use the enumerated population variance, continuity shift where requested, and erfc. Tied and untied inputs exercise both automatic decisions."
+ },
+ "cases": [
+  {
+   "id": "greater-auto-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       1,
+       1,
+       6
+      ],
+      "y": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "alternative": "greater",
+      "method": "auto",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "normal",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": -0.7337993857053429,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.768464492492706,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "greater-exact-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       0,
+       1,
+       5
+      ],
+      "y": [
+       2,
+       3,
+       4,
+       6
+      ],
+      "alternative": "greater",
+      "method": "exact",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "exact",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": null,
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.8857142857142857,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "greater-normal-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       1,
+       1,
+       6
+      ],
+      "y": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "alternative": "greater",
+      "method": "normal",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "normal",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": -0.7337993857053429,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.768464492492706,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "less-auto-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       0,
+       1,
+       5
+      ],
+      "y": [
+       2,
+       3,
+       4,
+       6
+      ],
+      "alternative": "less",
+      "method": "auto",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "exact",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": null,
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.2,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "less-exact-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       0,
+       1,
+       5
+      ],
+      "y": [
+       2,
+       3,
+       4,
+       6
+      ],
+      "alternative": "less",
+      "method": "exact",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "exact",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": null,
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.2,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "less-normal-correct-True",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       1,
+       1,
+       6
+      ],
+      "y": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "alternative": "less",
+      "method": "normal",
+      "correct": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "normal",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": -0.5503495392790071,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.2910398259647511,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "two_sided-auto-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       1,
+       1,
+       6
+      ],
+      "y": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "alternative": "two_sided",
+      "method": "auto",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "normal",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": -0.7337993857053429,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.463071015014588,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "two_sided-exact-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       0,
+       1,
+       5
+      ],
+      "y": [
+       2,
+       3,
+       4,
+       6
+      ],
+      "alternative": "two_sided",
+      "method": "exact",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "exact",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": null,
+     "compare": "exact"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.4,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  },
+  {
+   "id": "two_sided-normal-correct-False",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       1,
+       1,
+       6
+      ],
+      "y": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "alternative": "two_sided",
+      "method": "normal",
+      "correct": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 4.0,
+     "compare": "exact"
+    },
+    {
+     "path": "r.method",
+     "value": "normal",
+     "compare": "exact"
+    },
+    {
+     "path": "r.z",
+     "value": -0.7337993857053429,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.463071015014588,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    }
+   ]
+  }
+ ]
+}

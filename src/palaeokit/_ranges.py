@@ -140,7 +140,7 @@ def boundary_counts(presence):
                         "first_appearances and last_appearances include single-level taxa (divDyn tOri + tSing, tExt + tSing)",
                         "rows keep table order; time direction is declared with older="),
            variants=("older",))
-def range_through_diversity(x, *, older: Literal["larger", "smaller"]):
+def range_through_diversity(x, *, older: Literal["larger", "smaller"], endpoint_adjusted: bool = False):
     """Richness at each level, observed and under the range-through assumption.
 
     `x` is an ordered levels-by-taxa occurrence table with positions (any positive cell is an
@@ -161,6 +161,8 @@ def range_through_diversity(x, *, older: Literal["larger", "smaller"]):
                "range_through": c["singletons"] + c["originating"] + c["ending"] + c["through"],
                "first_appearances": c["originating"] + c["singletons"], "last_appearances": c["ending"] + c["singletons"],
                "singletons": c["singletons"], "through": c["through"]}
+    if endpoint_adjusted:
+        columns["endpoint_adjusted"] = c["through"] + .5*(c["originating"]+c["ending"]) + c["singletons"]/3
     present = presence.any(axis=0)
     out = Table({"position": np.asarray(table.positions.values, dtype=float),
                  **{name: _restore(order, values) for name, values in columns.items()}},
@@ -202,7 +204,10 @@ def _finite_lengths(values, name):
                         "gap_filler: extinction = ln((t2_lower + part) / (t3 + part + gf_upper)), origination = "
                         "ln((t2_upper + part) / (t3 + part + gf_lower)) (Alroy 2014; divDyn extGF, oriGF)",
                         "a rate whose ratio is 0/0, x/0 or 0 is reported as NaN, never as an infinity, and the bins are listed"),
-           variants=("method", "older", "correction"))
+           variants=("method", "older", "correction"),
+           unreachable=tuple({"method": method, "correction": correction}
+                             for method in ("foote", "gap_filler") for correction in ("adjacent", "focal", "none"))
+                       + ({"method": "three_timer", "correction": None},))
 def turnover(x, *, method: Literal["foote", "three_timer", "gap_filler"], older: Literal["larger", "smaller"],
              correction: Literal["adjacent", "focal", "none"] | None = None,
              durations: float | list[float] | None = None):
@@ -372,7 +377,8 @@ def _marshall(ranges, gaps, quantile, confidence):
                         "continuous sampling and a common continuous gap distribution with no stratigraphic trend (Marshall 1994)"),
            variants=("method",))
 def range_ci(ranges=None, *, horizons: int | None = None, range_length: float | None = None, confidence: float = 0.95,
-             method: Literal["single_endpoint", "total_range", "marshall"], gaps=None, quantile: float | None = None):
+             method: Literal["single_endpoint", "total_range", "marshall", "solow"], gaps=None,
+             quantile: float | None = None, occurrences=None):
     """Confidence intervals on the end points of an observed stratigraphic range.
 
     The two uniform-recovery methods assume H fossiliferous horizons are randomly distributed through the
@@ -398,7 +404,7 @@ def range_ci(ranges=None, *, horizons: int | None = None, range_length: float | 
     >>> round(pk.range_ci(horizons=2, range_length=10.0, confidence=0.5, method="single_endpoint").alpha, 12)
     1.0
     """
-    option(method, ("single_endpoint", "total_range", "marshall"), "method")
+    option(method, ("single_endpoint", "total_range", "marshall", "solow"), "method")
     if isinstance(confidence, bool) or not isinstance(confidence, Real) or not 0 < confidence < 1:
         raise PalaeoError("invalid_confidence", "confidence must be a number strictly between 0 and 1", confidence=confidence)
     confidence = float(confidence)
@@ -408,6 +414,37 @@ def range_ci(ranges=None, *, horizons: int | None = None, range_length: float | 
         if not isinstance(ranges, Result) or ranges.operation != "ranges":
             raise PalaeoError("wrong_kind", "range_ci takes the result of ranges(x, older=...)",
                               hint="Or pass horizons= and range_length= for a single taxon.")
+    if method == "solow":
+        if any(v is not None for v in (horizons,range_length,gaps,quantile)) or ((ranges is None)==(occurrences is None)):
+            raise PalaeoError("invalid_call","Solow bounds need either distinct occurrence positions or a ranges result")
+        if occurrences is not None:
+            from ._data import vector
+            positions = np.unique(vector(occurrences,"occurrences"))
+            if len(positions)<2:
+                raise PalaeoError("insufficient_horizons","Solow bounds need two distinct horizons")
+            scale = confidence/(1-confidence)
+            return Result("range_ci",{"method":method,"confidence":confidence,"lower":positions[0]-scale*(positions[1]-positions[0]),
+                          "upper":positions[-1]+scale*(positions[-1]-positions[-2]),"horizons":len(positions)},headline=("lower","upper"))
+        rows = ranges.ranges
+        first, last, single = [], [], []
+        for taxon in rows.index:
+            positions = np.sort(ranges.positions[ranges.presence[:,ranges.taxa.index(taxon)]])
+            if len(positions)<2:
+                single.append(taxon)
+                first.append(math.nan)
+                last.append(math.nan)
+                continue
+            lo = positions[0]-confidence/(1-confidence)*(positions[1]-positions[0])
+            hi = positions[-1]+confidence/(1-confidence)*(positions[-1]-positions[-2])
+            a,b = (hi,lo) if ranges.older=="larger" else (lo,hi)
+            first.append(a)
+            last.append(b)
+        bounds = Table({"first_bound":first,"last_bound":last},index=rows.index,index_name="taxon")
+        notes = [{"code":"single_horizon","message":"One horizon cannot estimate local endpoint spacing",
+                  "details":{"taxon_ids":single}}] if single else []
+        return Result("range_ci",{"method":method,"confidence":confidence,"table":bounds},diagnostics=notes,headline=("table",))
+    if occurrences is not None:
+        raise PalaeoError("invalid_call","occurrences applies only to Solow bounds")
     if method == "marshall":
         if horizons is not None or range_length is not None:
             raise PalaeoError("invalid_call", "A horizon count and range length do not determine the observed gaps",

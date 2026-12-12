@@ -9,7 +9,7 @@ import numpy as np
 
 from ._errors import Diagnostic, PalaeoError
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 class FrozenDict(dict):

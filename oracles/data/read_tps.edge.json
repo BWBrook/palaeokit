@@ -1,0 +1,26 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "elementary Cartesian geometry, finite permutation enumeration and analytical distributions",
+  "generator": "oracles/morphometrics/cycle2_geometry.py"
+ },
+ "cases": [
+  {
+   "id": "outline-requested-from-landmarks",
+   "operation": "read_tps",
+   "steps": [
+    {
+     "id": "r",
+     "op": "read_tps",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/shape/tetrahedron.tps"
+      },
+      "kind": "outlines"
+     }
+    }
+   ],
+   "raises": "invalid_tps"
+  }
+ ]
+}

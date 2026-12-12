@@ -90,7 +90,7 @@ def shannon(x):
            conventions=("D = sum p_i^2 with p = n_i / N (plug-in, not the unbiased n(n-1) form)",
                         "gini_simpson = 1 - D (PAST 'Simpson', vegan 'simpson'); dominance = D (PAST 'Dominance'); "
                         "inverse = 1/D (vegan 'invsimpson')"))
-def simpson(x, form: Literal["gini_simpson", "dominance", "inverse"] = "gini_simpson"):
+def simpson(x, form: Literal["gini_simpson", "dominance", "inverse", "unbiased"] = "gini_simpson"):
     """Simpson's index of each sample in the named form.
 
     With D = sum p_i^2: `gini_simpson` is 1 - D (what PAST and vegan call "Simpson"), `dominance` is D,
@@ -100,10 +100,16 @@ def simpson(x, form: Literal["gini_simpson", "dominance", "inverse"] = "gini_sim
     >>> float(pk.simpson([5, 5])), float(pk.simpson([5, 5], form="inverse"))
     (0.5, 2.0)
     """
-    option(form, ("gini_simpson", "dominance", "inverse"), "form")
-    table = sample_table(x, "simpson")
+    option(form, ("gini_simpson", "dominance", "inverse", "unbiased"), "form")
+    table = sample_table(x, "simpson", (Counts,) if form == "unbiased" else WEIGHTS)
     values = []
     for row in table.values:
+        if form == "unbiased":
+            n = sum(map(int, row))
+            if n < 2:
+                raise PalaeoError("insufficient_specimens", "An unbiased pair estimate needs two individuals")
+            values.append(1 - sum(int(v)*(int(v)-1) for v in row)/(n*(n-1)))
+            continue
         proportions = _proportions(row)
         dominance = np.sum(proportions**2)
         values.append(float(1 - dominance) if form == "gini_simpson" else float(dominance) if form == "dominance"
@@ -309,7 +315,8 @@ def _q_label(q):
            conventions=("D_q = (sum p_i^q)^(1/(1-q)) with plug-in p = x_i/N; D_0 = S, D_1 = exp(H') (natural log), "
                         "D_2 = 1/sum p_i^2, D_inf = 1/max p_i (as vegan::renyi(hill = TRUE))",),
            plot="diversity:hill_profile")
-def hill(x, q: float | tuple[float, ...] | list[float] = (0, 1, 2)):
+def hill(x, q: float | tuple[float, ...] | list[float] = (0, 1, 2), *, ci: float | None = None,
+         n_boot: int = 999, seed: int | None = None):
     """Hill numbers: the effective number of equally common taxa, of order q.
 
     q = 0 is richness, q = 1 the exponential of Shannon entropy, q = 2 the inverse Simpson index;
@@ -325,12 +332,30 @@ def hill(x, q: float | tuple[float, ...] | list[float] = (0, 1, 2)):
     [3.0, 2.7495, 2.5714]
     """
     orders = _orders(q)
-    table = sample_table(x, "hill")
+    table = sample_table(x, "hill", (Counts,) if ci is not None else WEIGHTS)
     proportions = np.asarray(table.values, dtype=float)
     proportions = proportions / proportions.sum(axis=1)[:, None]
     matrix = np.asarray([[_hill_row(row, order) for order in orders] for row in proportions])
     profile = Table({_q_label(order): matrix[:, k] for k, order in enumerate(orders)}, index=table.samples, index_name="sample")
     extra = {"q": np.asarray(orders), "profile": profile}
+    if ci is not None:
+        from ._errors import guard_bytes
+        from ._permute import check_permutations
+        check_permutations(n_boot)
+        if not 0 < ci < 1:
+            raise PalaeoError("invalid_confidence", "ci must be inside (0,1)")
+        guard_bytes(8*n_boot*len(orders), "Hill profile bootstrap")
+        rng = np.random.default_rng(used_seed(seed))
+        lo, hi = [], []
+        for counts, p in zip(table.values, proportions):
+            draws = np.empty((n_boot,len(orders)))
+            for i in range(n_boot):
+                probs = rng.multinomial(int(counts.sum()),p)/counts.sum()
+                draws[i] = [_hill_row(probs,order) for order in orders]
+            lower,upper = np.quantile(draws,[(1-ci)/2,(1+ci)/2],axis=0)
+            lo.append(lower)
+            hi.append(upper)
+        extra.update(lower=np.asarray(lo),upper=np.asarray(hi),ci=ci,n_boot=n_boot)
     if len(orders) == 1:
         return index_result("hill", table, matrix[:, 0], extra=extra)
     result = index_result("hill", table, matrix[:, 0], extra=extra)
@@ -354,6 +379,36 @@ def _row_index(name, row):
         return float(np.max(row) / np.sum(row))
     if name.startswith("hill_"):
         return _hill_row(p, float(name[5:]))
+    if name in EXTRA_INDICES:
+        from scipy.special import gammaln
+        n,s = float(np.sum(row)),len(positive)
+        h = -float(positive @ np.log(positive))
+        if name == "margalef":
+            return (s-1)/math.log(n) if n>1 else math.nan
+        if name == "menhinick":
+            return s/math.sqrt(n)
+        if name == "pielou_j":
+            return h/math.log(s) if s>1 else math.nan
+        if name == "buzas_gibson":
+            return math.exp(h)/s
+        if name == "brillouin":
+            return (gammaln(n+1)-gammaln(row+1).sum())/n
+        f1,f2,f3,f4 = [np.count_nonzero(row==k) for k in (1,2,3,4)]
+        if name == "squares":
+            return s+f1**2*(row@row)/(n**2-f1*s) if n**2>f1*s else math.inf
+        if name == "ichao1":
+            chao = _chao1_row([int(k) for k in row if k], "classic")
+            if n<=3 or not f3:
+                return chao
+            ratio = f3/max(f4,1)
+            return chao+(n-3)/(4*n)*ratio*max(0.,f1-(n-3)/(2*(n-1))*f2*ratio)
+        coverage = 1-f1/n
+        if not coverage:
+            return math.nan
+        adjusted = positive*coverage
+        with np.errstate(divide="ignore"):
+            detected = -np.expm1(n*np.log1p(-adjusted))
+        return float(-np.sum(adjusted*np.log(adjusted)/detected))
     ints = [int(v) for v in row if v]
     if name == "fisher_alpha":
         return _fisher_alpha_row(sum(ints), len(ints))
@@ -364,13 +419,17 @@ def _row_index(name, row):
     return _ace_row(ints)[0]
 
 
+EXTRA_INDICES = ("squares", "ichao1", "margalef", "menhinick", "pielou_j", "buzas_gibson", "brillouin", "chao_shen")
 INDICES = ("richness", "shannon", "gini_simpson", "dominance", "inverse_simpson", "berger_parker", "hill_1", "hill_2",
-           "fisher_alpha", "chao1", "chao1_classic", "ace")
-COUNT_INDICES = {"fisher_alpha", "chao1", "chao1_classic", "ace"}
+           "fisher_alpha", "chao1", "chao1_classic", "ace", *EXTRA_INDICES)
+COUNT_INDICES = {"fisher_alpha", "chao1", "chao1_classic", "ace", "margalef", "menhinick", "brillouin",
+                 "ichao1", "squares", "chao_shen"}
 
 
 def _point_values(name, table):
     """Point estimates from the single-index operations, so the table agrees with them exactly."""
+    if name in EXTRA_INDICES:
+        return [_row_index(name, row) for row in table.values]
     if name == "richness":
         return richness.operation.kernel(table).values
     if name == "shannon":
@@ -397,12 +456,14 @@ def _point_values(name, table):
                         "(as PAST), n_boot times; the interval is the percentile interval (numpy linear quantiles), "
                         "uncentred, so richness-type intervals sit at or below the observed value"))
 def diversity(x, indices: tuple[str, ...] | list[str] = ("richness", "shannon", "gini_simpson"), *, ci: float | None = None,
-              n_boot: int = 999, seed: int | None = None):
+              n_boot: int = 999, interval: Literal["bootstrap","analytical"] = "bootstrap", seed: int | None = None):
     """One table of several diversity indices per sample, optionally with bootstrap percentile intervals.
 
     `indices` chooses columns from: richness, shannon, gini_simpson, dominance, inverse_simpson,
-    berger_parker, hill_1, hill_2, fisher_alpha, chao1 (bias-corrected), chao1_classic, ace. Each column
-    is identical to the single-index operation. With `ci=0.95`, every sample's individuals are
+    berger_parker, hill_1, hill_2, fisher_alpha, chao1 (bias-corrected), chao1_classic, ace,
+    squares, ichao1, margalef, menhinick, pielou_j, buzas_gibson, brillouin and chao_shen.
+    Use `interval="analytical"` with a confidence level for Shannon, Gini–Simpson, dominance,
+    Fisher alpha or either Chao1 estimator. With the default bootstrap and `ci=0.95`, each sample's individuals are
     resampled `n_boot` times from a multinomial with the observed proportions and the 2.5% and 97.5%
     percentiles are added as `<index>_lower` and `<index>_upper`. The resampling cannot create unseen
     taxa, so intervals for richness-like indices are biased low; read them as sampling variability of
@@ -423,13 +484,29 @@ def diversity(x, indices: tuple[str, ...] | list[str] = ("richness", "shannon", 
                          "bootstrap intervals and count-based estimators need specimen counts" if needs_counts else None)
     columns = {name: np.asarray(_point_values(name, table)) for name in names}
     warnings, diagnostics = list(table.warnings), []
+    for name in set(names).intersection(EXTRA_INDICES):
+        if not np.isfinite(columns[name]).all():
+            warnings.append({"code": "undefined_index", "message": f"{name} is undefined or unbounded at this sampling boundary",
+                             "details":{"index":name}})
     for name in ("fisher_alpha", "ace"):
         if name in columns and not np.all(np.isfinite(columns[name])):
             warnings.append({"code": f"{name}_{'unbounded' if name == 'fisher_alpha' else 'undefined'}",
                              "message": f"{name} is not finite for some samples; see the single-index operation for the reason",
                              "details": {"sample_ids": [s for s, v in zip(table.samples, columns[name]) if not math.isfinite(v)]}})
     fields = {"indices": tuple(names), "ci": ci}
-    if ci is not None:
+    option(interval, ("bootstrap", "analytical"), "interval")
+    if interval == "analytical":
+        from scipy.stats import norm
+        from ._assemblages import analytical_interval
+        supported = {"shannon", "gini_simpson", "dominance", "fisher_alpha", "chao1", "chao1_classic"}
+        if ci is None or not 0 < ci < 1 or set(names)-supported:
+            raise PalaeoError("unsupported_interval","Supply ci and indices with analytical intervals", supported=sorted(supported))
+        for name in names:
+            bounds = [analytical_interval(row,name,value,norm.ppf((1+ci)/2))
+                      for row,value in zip(table.values,columns[name])]
+            columns[name+"_lower"],columns[name+"_upper"] = np.asarray(bounds).T
+        fields["interval"] = interval
+    elif ci is not None:
         if isinstance(ci, bool) or not isinstance(ci, float) or not 0 < ci < 1:
             raise PalaeoError("invalid_option", "ci must be a float strictly between 0 and 1, such as 0.95")
         if isinstance(n_boot, bool) or not isinstance(n_boot, int) or not 99 <= n_boot <= 1_000_000:

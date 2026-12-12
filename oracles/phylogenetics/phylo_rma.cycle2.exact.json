@@ -1,0 +1,142 @@
+{
+ "class": "exact",
+ "operation": "phylo_rma",
+ "source": {
+  "derivation": "Star covariance is identity. The centered sums of squares of x and y are 5 and 14 and their cross-product is positive.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "star-rma-False",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "phylo_rma",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.6733200530681511,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.5099800796022267,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  },
+  {
+   "id": "star-rma-True",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "phylo_rma",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "unit_lengths": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.6733200530681511,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.5099800796022267,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    }
+   ]
+  }
+ ]
+}

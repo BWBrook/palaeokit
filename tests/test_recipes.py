@@ -37,9 +37,10 @@ def test_recipe(path):
     spec = importlib.util.spec_from_file_location(path.stem, path)
     module = importlib.util.module_from_spec(spec)
     try:
-        from palaeokit._errors import PalaeoWarning
+        from palaeokit._errors import MaturityWarning, PalaeoWarning
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", PalaeoWarning)
+            warnings.simplefilter("error", MaturityWarning)
             spec.loader.exec_module(module)
             got = module.main()
     except MissingDataset as exc:

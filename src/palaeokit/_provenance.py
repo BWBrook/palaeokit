@@ -33,6 +33,9 @@ FORMAT = "palaeokit-bundle/1"
 def _encode(payload):
     """A JSON-ready, type-tagged copy of a leaf input."""
     from ._data import Container, Positions
+    from ._tree import Tree
+    if isinstance(payload, Tree):
+        return {"type": "tree", "state": payload.to_dict()}
     if isinstance(payload, (bytes, bytearray)):
         return {"type": "bytes", "name": getattr(payload, "name", None), "base64": base64.b64encode(bytes(payload)).decode()}
     if isinstance(payload, np.ndarray):
@@ -90,6 +93,9 @@ def _decode_payload(value):
 def _decode(item):
     from ._data import KINDS, Positions, _rebuild
     kind = item["type"]
+    if kind == "tree":
+        from ._tree import Tree
+        return Tree.from_dict(item["state"])
     if kind == "bytes":
         data = FileBytes(base64.b64decode(item["base64"], validate=True))
         data.name = item["name"]
@@ -293,6 +299,8 @@ def _load(directory):
             for r in records:
                 if not isinstance(r["args"], dict) or not isinstance(r["operation"], str):
                     raise ValueError("invalid record arguments or operation")
+                if r["package"] != manifest["package"]:
+                    raise ValueError("record package differs from manifest")
                 info = get(r["operation"])
                 inputs, parents = {}, {}
                 for name, value in r["args"].items():
@@ -385,16 +393,80 @@ def _compare(expected, actual, path, rtol, atol, out):
         out.append((path, "changed", math.inf))
 
 
+def _compare_replayed_record(record, current, mapped, found):
+    args = dict(record["args"])
+    parents = {name: mapped[parent] for name, parent in record["parents"].items()}
+    for name, parent in parents.items():
+        args[name] = {"$parent": parent}
+    for key, expected in (("operation", record["operation"]), ("args", args), ("parents", parents),
+                          ("inputs", record["inputs"]), ("rng", record["rng"])):
+        _compare(expected, current[key], ["record", key], 0, 0, found)
+    previous = record["conventions"]
+    current_conventions = current["conventions"]
+    if any(item not in current_conventions for item in previous):
+        found.append((["record", "conventions"], "missing convention", math.inf))
+
+
+def _align_sign_arbitrary_axes(operation, expected, actual):
+    """Align sign-arbitrary PCoA eigenvector columns while keeping positive_gram and eigenvalues untouched."""
+    if operation != "pcoa":
+        return actual
+    exp_scores, act_scores = expected.get("scores"), actual.get("scores")
+    if not (isinstance(exp_scores, dict) and isinstance(act_scores, dict)):
+        return actual
+    exp_cols, act_cols = exp_scores.get("columns"), act_scores.get("columns")
+    if not (isinstance(exp_cols, dict) and isinstance(act_cols, dict)):
+        return actual
+    aligned = dict(act_cols)
+    changed = False
+    for name, act_col in act_cols.items():
+        exp_col = exp_cols.get(name)
+        if not (isinstance(exp_col, list) and isinstance(act_col, list) and len(exp_col) == len(act_col) and exp_col):
+            continue
+        if all(isinstance(v, (int, float)) for v in exp_col + act_col):
+            a = np.asarray(exp_col, float)
+            b = np.asarray(act_col, float)
+            if float(np.max(np.abs(a + b))) < float(np.max(np.abs(a - b))):
+                aligned[name] = [-v for v in act_col]
+                changed = True
+    if not changed:
+        return actual
+    return {**actual, "scores": {**act_scores, "columns": aligned}}
+
+
+def _historical_runtime_fields(expected, actual, archived, runtime):
+    """Compare named software labels to their own environments, preserving every scientific field."""
+    actual = actual.copy()
+    for group in ("permutation", "randomization", "bootstrap"):
+        before, after = expected.get(group), actual.get(group)
+        if not isinstance(before, dict) or not isinstance(after, dict):
+            continue
+        for library, current in runtime.items():
+            key = library + "_version"
+            if key in before and before[key] == archived.get(library) and after.get(key) == current:
+                actual[group] = {**actual[group], key: before[key]}
+    return actual
+
+
 def replay(directory: str, rtol: float = 1e-9, atol: float = 1e-12):
     """Rerun every step of a bundle from its stored inputs and compare with the stored results.
 
     Integers, strings and structure must match exactly; floats within `rtol` and `atol`. Returns a
-    Result with `ok`, a `steps` table and any `differences`. Integrity problems are refused first.
+    Result with `ok`, a `steps` table and any `differences`. Cross-version replay also reports
+    `step_ids`, additive fields in `added` and recorded versus current library versions in
+    `environment_changes`. Integrity problems are refused first.
     """
     _, manifest, problems, records, content = _load(directory)
     if problems:
         raise PalaeoError("bundle_corrupt", "Bundle files do not match the manifest; refusing to replay", problems=problems)
-    produced, rows, differences = {}, [], []
+    cross_version = manifest["package"] != f"palaeokit {VERSION}"
+    if cross_version:
+        import scipy
+        runtime = {"numpy": np.__version__, "scipy": scipy.__version__}
+        archived = manifest["environment"]
+        env_changes = {key: {"recorded": archived[key], "current": value} for key, value in runtime.items()
+                       if key in archived and archived[key] != value}
+    produced, mapped, rows, differences, additions = {}, {}, [], [], []
     for record in records:
         info = get(record["operation"])
         arguments = {}
@@ -419,16 +491,38 @@ def replay(directory: str, rtol: float = 1e-9, atol: float = 1e-12):
             out = info.function(**arguments)
         produced[record["id"]] = out
         status, found = "rerun", []
-        if out.record.id != record["id"]:
+        current = out.record.to_dict()
+        if current["rng"] is not None and record["rng"] is not None:
+            current["rng"]["seed_drawn"] = record["rng"]["seed_drawn"]
+            if not cross_version or (record["rng"]["numpy"] == archived.get("numpy")
+                                     and current["rng"]["numpy"] == runtime["numpy"]):
+                current["rng"]["numpy"] = record["rng"]["numpy"]
+        if cross_version:
+            _compare_replayed_record(record, current, mapped, found)
+        elif out.record.id != record["id"]:
             found.append((["record"], "record id changed", math.inf))
+        mapped[record["id"]] = out.record.id
         if record["id"] in manifest["outputs"]:
             actual = _value_dict(out)
-            if "record" in actual and actual["record"]["rng"] is not None and record["rng"] is not None:
-                # Replay supplies the recorded seed explicitly, possibly under another NumPy version.
-                actual["record"]["rng"].update({k: record["rng"][k] for k in ("seed_drawn", "numpy")})
-            _compare(content[f"results/{record['id']}.json"], actual, [], rtol, atol, found)
-            status = "matched" if not found else "differs"
-        elif found:
+            expected = content[f"results/{record['id']}.json"]
+            if "record" in actual:
+                actual["record"] = current
+            if cross_version and "record" in expected and "record" in actual:
+                if expected["record"] != record:
+                    found.append((["record"], "stored output record differs from lineage", math.inf))
+                expected = {k: v for k, v in expected.items() if k != "record"}
+                actual = {k: v for k, v in actual.items() if k != "record"}
+            if cross_version:
+                actual = _historical_runtime_fields(expected, actual, archived, runtime)
+            actual = _align_sign_arbitrary_axes(record["operation"], expected, actual)
+            _compare(expected, actual, [], rtol, atol, found)
+            status = "matched"
+        if cross_version:
+            additions.extend({"record": record["id"], "operation": record["operation"],
+                              "field": ".".join(path), "problem": "added"}
+                             for path, problem, _ in found if problem == "unexpected")
+            found = [item for item in found if item[1] != "unexpected"]
+        if found:
             status = "differs"
         rows.append((record["id"][:12], record["operation"], status, max((d[2] for d in found), default=0.0)))
         differences += [{"record": record["id"][:12], "operation": record["operation"], "field": ".".join(path),
@@ -436,5 +530,7 @@ def replay(directory: str, rtol: float = 1e-9, atol: float = 1e-12):
     steps = Table({"operation": [row[1] for row in rows], "status": [row[2] for row in rows],
                    "max_abs_difference": [row[3] for row in rows]}, index=[row[0] for row in rows], index_name="record")
     return Result("replay", {"ok": not differences, "n_steps": len(rows), "steps": steps, "differences": tuple(differences),
+                             **({"added": tuple(additions), "step_ids": mapped, "environment_changes": env_changes}
+                                if cross_version else {}),
                              "tolerance": {"rtol": rtol, "atol": atol}, "recorded_environment": manifest["environment"]},
                   headline=("ok", "steps"))

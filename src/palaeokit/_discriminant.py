@@ -39,15 +39,19 @@ def _confusion(truth, predicted, levels):
                         "singular_values are MASS's svd (eigenvalue = svd^2 (g - 1)/(N - g)); proportion_of_trace = svd^2 / sum svd^2",
                         "classification by the largest posterior under equal-covariance Gaussian groups with the stated priors; "
                         "leave-one-out refits group means and pooled covariance without each sample, keeping the priors fixed",
-                        "groups are ordered by sorted label; each axis is oriented so that its largest-magnitude coefficient is positive"),
+                        "groups are ordered by sorted label; each axis is oriented so that its largest-magnitude coefficient is positive",
+                        "explicit priors replace the default group proportions in the fit, posteriors and predictions"),
            plot="ordination:plot")
-def lda(x, groups, *, counts_reason: str | None = None):
+def lda(x, groups, *, counts_reason: str | None = None, priors: dict | None = None, predict=None):
     """Linear discriminant analysis (canonical variates analysis) of samples in known groups.
 
     `groups` is a sequence of labels or the name of a metadata column. Accepts the same tables as `pca`.
     Needs at least two groups, two samples in every group, and a non-singular pooled within-group
     covariance (N - g - 1 at least the number of variables, so that leave-one-out refits stay non-singular, no variable constant within all groups, no
     exactly collinear variables; closed proportions are collinear, so drop one taxon or use clr first).
+
+    A priors mapping gives a positive probability for every group. Supply predict= with new
+    measurements in the training variables to obtain out-of-sample classes and posterior probabilities.
 
     Fields: `scores` (canonical variates, samples by axes), `coefficients` (variables by axes),
     `eigenvalues`, `singular_values`, `proportion_of_trace`, `centroids` (groups by axes), `prior`,
@@ -94,6 +98,17 @@ def lda(x, groups, *, counts_reason: str | None = None):
                           hint="Drop redundant variables; closed proportions need one taxon removed or a clr transform.")
     scaling = (vt1.T / sd[:, None]) / s1[None, :]
     prior = sizes / n
+    if priors is not None:
+        if not isinstance(priors, dict) or set(priors) != set(levels):
+            raise PalaeoError("invalid_priors", "Priors must identify every group exactly once")
+        if any(isinstance(priors[label], (str, bool)) for label in levels):
+            raise PalaeoError("invalid_priors", "Prior probabilities must be positive real numbers")
+        try:
+            prior = np.asarray([priors[label] for label in levels], dtype=float)
+        except (TypeError, ValueError) as exc:
+            raise PalaeoError("invalid_priors", "Prior probabilities must be real numbers") from exc
+        if prior.shape != (g,) or not np.isfinite(prior).all() or np.any(prior <= 0) or not np.isclose(prior.sum(), 1, rtol=0, atol=1e-12):
+            raise PalaeoError("invalid_priors", "Prior probabilities must be positive and sum to one")
     centre = prior @ means
     between = np.sqrt(n * prior / (g - 1))[:, None] * ((means - centre) @ scaling)
     _, s2, vt2 = np.linalg.svd(between, full_matrices=False)
@@ -130,7 +145,18 @@ def lda(x, groups, *, counts_reason: str | None = None):
     predictions = Table({"group": labels, "resubstitution": [levels[k] for k in resub], "leave_one_out": [levels[k] for k in loo],
                          **{f"loo_posterior:{name}": loo_posterior[:, j] for j, name in enumerate(levels)}},
                         index=table.samples, index_name="sample")
-    return Result("lda", {
+    extras = {}
+    if predict is not None:
+        from ._ordination_extensions import aligned_columns
+        if not isinstance(predict, type(table)):
+            raise PalaeoError("wrong_kind", "Prediction data must have the training semantic kind")
+        new_scores = (aligned_columns(predict, table.columns) - centre) @ coefficients
+        probabilities, classified = _classify(new_scores, centroids, log_prior)
+        extras["predicted_scores"] = axis_table(new_scores, predict.samples, "LD")
+        extras["new_predictions"] = Table({"group": [levels[i] for i in classified],
+                                           **{f"posterior:{g}": probabilities[:, j] for j, g in enumerate(levels)}},
+                                          predict.samples, "sample")
+    return Result("lda", {**extras,
         "scores": axis_table(scores, table.samples, "LD"), "coefficients": axis_table(coefficients, table.columns, "LD", role),
         "eigenvalues": eigenvalues, "singular_values": singular, "proportion_of_trace": singular**2 / (singular**2).sum(),
         "centroids": axis_table(centroids, levels, "LD", "group"), "groups": tuple(levels), "group_sizes": sizes,

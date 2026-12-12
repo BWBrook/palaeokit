@@ -1,0 +1,59 @@
+{
+ "format": "palaeokit-bundle/1",
+ "package": "palaeokit 1.0.0",
+ "steps": [
+  "6c2bc946702f77830ea9dbf28fd855d0e8cba09c73d7b4032927942de0e07640",
+  "8fc3b451884789022c8dd9e9b53e4c898fcf4ccb2f281b7de8c60c1d393bf239",
+  "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8",
+  "f597e41edac770aee436776cc708d475efe2be72720c9435324d0f67cd0b5a29",
+  "5ddc7fa95122294db4b9e718e2560ecbb380de3b6efc67dfeb1f5a65a46c255d"
+ ],
+ "outputs": [
+  "6c2bc946702f77830ea9dbf28fd855d0e8cba09c73d7b4032927942de0e07640",
+  "8fc3b451884789022c8dd9e9b53e4c898fcf4ccb2f281b7de8c60c1d393bf239",
+  "599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8",
+  "f597e41edac770aee436776cc708d475efe2be72720c9435324d0f67cd0b5a29",
+  "5ddc7fa95122294db4b9e718e2560ecbb380de3b6efc67dfeb1f5a65a46c255d"
+ ],
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "executable": "python"
+ },
+ "files": {
+  "inputs/94a88ab55b2cbdee80813445f3491975300a4010a88d2aaadf25a74acc337c3e.json": {
+   "sha256": "793442d79eda181d92dc3f4d077a3711e530fc03cc7cbe2648f45d53b03416bb",
+   "bytes": 229
+  },
+  "inputs/afd64519edbb982e2255def9a583ec47bda8cc669795b0e98cd75e34a05d2142.json": {
+   "sha256": "13c7d08ee1a4edebc1349b4eecb9923a054e6d8dc122851056aacd109c50dab4",
+   "bytes": 100
+  },
+  "results/6c2bc946702f77830ea9dbf28fd855d0e8cba09c73d7b4032927942de0e07640.json": {
+   "sha256": "5986c31ca03743310a4d0f0de3c892106ecdd3f23479b0dfad743209192c2732",
+   "bytes": 480
+  },
+  "results/8fc3b451884789022c8dd9e9b53e4c898fcf4ccb2f281b7de8c60c1d393bf239.json": {
+   "sha256": "934db0e5af575025c6a5df63107c6b0705a3434809a069dbcdee855336c50996",
+   "bytes": 884
+  },
+  "results/599094107edd618c225b5552f4f603ce2882412f98b1735f950037ec0cb677f8.json": {
+   "sha256": "502f7aa25270dd94ed46c8dc9fb6294642be54d613d5fa8d68046f0e505641df",
+   "bytes": 1164
+  },
+  "results/f597e41edac770aee436776cc708d475efe2be72720c9435324d0f67cd0b5a29.json": {
+   "sha256": "c5325f7705c7afa8f138102ffd332b3008397cad131d6616aba64e9a676e7b41",
+   "bytes": 3623
+  },
+  "results/5ddc7fa95122294db4b9e718e2560ecbb380de3b6efc67dfeb1f5a65a46c255d.json": {
+   "sha256": "6afa2d1dbebaff70601e8e1a524da8c9ec7daef1cc1ac8c5d0fea534d6104a6f",
+   "bytes": 6368
+  },
+  "records.json": {
+   "sha256": "84044e6f89f9b475ea83c3cab82a66dc44815eca261a7e8cb2d503b2958e4811",
+   "bytes": 5294
+  }
+ }
+}

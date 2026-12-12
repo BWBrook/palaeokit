@@ -178,3 +178,36 @@ def smoother(result, ax=None):
     ax.plot(t[order], smooth[order], color=PALETTE[0], linewidth=1.8, label=label)
     ax.legend(frameon=False, fontsize=8)
     return fig, tidy(ax, xlabel=_axis_label(result.position_name, result.position_unit), ylabel="value")
+
+
+def spectral(result, ax=None):
+    fig, ax = axes(ax)
+    ax.plot(result.frequency,result.power,label="Spectrum")
+    ax.plot(result.frequency,result.ar1,label="AR(1)")
+    ax.plot(result.frequency,result.critical,linestyle="--",label="Significance level")
+    ax.legend()
+    tidy(ax,"Frequency","Power density")
+    return fig, ax
+
+
+def scalogram(result, ax=None):
+    fig, ax = axes(ax)
+    cwt = result.method=="cwt"
+    y = result.period if cwt else result.frequency
+    image = ax.pcolormesh(result.time,y,result.power,shading="auto")
+    fig.colorbar(image,ax=ax,label="Power")
+    if cwt:
+        ax.plot(result.time,np.clip(result.coi,min(y),max(y)),color="white",linestyle="--")
+        ax.set_yscale("log")
+    tidy(ax,"Position","Period" if cwt else "Frequency")
+    return fig, ax
+
+
+def transitions(result, ax=None):
+    fig, ax = axes(ax)
+    image = ax.imshow(result.probabilities,vmin=0,vmax=1)
+    ax.set_xticks(range(len(result.states)),result.states)
+    ax.set_yticks(range(len(result.states)),result.states)
+    fig.colorbar(image,ax=ax,label="Transition probability")
+    tidy(ax,"Next state","Current state")
+    return fig, ax

@@ -1,0 +1,44 @@
+{
+ "class": "edge",
+ "operation": "dca",
+ "source": {
+  "derivation": "Adversarial input and the expected scientific refusal.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "dca-empty_samples",
+   "steps": [
+    {
+     "id": "a",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "dca",
+     "args": {
+      "x": "@a",
+      "dimensions": 1
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  }
+ ]
+}

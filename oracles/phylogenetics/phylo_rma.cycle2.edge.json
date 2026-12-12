@@ -1,0 +1,64 @@
+{
+ "class": "edge",
+ "operation": "phylo_rma",
+ "source": {
+  "derivation": "Adversarial input and the expected scientific refusal.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "phylo_rma-tip_mismatch",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/four.nwk",
+       "sha256": "78e7340f0a60e40673aaceefda004cc18ab74da8216522bb85c4a177a38b316a"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "F"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "phylo_rma",
+     "args": {
+      "tree": "@t",
+      "traits": "@m"
+     }
+    }
+   ],
+   "raises": "tip_mismatch"
+  }
+ ]
+}

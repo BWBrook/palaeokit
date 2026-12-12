@@ -1,0 +1,105 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_b4_sampling.py",
+  "kind": "Finite enumeration and direct finite transform"
+ },
+ "cases": [
+  {
+   "id": "b4-interior-hann-time",
+   "operation": "redfit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "redfit",
+     "args": {
+      "x": [
+       1,
+       -2,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "window": "hann",
+      "time_type": "time",
+      "rho": 0.0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.raw_power.1",
+     "value": 0.1456936280797709,
+     "rtol": 2e-13,
+     "atol": 1e-15,
+     "reason": "The input has zero intercept and slope. Direct finite Fourier sum."
+    },
+    {
+     "path": "r.raw_power.2",
+     "value": 0.6421182028215086,
+     "rtol": 2e-13,
+     "atol": 1e-15,
+     "reason": "The input has zero intercept and slope. Direct finite Fourier sum."
+    },
+    {
+     "path": "r.raw_power.3",
+     "value": 1.3465032725685993,
+     "rtol": 2e-13,
+     "atol": 1e-15,
+     "reason": "The input has zero intercept and slope. Direct finite Fourier sum."
+    }
+   ]
+  },
+  {
+   "id": "b4-interior-hann-age",
+   "operation": "redfit",
+   "steps": [
+    {
+     "id": "r",
+     "op": "redfit",
+     "args": {
+      "x": [
+       1,
+       -2,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "window": "hann",
+      "time_type": "age",
+      "rho": 0.0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.raw_power.1",
+     "value": 0.1456936280797709,
+     "rtol": 2e-13,
+     "atol": 1e-15,
+     "reason": "The input has zero intercept and slope. Direct finite Fourier sum."
+    },
+    {
+     "path": "r.raw_power.2",
+     "value": 0.6421182028215086,
+     "rtol": 2e-13,
+     "atol": 1e-15,
+     "reason": "The input has zero intercept and slope. Direct finite Fourier sum."
+    },
+    {
+     "path": "r.raw_power.3",
+     "value": 1.3465032725685993,
+     "rtol": 2e-13,
+     "atol": 1e-15,
+     "reason": "The input has zero intercept and slope. Direct finite Fourier sum."
+    }
+   ]
+  }
+ ]
+}

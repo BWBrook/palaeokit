@@ -144,6 +144,9 @@ def t_test(x, y, *, variance: Literal["welch", "student"] = "welch",
     Fields: `test`, `statistic` (t), `df`, `p_value`, `alternative`, `mean_difference` (x minus y),
     `interval`, `groups` (n, mean, sd, median, min, max), `checks`, `assumptions`, `n`.
 
+    Cohen's d uses the pooled standard deviation. The two-sided JZS BF10 uses the pooled t, effective
+    sample size and a Cauchy prior of scale sqrt(1/2), including when variance="welch".
+
     >>> import palaeokit as pk
     >>> r = pk.t_test([5.1, 4.9, 5.6, 5.8, 6.0], [6.5, 6.9, 7.1, 6.2, 7.4])
     >>> round(r.statistic, 4), round(r.df, 3), round(r.p_value, 5)
@@ -194,7 +197,12 @@ def t_test(x, y, *, variance: Literal["welch", "student"] = "welch",
     assumptions = ("independent observations within and between samples",
                    "approximately normal sampling distribution of each mean",
                    "equal variances" if variance == "student" else "variances may differ (Welch-Satterthwaite df)")
+    from ._sample_tests import jzs_t
+    pooled_sd = math.sqrt(((nx - 1) * vx + (ny - 1) * vy) / (nx + ny - 2))
+    d = difference / pooled_sd
+    pooled_t = d / math.sqrt(1 / nx + 1 / ny)
     return Result("t_test", {
+        "cohens_d": d, "bf10": jzs_t(pooled_t, nx + ny - 2, nx * ny / (nx + ny)),
         "test": name, "variance": variance, "alternative": alternative, "statistic": t, "df": df, "p_value": p,
         "mean_difference": difference, "standard_error": se, "confidence": confidence, "interval": interval,
         "n": nx + ny, "groups": group_summary([xs, ys], ["x", "y"]), "assumptions": assumptions, "checks": checks,
@@ -542,6 +550,9 @@ def anova(x, groups, *, data=None, confidence: float = 0.95):
     `mean_square_error`, `eta_squared`, `tukey` (pair, diff, lower, upper, p_adjusted), `groups`,
     `checks`, `assumptions`, `n`.
 
+    Additional fields give omega_squared, the Welch F test, random-effects variance components and
+    ICC, and the fixed-effect JZS bf10 with prior scale 0.5 on orthonormal factor contrasts.
+
     >>> import palaeokit as pk
     >>> r = pk.anova([2.1, 2.5, 1.9, 3.2, 3.6, 3.0, 4.1, 4.4, 4.0], ["a"] * 3 + ["b"] * 3 + ["c"] * 3)
     >>> round(r.statistic, 3), r.df, round(r.eta_squared, 4)
@@ -584,7 +595,9 @@ def anova(x, groups, *, data=None, confidence: float = 0.95):
     if np.any(sizes == 1):
         warnings = warnings + [{"code": "singleton_group", "message": "At least one group has a single value; it adds no within-group information"}]
     summary = group_summary(samples, order)
+    from ._factorial import oneway_extensions
     return Result("anova", {
+        **oneway_extensions(values, labels, order, samples, between, within, sizes),
         "test": "One-way analysis of variance", "statistic": f, "df": (df1, df2), "p_value": p,
         "sums_of_squares": {"between": between, "within": within, "total": between + within},
         "mean_square_error": mse, "eta_squared": between / (between + within), "confidence": confidence,

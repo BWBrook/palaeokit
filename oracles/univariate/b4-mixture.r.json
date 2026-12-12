@@ -1,0 +1,311 @@
+{
+ "class": "r",
+ "source": {
+  "generator": "references/r/b4_models_and_series_oracles.R",
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "mixtools": "2.0.0.1"
+  },
+  "note": "mixtools normalmixEM (lognormal on log x), expRMM_EM without censoring, poisregmixEM with an intercept-only design; sorted means are on the log scale for lognormal (locations). Compare independently initialized EM optima."
+ },
+ "cases": [
+  {
+   "id": "mixtools-normal",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       3.1,
+       3.9,
+       4.2,
+       4.8,
+       5,
+       5.3,
+       5.9,
+       6.4,
+       9.8,
+       10.5,
+       11,
+       11.6,
+       12.1,
+       12.9,
+       13.5,
+       14.8
+      ],
+      "components": 2,
+      "family": "normal",
+      "tolerance": 1e-15
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.weights",
+     "value": [
+      0.49977068324949786,
+      0.5002293167505022
+     ],
+     "rtol": 1e-05,
+     "atol": 1e-07,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.locations",
+     "value": [
+      4.824332757922299,
+      12.022365982481434
+     ],
+     "rtol": 1e-05,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.scales",
+     "value": [
+      1.0069117701073045,
+      1.5519031556600502
+     ],
+     "rtol": 1e-05,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -37.33931710087385,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.aicc",
+     "value": 90.6786342017477,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    }
+   ],
+   "operation": "mixture"
+  },
+  {
+   "id": "mixtools-lognormal",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       3.1,
+       3.9,
+       4.2,
+       4.8,
+       5,
+       5.3,
+       5.9,
+       6.4,
+       9.8,
+       10.5,
+       11,
+       11.6,
+       12.1,
+       12.9,
+       13.5,
+       14.8
+      ],
+      "components": 2,
+      "family": "lognormal",
+      "tolerance": 1e-15
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.weights",
+     "value": [
+      0.5006313042031596,
+      0.49936869579684035
+     ],
+     "rtol": 1e-05,
+     "atol": 1e-07,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.locations",
+     "value": [
+      1.5515088528738035,
+      2.4790224617252057
+     ],
+     "rtol": 1e-05,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.scales",
+     "value": [
+      0.2212332194875105,
+      0.12760481153699452
+     ],
+     "rtol": 1e-05,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -37.43068821929438,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.aicc",
+     "value": 90.86137643858876,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    }
+   ],
+   "operation": "mixture"
+  },
+  {
+   "id": "mixtools-exponential",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       0.2,
+       0.5,
+       0.9,
+       1.1,
+       1.4,
+       2,
+       2.2,
+       3.1,
+       6.5,
+       7.2,
+       8.8,
+       9.9,
+       12,
+       15.3,
+       21.4,
+       30.2
+      ],
+      "components": 2,
+      "family": "exponential",
+      "tolerance": 1e-15
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.weights",
+     "value": [
+      0.24987268072912514,
+      0.750127319270875
+     ],
+     "rtol": 1e-05,
+     "atol": 1e-07,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.locations",
+     "value": [
+      1.2251863033879895,
+      9.815146342272008
+     ],
+     "rtol": 1e-05,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -47.79654120636087,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.aicc",
+     "value": 103.59308241272174,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    }
+   ],
+   "operation": "mixture"
+  },
+  {
+   "id": "mixtools-poisson",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mixture",
+     "args": {
+      "x": [
+       0,
+       1,
+       1,
+       2,
+       0,
+       1,
+       3,
+       1,
+       2,
+       7,
+       9,
+       8,
+       10,
+       6,
+       12,
+       9,
+       11
+      ],
+      "components": 2,
+      "family": "poisson",
+      "tolerance": 1e-15
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.weights",
+     "value": [
+      0.5177376835162969,
+      0.482262316483703
+     ],
+     "rtol": 1e-05,
+     "atol": 1e-07,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.locations",
+     "value": [
+      1.1965076997645967,
+      8.839330112857835
+     ],
+     "rtol": 1e-05,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.log_likelihood",
+     "value": -41.20622949877656,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    },
+    {
+     "path": "r.aicc",
+     "value": 90.25861284370696,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "EM fixed point: mixtools stops at a log-likelihood change below 1e-13, palaeokit at 1e-13 relative; parameters agree to about the square root"
+    }
+   ],
+   "operation": "mixture"
+  }
+ ],
+ "operation": "mixture"
+}

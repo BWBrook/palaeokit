@@ -98,9 +98,11 @@ def _coincident(points):
                         "spatstat clarkevans.test; Donnelly's own variance formula is not used",
                         "z = (R - 1)/SE(R); p from the standard normal, two-sided by default",
                         "window: an explicit (xmin, xmax, ymin, ymax) rectangle, the bounding box or the convex hull"),
-           variants=("correction", "alternative", "window"))
+           variants=("correction", "alternative", "window"),
+           unreachable=({"window": "convex_hull", "correction": "donnelly"},
+                        {"window": "convex_hull", "correction": "torus"}))
 def clark_evans(points, *, window: Literal["bounding_box", "convex_hull"] | tuple = "bounding_box",
-                correction: Literal["none", "donnelly"] = "none",
+                correction: Literal["none", "donnelly", "torus"] = "none",
                 alternative: Literal["two_sided", "clustered", "regular"] = "two_sided"):
     """Clark-Evans aggregation index R for a mapped point pattern, with a normal z-test of complete spatial randomness.
 
@@ -108,7 +110,8 @@ def clark_evans(points, *, window: Literal["bounding_box", "convex_hull"] | tupl
     laterally inhibited structures). The area comes from `window`: a known `(xmin, xmax, ymin, ymax)`
     rectangle, `"bounding_box"` or `"convex_hull"` of the points. Without an edge correction, points near
     the boundary have inflated nearest-neighbour distances, biasing R upward; `correction="donnelly"`
-    adjusts the expectation for rectangular windows. Needs at least three points.
+    adjusts the expectation for rectangular windows. `correction="torus"` measures distances with
+    wrap-around in both coordinates of a rectangular window. Needs at least three points.
 
     Fields: `statistic` (R), `mean_distance`, `expected_distance`, `standard_error`, `z`, `p_value`,
     `nearest_neighbour_distances`, `area`, `perimeter`, `n`.
@@ -119,21 +122,30 @@ def clark_evans(points, *, window: Literal["bounding_box", "convex_hull"] | tupl
     >>> round(r.statistic, 6)
     2.0
     """
-    option(correction, ("none", "donnelly"), "correction")
+    option(correction, ("none", "donnelly", "torus"), "correction")
     option(alternative, ("two_sided", "clustered", "regular"), "alternative")
     xy = _points(points, "clark_evans")
     area = _window(xy, window, ("bounding_box", "convex_hull"))
     if correction == "donnelly" and area["type"] == "convex_hull":
         raise PalaeoError("donnelly_needs_rectangle", "Donnelly's correction is defined for rectangular windows only",
                           hint="Use window='bounding_box' or an explicit rectangle, or correction='none'.")
+    if correction == "torus" and area["type"] == "convex_hull":
+        raise PalaeoError("torus_needs_rectangle", "Toroidal distances require a rectangular window")
     from scipy.spatial import cKDTree
     from scipy.stats import norm
     n = len(xy)
-    distances = cKDTree(xy).query(xy, k=2)[0][:, 1]
+    if correction == "torus":
+        xmin, xmax, ymin, ymax = area["bounds"]
+        sides = np.array([xmax - xmin, ymax - ymin])
+        wrapped = np.mod(xy - [xmin, ymin], sides)
+        wrapped[wrapped >= sides] = 0.0
+        distances = cKDTree(wrapped, boxsize=sides).query(wrapped, k=2)[0][:, 1]
+    else:
+        distances = cKDTree(xy).query(xy, k=2)[0][:, 1]
     observed = float(distances.mean())
     intensity = n / area["area"]
     poisson = 1 / (2 * math.sqrt(intensity))
-    expected = poisson if correction == "none" else poisson + (0.0514 + 0.0412 / math.sqrt(n)) * area["perimeter"] / n
+    expected = poisson + (0.0514 + 0.0412 / math.sqrt(n)) * area["perimeter"] / n if correction == "donnelly" else poisson
     se_mean = math.sqrt((4 - math.pi) * area["area"] / (4 * math.pi)) / n
     statistic = observed / expected
     se = se_mean / expected
@@ -148,6 +160,9 @@ def clark_evans(points, *, window: Literal["bounding_box", "convex_hull"] | tupl
                                     "toward clustering", "details": {"pairs": coincident}})
     if area["type"] != "rectangle":
         diagnostics.append({"code": "derived_window", "message": AREA_NOTE})
+    if correction == "torus" and area["type"] == "bounding_box":
+        warnings.append({"code": "torus_bounding_box",
+                         "message": "The fitted bounding box identifies opposite sample extrema on the torus; supply the surveyed rectangle when available"})
     if correction == "none":
         diagnostics.append({"code": "no_edge_correction",
                             "message": "No edge correction: boundary points have inflated nearest-neighbour distances, which "
@@ -221,7 +236,7 @@ def k_function(xy, radii, bounds, area, correction):
            variants=("correction",), plot="morphometrics:point_pattern")
 def ripley_k(points, radii=None, *, window: Literal["bounding_box"] | tuple = "bounding_box",
              correction: Literal["none", "border", "isotropic"] = "isotropic", simulations: int = 99,
-             seed: int | None = None):
+             slope_range: tuple | None = None, seed: int | None = None):
     """Ripley's K function and its L transform, with a pointwise simulation envelope under complete spatial randomness.
 
     K(r) is the expected number of further points within distance r of a typical point, divided by the
@@ -268,6 +283,17 @@ def ripley_k(points, radii=None, *, window: Literal["bounding_box"] | tuple = "b
         raise PalaeoError("unsupported_radius", "Isotropic K requires radii below half the window diagonal",
                           hint="Reduce the largest requested radius.")
     k = k_function(xy, radii, bounds, area["area"], correction)
+    include = (radii > 0) & (k > 0) & np.isfinite(k)
+    if slope_range is not None:
+        interval = np.asarray(slope_range, dtype=float)
+        if interval.shape != (2,) or not np.all(np.isfinite(interval)) or not 0 < interval[0] < interval[1]:
+            raise PalaeoError("invalid_radii", "slope_range must contain two increasing, positive radii")
+        include &= (radii >= interval[0]) & (radii <= interval[1])
+    fractal_dimension = None
+    if include.sum() >= 2:
+        fractal_dimension = float(np.polyfit(np.log(radii[include]), np.log(k[include]), 1)[0])
+    elif slope_range is not None:
+        raise PalaeoError("insufficient_radii", "The slope interval needs at least two distinct radii with positive finite K")
     big = np.sqrt(np.maximum(k, 0) / np.pi)
     low = high = None
     if simulations:
@@ -298,6 +324,7 @@ def ripley_k(points, radii=None, *, window: Literal["bounding_box"] | tuple = "b
                    **({} if low is None else {"envelope_low": low, "envelope_high": high})})
     return Result("ripley_k", {
         "n": n, "correction": correction, "r": radii, "K": k, "L": big, "L_minus_r": big - radii,
+        "fractal_dimension": fractal_dimension, "slope_radii": radii[include],
         "theoretical_K": np.pi * radii**2, "envelope_low": low, "envelope_high": high,
         "simulations": int(simulations), "table": table, **_window_fields(area), "points": xy},
         warnings=warnings, diagnostics=diagnostics, headline=("n", "correction", "table"))

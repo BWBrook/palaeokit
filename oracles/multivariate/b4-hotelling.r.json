@@ -1,0 +1,380 @@
+{
+ "operation": "hotelling",
+ "class": "r",
+ "source": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "ICSNP": "1.2.0",
+   "Hotelling": "1.0.8"
+  },
+  "note": "ICSNP::HotellingsT2 (test = 'chi' gives T^2, test = 'f' the F); Hotelling::hotelling.test T^2 for two samples",
+  "generator": "scripts/harvest_b4_comparators.py",
+  "upstream_generator": "cycle2_mva_oracles.R",
+  "upstream_generator_sha256": "0c031ff726ffda3f06dd48de94de92680e7103d933d852e58500f32ba62aff9c",
+  "upstream_sha256": "cd3fdff547321f881ff95a4cba5e42a0f2a24da01e8beb8b5cd425056c05fa33"
+ },
+ "cases": [
+  {
+   "id": "one-sample-mu",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        2.37,
+        0.786,
+        -0.481
+       ],
+       [
+        2.053,
+        1.668,
+        0.059
+       ],
+       [
+        0.975,
+        0.033,
+        0.906
+       ],
+       [
+        1.061,
+        -0.441,
+        1.82
+       ],
+       [
+        -1.408,
+        -0.879,
+        -1.52
+       ],
+       [
+        0.628,
+        -1.093,
+        1.027
+       ],
+       [
+        1.049,
+        1.037,
+        0.777
+       ],
+       [
+        -0.842,
+        -0.646,
+        -0.235
+       ],
+       [
+        -1.174,
+        -1.262,
+        -1.305
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hotelling",
+     "args": {
+      "x": "@m",
+      "mean": [
+       0.5,
+       0,
+       0.2
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.5478667485041064,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.f",
+     "value": 0.1369666871260266,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df1",
+     "value": 3,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df2",
+     "value": 6,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.9343440434478028,
+     "rtol": 1e-08,
+     "atol": 0,
+     "reason": "independent F, chi-square and normal tail implementations (R nmath, scipy cephes)"
+    }
+   ]
+  },
+  {
+   "id": "two-sample",
+   "steps": [
+    {
+     "id": "a",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        -0.575,
+        1.497
+       ],
+       [
+        1.715,
+        1.492
+       ],
+       [
+        0.981,
+        3.061
+       ],
+       [
+        0.603,
+        3.505
+       ],
+       [
+        2.053,
+        0.028
+       ],
+       [
+        3.59,
+        0.191
+       ],
+       [
+        0.767,
+        2.79
+       ],
+       [
+        0.885,
+        3.139
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hotelling",
+     "args": {
+      "x": "@a",
+      "y": [
+       [
+        -0.931,
+        1.345
+       ],
+       [
+        2.008,
+        1.465
+       ],
+       [
+        0.878,
+        1.537
+       ],
+       [
+        2.006,
+        3.39
+       ],
+       [
+        1.287,
+        2.736
+       ],
+       [
+        1.958,
+        3.792
+       ],
+       [
+        1.448,
+        2.673
+       ],
+       [
+        2.152,
+        1.996
+       ],
+       [
+        1.074,
+        1.199
+       ],
+       [
+        2.095,
+        3.74
+       ]
+      ],
+      "design": "two_sample"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0.7217459763154948,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.f",
+     "value": 0.3383184263978882,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df1",
+     "value": 2,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df2",
+     "value": 15,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.7182699663561636,
+     "rtol": 1e-08,
+     "atol": 0,
+     "reason": "independent F, chi-square and normal tail implementations (R nmath, scipy cephes)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 0.721745976315493,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    }
+   ]
+  },
+  {
+   "id": "paired",
+   "steps": [
+    {
+     "id": "a",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        6.86,
+        1.8
+       ],
+       [
+        4.9,
+        3.84
+       ],
+       [
+        6.4,
+        3.06
+       ],
+       [
+        5.84,
+        2.11
+       ],
+       [
+        3.3,
+        2.64
+       ],
+       [
+        3.09,
+        2.94
+       ],
+       [
+        6.96,
+        2.27
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hotelling",
+     "args": {
+      "x": "@a",
+      "y": [
+       [
+        6.37,
+        2.14
+       ],
+       [
+        4.36,
+        3.98
+       ],
+       [
+        7.52,
+        3.22
+       ],
+       [
+        6.61,
+        2.86
+       ],
+       [
+        3.66,
+        3.59
+       ],
+       [
+        3.52,
+        2.09
+       ],
+       [
+        7.83,
+        2.74
+       ]
+      ],
+      "design": "paired"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 3.4754265704282,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.f",
+     "value": 1.4480944043450834,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df1",
+     "value": 2,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.df2",
+     "value": 5,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "linear algebra on 17-digit inputs"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.3190664938073269,
+     "rtol": 1e-08,
+     "atol": 0,
+     "reason": "independent F, chi-square and normal tail implementations (R nmath, scipy cephes)"
+    }
+   ]
+  }
+ ]
+}

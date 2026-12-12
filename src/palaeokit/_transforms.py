@@ -119,7 +119,8 @@ def wisconsin(x):
 @operation(domain="data", summary="Centred log-ratio transform with an explicit zero policy",
            keywords=("clr", "aitchison", "compositional", "log ratio", "closure"), variants=("zeros",),
            conventions=("log x_ij - mean_j log x_ij", "zeros refused unless a pseudocount is declared"))
-def clr(x, *, zeros: Literal["error", "pseudocount"] = "error", pseudocount: float | None = None):
+def clr(x, *, zeros: Literal["error", "pseudocount", "multiplicative"] = "error",
+        pseudocount: float | None = None, delta: float | None = None):
     """Centred log-ratio of each sample: log(x) minus the sample's mean log.
 
     Zeros have no logarithm. With `zeros="error"` (default) any zero is refused; with
@@ -130,17 +131,23 @@ def clr(x, *, zeros: Literal["error", "pseudocount"] = "error", pseudocount: flo
     >>> pk.clr(pk.counts([[1, 10, 100]])).values.round(3).tolist()
     [[-2.303, 0.0, 2.303]]
     """
-    option(zeros, ("error", "pseudocount"), "zeros")
+    option(zeros, ("error", "pseudocount", "multiplicative"), "zeros")
     table, values = _source(x, "clr")
+    if delta is not None and zeros != "multiplicative":
+        raise PalaeoError("invalid_option", "delta applies only to multiplicative replacement")
     if zeros == "pseudocount":
         if not isinstance(pseudocount, (int, float)) or isinstance(pseudocount, bool) or not pseudocount > 0:
             raise PalaeoError("invalid_option", "zeros='pseudocount' needs a positive pseudocount")
         values = values + float(pseudocount)
     elif pseudocount is not None:
         raise PalaeoError("invalid_option", "pseudocount is only used with zeros='pseudocount'")
+    elif zeros == "multiplicative":
+        from ._composition import _replace
+        values = _replace(values, delta)
     elif (values <= 0).any():
         raise PalaeoError("zeros_in_clr", "The centred log-ratio is undefined for zero cells",
                           hint="Declare zeros='pseudocount' with a pseudocount, or remove or merge sparse taxa first.",
                           zero_cells=int((values <= 0).sum()))
     logs = np.log(values)
-    return _out(table, logs - logs.mean(axis=1)[:, None], "clr", zeros=zeros, pseudocount=pseudocount)
+    return _out(table, logs - logs.mean(axis=1)[:, None], "clr", zeros=zeros, pseudocount=pseudocount,
+                **({"delta": delta} if delta is not None else {}))

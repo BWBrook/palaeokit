@@ -1,0 +1,128 @@
+{
+ "operation": "ancova",
+ "class": "r",
+ "source": {
+  "R": "R version 4.6.2 (2026-10-29)",
+  "packages": {
+   "car": "3.1.5",
+   "emmeans": "2.0.5"
+  },
+  "note": "anova(lm(y ~ x + g)) group F; car::Anova type 2 covariate F; anova(additive, interaction) slopes F; emmeans adjusted means",
+  "generator": "scripts/harvest_b4_comparators.py",
+  "upstream_generator": "cycle2_models_oracles.R",
+  "upstream_generator_sha256": "7c248e8fc57391e6c3584dc27684efb7429f07c6a03a328472f2c9ba8c4adcdc",
+  "upstream_sha256": "630b26ad5895256af16f2bc061582de5147f48e7f0808e2278be64f0eebd64c2"
+ },
+ "cases": [
+  {
+   "id": "lm-emmeans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ancova",
+     "args": {
+      "y": [
+       5.2,
+       6.8,
+       7.1,
+       8.9,
+       9.4,
+       7.5,
+       8.1,
+       9.9,
+       11.2,
+       12,
+       6.1,
+       6,
+       7.9,
+       8.2,
+       10.1
+      ],
+      "x": [
+       1,
+       2.1,
+       2.9,
+       4.2,
+       5,
+       1.5,
+       2.2,
+       3.4,
+       4.6,
+       5.1,
+       1.8,
+       2.5,
+       3.3,
+       4.4,
+       5.5
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c",
+       "c",
+       "c"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.tests.F.0",
+     "value": 56.62466971968003,
+     "rtol": 1e-09,
+     "atol": 0,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.p_value.0",
+     "value": 1.6182375762995339e-06,
+     "rtol": 1e-08,
+     "atol": 1e-14,
+     "reason": "p-values from pf()/pt()/pchisq() on statistics that agree to about 1e-12"
+    },
+    {
+     "path": "r.tests.F.1",
+     "value": 0.8945843773989695,
+     "rtol": 1e-09,
+     "atol": 0,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.tests.p_value.1",
+     "value": 0.4422271025486472,
+     "rtol": 1e-08,
+     "atol": 1e-14,
+     "reason": "p-values from pf()/pt()/pchisq() on statistics that agree to about 1e-12"
+    },
+    {
+     "path": "r.slope",
+     "value": 1.1353123677901564,
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    },
+    {
+     "path": "r.adjusted_means.mean",
+     "value": [
+      7.775181215625443,
+      9.671881257932592,
+      7.43293752644197
+     ],
+     "rtol": 1e-10,
+     "atol": 0,
+     "reason": "least squares: R QR (lm) and palaeokit SVD differ in the last bits; sums of squares are differences of residual sums"
+    }
+   ]
+  }
+ ]
+}

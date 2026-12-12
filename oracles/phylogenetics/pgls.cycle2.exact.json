@@ -1,0 +1,526 @@
+{
+ "class": "exact",
+ "operation": "pgls",
+ "source": {
+  "derivation": "Star covariance is identity for every lambda. Centered SSx=5, SPxy=7, SSE=4.2 and n-2=2, yielding the printed OLS slope, intercept, standard errors and a flat profile.",
+  "generator": "scripts/reference_ordination_phylo.py"
+ },
+ "cases": [
+  {
+   "id": "star-ols-0-False",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": 0,
+      "unit_lengths": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.4,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.1,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_slope",
+     "value": 0.648074069840786,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_intercept",
+     "value": 1.2124355652982142,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.lambda_estimates.residual",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "star-ols-1-False",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": 1,
+      "unit_lengths": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.4,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.1,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_slope",
+     "value": 0.648074069840786,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_intercept",
+     "value": 1.2124355652982142,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.lambda_estimates.residual",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "star-ols-ml-False",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": "ml",
+      "unit_lengths": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.4,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.1,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_slope",
+     "value": 0.648074069840786,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_intercept",
+     "value": 1.2124355652982142,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.lambda_estimates.residual",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "star-ols-0-True",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": 0,
+      "unit_lengths": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.4,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.1,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_slope",
+     "value": 0.648074069840786,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_intercept",
+     "value": 1.2124355652982142,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.lambda_estimates.residual",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "star-ols-1-True",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": 1,
+      "unit_lengths": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.4,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.1,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_slope",
+     "value": 0.648074069840786,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_intercept",
+     "value": 1.2124355652982142,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.lambda_estimates.residual",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "star-ols-ml-True",
+   "steps": [
+    {
+     "id": "t",
+     "op": "read_newick",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/phylogenetics/star.nwk",
+       "sha256": "2b55bb949cdae348b432ac4558954b1876b0213049f34c7da62adb652eaa5293"
+      }
+     }
+    },
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "y": [
+        0,
+        2,
+        1,
+        5
+       ]
+      },
+      "samples": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "id": "z",
+     "op": "pgls",
+     "args": {
+      "tree": "@t",
+      "traits": "@m",
+      "lambda_": "ml",
+      "unit_lengths": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "z.slope",
+     "value": 1.4,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.intercept",
+     "value": -0.1,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_slope",
+     "value": 0.648074069840786,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.se_intercept",
+     "value": 1.2124355652982142,
+     "rtol": 1e-12,
+     "atol": 1e-13,
+     "reason": "closed-form arithmetic in double precision"
+    },
+    {
+     "path": "z.lambda_estimates.residual",
+     "value": null,
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

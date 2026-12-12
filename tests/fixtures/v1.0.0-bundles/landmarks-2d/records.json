@@ -1,0 +1,58 @@
+[
+ {
+  "id": "c381e45266bc14f4b0e41a09e7ba390b2dbe029b1e4cc828c7b660e8a86e63f4",
+  "operation": "landmarks",
+  "package": "palaeokit 1.0.0",
+  "maturity": "cross-checked",
+  "args": {
+   "x": {
+    "$input": "8b8583d185d3899e279f45e6503b7425c3ec6387d088f33f6006bc2d89d8782c"
+   },
+   "specimens": [
+    "sp1",
+    "sp2",
+    "sp3",
+    "sp4"
+   ],
+   "landmark_names": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "metadata": null
+  },
+  "conventions": [],
+  "inputs": {
+   "x": "8b8583d185d3899e279f45e6503b7425c3ec6387d088f33f6006bc2d89d8782c"
+  },
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "0c54120a233ad5d472f7940a2f35320fe9ad6d071d05946ac073bb31d55ef039",
+  "operation": "procrustes",
+  "package": "palaeokit 1.0.0",
+  "maturity": "cross-checked",
+  "args": {
+   "x": {
+    "$parent": "c381e45266bc14f4b0e41a09e7ba390b2dbe029b1e4cc828c7b660e8a86e63f4"
+   },
+   "reflection": false,
+   "tolerance": 1e-10,
+   "max_iterations": 1000
+  },
+  "conventions": [
+   "partial generalised Procrustes superimposition: centre, scale each specimen to unit centroid size, rotate to the consensus, re-estimate the consensus as the mean rescaled to unit size, iterate until the consensus changes by less than `tolerance` (an iterative fit as the PAST manual describes, after Rohlf & Slice 1990)",
+   "reflection=False allows proper rotations only (as R shapes::procGPA); PAST allows mirroring as an option",
+   "procrustes_distance = ||Z_i - M|| between unit-size aligned specimen and unit-size consensus (partial Procrustes distance); rho = 2 asin(distance/2) is the Riemannian shape distance",
+   "tangent coordinates X(I - m m') projected at the consensus m (PAST manual); PCA of the centred tangent coordinates with N - 1 divisor, eigenvector signs fixed so the largest loading is positive",
+   "overall orientation follows the first specimen; compare aligned sets by distances or Gram matrices"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "c381e45266bc14f4b0e41a09e7ba390b2dbe029b1e4cc828c7b660e8a86e63f4"
+  }
+ }
+]

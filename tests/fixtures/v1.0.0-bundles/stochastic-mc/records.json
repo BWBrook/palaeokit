@@ -1,0 +1,130 @@
+[
+ {
+  "id": "cfb35f35f936889340b4849abd4ba457fe6119bf1e64997c8786a6c74dd9212c",
+  "operation": "counts",
+  "package": "palaeokit 1.0.0",
+  "maturity": "cross-checked",
+  "args": {
+   "x": {
+    "$input": "3bb865e3caa3159f8102bf41673f3d80a6e520969e6f435d4dd64eddbf9e21dc"
+   },
+   "samples": null,
+   "taxa": null,
+   "positions": null,
+   "metadata": {
+    "$input": "b9260e7b62bd4083e06287924d820ac5308e6494e2666e1c7788e000763857d9"
+   },
+   "orientation": "samples_by_taxa",
+   "id_column": null,
+   "metadata_columns": []
+  },
+  "conventions": [],
+  "inputs": {
+   "x": "3bb865e3caa3159f8102bf41673f3d80a6e520969e6f435d4dd64eddbf9e21dc",
+   "metadata": "b9260e7b62bd4083e06287924d820ac5308e6494e2666e1c7788e000763857d9"
+  },
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "eb93b36becdb692f088973af102d4255868b318258906b343a6bbc83f6a4b044",
+  "operation": "sqs",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "cfb35f35f936889340b4849abd4ba457fe6119bf1e64997c8786a6c74dd9212c"
+   },
+   "quorum": 0.7,
+   "approximation": "under",
+   "trials": 100,
+   "seed": 123
+  },
+  "conventions": [
+   "individual-based SQS of each sample (Alroy 2010), as divDyn::subtrialSQS with one bin, singleton = 'occ', fcorr = 'good', excludeDominant = FALSE, largestColl = FALSE",
+   "share of taxon i = (x_i/N) * u with Good's u = 1 - f1/N (f1 = singleton taxa); no dominant-taxon exclusion",
+   "specimens drawn in random order without replacement; a taxon's share is added when it is first drawn",
+   "approximation='under': richness = number of taxa whose cumulative share is <= quorum (at least 1); 'over': one more, the taxon that crosses the quorum",
+   "a sample with u <= quorum cannot reach the quorum and is reported as NaN with a warning",
+   "comparisons are exact: integer specimen sums against quorum * N^2 / (N - f1), with the quorum read as its decimal value, so a cumulative share equal to the quorum counts as within it (divDyn compares floating-point sums, which can resolve such ties either way)",
+   "Monte Carlo over `trials` random orders; the order of first appearance is drawn exactly by sorting Exp(1)/x_i keys (equivalent to shuffling specimens); every quorum uses the same draws"
+  ],
+  "inputs": {},
+  "rng": {
+   "seed": 123,
+   "seed_drawn": false,
+   "bit_generator": "PCG64",
+   "numpy": "2.5.4"
+  },
+  "parents": {
+   "x": "cfb35f35f936889340b4849abd4ba457fe6119bf1e64997c8786a6c74dd9212c"
+  }
+ },
+ {
+  "id": "4864d25a1354def91b710a771472c00f2cb3cb890cc5a761e7c8159a8df0a05a",
+  "operation": "distance",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "cfb35f35f936889340b4849abd4ba457fe6119bf1e64997c8786a6c74dd9212c"
+   },
+   "method": "bray_curtis",
+   "categorical": []
+  },
+  "conventions": [
+   "bray_curtis: sum|a-b| / sum(a+b) on the values as given (no implicit standardisation)",
+   "jaccard: binary, 1 - shared/union of taxa present; ruzicka is the quantitative form 1 - sum(min)/sum(max)",
+   "sorensen: binary Dice, 1 - 2*shared/(n_a + n_b)",
+   "kulczynski: 1 - (sum(min)/sum(a) + sum(min)/sum(b))/2",
+   "chord: Euclidean distance between unit-length samples (0..sqrt 2)",
+   "hellinger: Euclidean distance between square-rooted proportions (0..sqrt 2); squared_chord is its square (0..2)",
+   "chi_square: Euclidean distance after x_ij*sqrt(N)/(row_i*sqrt(col_j)), taxa with zero total dropped",
+   "canberra: mean over taxa present in either sample of |a-b|/(|a|+|b|) (vegan form, 0..1)",
+   "gower: mean over variables of |a-b|/range, categorical mismatches counting 1; missing cells skipped pairwise",
+   "morisita_horn: 1 - 2*sum(ab) / ((sum(a^2)/Na^2 + sum(b^2)/Nb^2) * Na*Nb)",
+   "raup_crick: analytic hypergeometric form, 1 - P(shared < observed) given both richnesses and the pool of taxa observed in at least one sample",
+   "distances are dissimilarities d; PAST reports similarities s = 1 - d for bounded indices"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "cfb35f35f936889340b4849abd4ba457fe6119bf1e64997c8786a6c74dd9212c"
+  }
+ },
+ {
+  "id": "1774805d0fdb8f099e3aec2d4637fe62b6cb1c63f7cacfe2fece9f1b24634bd4",
+  "operation": "permanova",
+  "package": "palaeokit 1.0.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "4864d25a1354def91b710a771472c00f2cb3cb890cc5a761e7c8159a8df0a05a"
+   },
+   "groups": "g",
+   "strata": null,
+   "permutations": 99,
+   "exchangeable": false,
+   "seed": 456
+  },
+  "conventions": [
+   "squared distances q: SS_total = sum_{i<j} q / n; SS_within = sum_groups sum_{i<j in group} q / n_g; SS_between = SS_total - SS_within (exactly rounded sums)",
+   "pseudo-F = (SS_between/(G-1)) / (SS_within/(n-G)); R^2 = SS_between/SS_total; signed values kept for semimetrics",
+   "exact enumeration of the M distinct group allocations (observed once, p = b/M) when M - 1 <= permutations and M <= 10,000; otherwise p = (b+1)/(B+1) from B seeded uniform permutations (PCG64)",
+   "ties count as exceedances when F_perm >= F_obs - sqrt(machine epsilon) (vegan adonis2's tolerance)",
+   "a permuted allocation with zero residual and positive between-group variation is F = +inf and counts as extreme",
+   "strata: samples are permuted only within blocks; the statistic is unchanged",
+   "dispersion: vegan betadisper centroid convention (bias.adjust=FALSE, sqrt.dist=FALSE, add=FALSE) over the full double-centred eigensystem, axes with |lambda| > max(sqrt(eps), sqrt(eps)*lambda_1); negative squared distances are truncated to zero"
+  ],
+  "inputs": {},
+  "rng": {
+   "seed": 456,
+   "seed_drawn": false,
+   "bit_generator": "PCG64",
+   "numpy": "2.5.4"
+  },
+  "parents": {
+   "x": "4864d25a1354def91b710a771472c00f2cb3cb890cc5a761e7c8159a8df0a05a"
+  }
+ }
+]

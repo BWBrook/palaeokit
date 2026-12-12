@@ -97,8 +97,9 @@ def _statistic(total, within, between, n, number_groups, *, observed):
            summary="One-way PERMANOVA: permutation pseudo-F test of group differences on a dissimilarity matrix",
            keywords=("permanova", "adonis", "npmanova", "anderson", "groups", "compare groups", "assemblage",
                      "community", "dissimilarity", "permutation", "pseudo-F", "strata", "blocks", "dispersion"),
-           conventions=CONVENTIONS, plot="multivariate:null_distribution")
-def permanova(x, groups, *, strata=None, permutations: int = 9999, exchangeable: bool = False, seed: int | None = None):
+           conventions=CONVENTIONS, variants=("pairwise",), plot="multivariate:null_distribution")
+def permanova(x, groups, *, strata=None, permutations: int = 9999, exchangeable: bool = False, pairwise: bool = False,
+              seed: int | None = None):
     """One-way permutational multivariate analysis of variance (Anderson 2001) on a `Distance`.
 
     `groups` is one label per sample, or the name of a metadata column carried by the `Distance`.
@@ -126,6 +127,8 @@ def permanova(x, groups, *, strata=None, permutations: int = 9999, exchangeable:
     (62.9568, True, 0.1)
     """
     table = as_container(x, (Distance,), "permanova", "Compute one with distance(x, method)")
+    if not isinstance(pairwise, bool):
+        raise PalaeoError("invalid_option", "pairwise must be True or False")
     requested = check_permutations(permutations)
     n = len(table.samples)
     square_guard(n, 3, "PERMANOVA squared distances")
@@ -165,7 +168,12 @@ def permanova(x, groups, *, strata=None, permutations: int = 9999, exchangeable:
                    "indices": indices, "statistics": permuted, "statuses": statuses,
                    "infinite_count": statuses.count("positive_infinity"),
                    "index_semantics": "distance_matrix_reordering_fixed_groups"}
+    comparisons = None
+    if pairwise:
+        from ._mvtests import _distance_posthoc
+        comparisons = _distance_posthoc("permanova", table, labels, order, strata_labels, requested, exchangeable, seed)
     return Result("permanova", {
+        "pairwise": comparisons,
         "statistic": statistic, "pseudo_f": statistic, "r_squared": between / total, "p_value": p_value,
         "exact": mode == "exact", "permutations": len(indices), "n": n,
         "ss_total": total, "ss_within": within, "ss_between": between,

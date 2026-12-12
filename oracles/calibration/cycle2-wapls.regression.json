@@ -1,0 +1,121 @@
+{
+ "operation": "wapls",
+ "class": "regression",
+ "cases": [
+  {
+   "id": "bootstrap-saturated-2-of-3",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        5,
+        2,
+        1
+       ],
+       [
+        1,
+        6,
+        2
+       ],
+       [
+        2,
+        1,
+        7
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       1,
+       4,
+       9
+      ],
+      "components": 2,
+      "validation": "bootstrap",
+      "n_boot": 24,
+      "seed": 104
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.training.fitted",
+     "value": [
+      1,
+      4,
+      9
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.training.predicted_cv",
+     "value": [
+      null,
+      null,
+      null
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.component_performance.n_predicted",
+     "value": [
+      3,
+      0
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.component_performance.n_withheld",
+     "value": [
+      0,
+      3
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.rmsep",
+     "value": null,
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.component_performance.rmsep",
+     "value": [
+      4.885542416087327,
+      null
+     ],
+     "rtol": 1e-11,
+     "atol": 1e-13,
+     "reason": "double-precision evaluation of the independent analytical reference"
+    },
+    {
+     "path": "r.training.n_out_of_bag",
+     "value": [
+      7,
+      7,
+      6
+     ],
+     "compare": "exact"
+    }
+   ]
+  }
+ ],
+ "source": {
+  "kind": "numerical regression on a fixed PCG64 draw stream",
+  "generator": "scripts/reference_cycle2_numerical.py",
+  "note": "The three non-collinear training profiles span two independent centred dimensions and interpolate the gradient. Every fold withholding a site has at most two distinct profiles and hence at most one centred component. The eligible first-component refits reduce exactly to WA with inverse deshrinking. The second component has no held-out bootstrap prediction."
+ }
+}

@@ -58,16 +58,26 @@ def rose(result, ax=None, bins=None, equal_area=False, orientation="mathematical
 
 def procrustes_plot(result, ax=None, labels=True):
     """Procrustes-aligned landmarks of every specimen (small points) with the consensus configuration."""
-    fig, ax = axes(ax, figsize=(5.0, 4.6))
     aligned = np.asarray(result.aligned)
     consensus = np.asarray(result.consensus)
+    spatial = aligned.shape[2] == 3
+    if ax is not None and spatial != (getattr(ax, "name", None) == "3d"):
+        raise PalaeoError("invalid_option", "The supplied axes must have the dimension of the landmark configurations")
+    fig, ax = axes(ax, figsize=(5.0, 4.6), projection="3d" if spatial else None)
     for j in range(aligned.shape[1]):
-        ax.scatter(aligned[:, j, 0], aligned[:, j, 1], s=10, color=PALETTE[j % len(PALETTE)], alpha=0.45, linewidths=0)
-    ax.scatter(consensus[:, 0], consensus[:, 1], s=46, color="black", marker="+", linewidths=1.5, label="consensus")
+        ax.scatter(*aligned[:, j].T, s=10, color=PALETTE[j % len(PALETTE)], alpha=0.45, linewidths=0)
+    ax.scatter(*consensus.T, s=46, color="black", marker="+", linewidths=1.5, label="consensus")
     if labels:
-        for name, (x, y) in zip(result.landmarks, consensus):
-            ax.annotate(str(name), (x, y), xytext=(4, 4), textcoords="offset points", fontsize=7)
-    ax.set_aspect("equal", adjustable="datalim")
+        for name, point in zip(result.landmarks, consensus):
+            if spatial:
+                ax.text(*point, str(name), fontsize=7)
+            else:
+                ax.annotate(str(name), point, xytext=(4, 4), textcoords="offset points", fontsize=7)
+    if spatial:
+        ax.set_zlabel("z")
+        ax.set_aspect("equal")
+    else:
+        ax.set_aspect("equal", adjustable="datalim")
     ax.legend(frameon=False, fontsize=8, loc="best")
     tidy(ax, "x (unit centroid size)", "y", f"Procrustes superimposition: {len(result.specimens)} specimens")
     return fig, ax
@@ -118,3 +128,150 @@ def point_pattern(result, ax=None):
     right.legend(frameon=False, fontsize=8, loc="best")
     tidy(right, "r", "L(r) - r", "Ripley's L")
     return fig, (left, right)
+
+
+def shape_container(result, ax=None):
+    """Plot configurations or closed outlines in their input coordinate system."""
+    spatial = getattr(result, "dimensions", 2) == 3
+    fig, ax = axes(ax, projection="3d" if spatial else None)
+    if spatial and ax.name != "3d":
+        raise PalaeoError("invalid_option", "Three-dimensional landmarks need 3-D axes")
+    for i, (name, coords) in enumerate(zip(result.specimens, result.coordinates)):
+        color = PALETTE[i % len(PALETTE)]
+        if result.kind == "outlines":
+            ax.plot(*np.vstack((coords, coords[:1])).T, color=color, label=name)
+        else:
+            ax.scatter(*coords.T, color=color, s=16, label=name)
+    ax.set_aspect("equal")
+    if spatial:
+        ax.set_zlabel("z")
+    if len(result.specimens) <= 8:
+        ax.legend(frameon=False, fontsize=8)
+    tidy(ax, "x", "y")
+    return fig, ax
+
+
+def adjusted_measurements(result, ax=None):
+    fig, ax = axes(ax)
+    ax.boxplot(result.values)
+    ax.set_xticks(np.arange(1, len(result.columns) + 1), result.columns)
+    tidy(ax, "Variable", "Adjusted measurement", result.attrs["transform"])
+    return fig, ax
+
+
+def allometry_plot(result, ax=None):
+    fig, ax = axes(ax)
+    tbl = result.coefficients
+    indices = np.arange(len(tbl))
+    ax.axhline(1, color="0.6", linewidth=1)
+    if "low" in tbl:
+        ax.vlines(indices, tbl["low"], tbl["high"], color=PALETTE[0])
+    ax.scatter(indices, tbl["coefficient"], color=PALETTE[0], zorder=3)
+    ax.set_xticks(indices, tbl.index)
+    tidy(ax, "Measurement", "Allometric coefficient")
+    return fig, ax
+
+
+def tps_grid(result, ax=None):
+    fig, ax = axes(ax)
+    grid = result.warped_grid
+    for rows in (grid, grid.swapaxes(0, 1)):
+        for line in rows:
+            ax.plot(*line.T, color="0.65", linewidth=0.75)
+    ax.quiver(*result.source.T, *(result.target - result.source).T, angles="xy",
+              scale_units="xy", scale=1, color=PALETTE[0], width=0.004)
+    ax.scatter(*result.target.T, color=PALETTE[1], s=16, zorder=3)
+    ax.set_aspect("equal")
+    tidy(ax, "x", "y", "Thin-plate spline")
+    return fig, ax
+
+
+def shape_regression_plot(result, ax=None):
+    fig, ax = axes(ax)
+    ax.scatter(result.covariate, result.cac, color=PALETTE[0])
+    tidy(ax, "Covariate", "Common allometric component")
+    return fig, ax
+
+
+def disparity_plot(result, ax=None, measure="sum_variance"):
+    fig, ax = axes(ax)
+    tbl = result.rarefied if result.rarefied is not None else result.table
+    if measure not in tbl.names:
+        raise PalaeoError("invalid_option", f"Choose a disparity measure from {tbl.names}")
+    x = np.arange(len(tbl))
+    ax.bar(x, tbl[measure], color=PALETTE[0], alpha=0.75)
+    if result.bootstrap_low is not None:
+        ax.vlines(x, result.bootstrap_low[measure], result.bootstrap_high[measure], color="black")
+    ax.set_xticks(x, tbl.index)
+    tidy(ax, "Group", measure.replace("_", " "))
+    return fig, ax
+
+
+def group_rose(result, ax=None):
+    fig, ax = axes(ax, projection="polar")
+    if ax.name != "polar":
+        raise PalaeoError("not_polar_axes", "Grouped rose diagrams need polar axes")
+    labels = np.asarray(result.labels)
+    edges = np.linspace(0, 2 * np.pi, 13)
+    for i, name in enumerate(result.groups):
+        angles = result.theta[labels == name] / (2 if result.axial else 1)
+        if result.axial:
+            angles = np.r_[angles, angles + np.pi]
+        counts, _ = np.histogram(angles, edges)
+        ax.stairs(counts / len(angles), edges, color=PALETTE[i % len(PALETTE)], label=name)
+    ax.legend(frameon=False, fontsize=8)
+    return fig, ax
+
+
+def angle_scatter(result, ax=None):
+    fig, ax = axes(ax)
+    period = (180 if result.unit == "degrees" else np.pi) * (1 if result.axial else 2)
+    ax.scatter(result.x % period, result.y % period, color=PALETTE[0])
+    ax.set(xlim=(0, period), ylim=(0, period), aspect="equal")
+    tidy(ax, f"x ({result.unit})", f"y ({result.unit})")
+    return fig, ax
+
+
+def stereonet(result, ax=None):
+    fig, ax = axes(ax)
+    dens = result.density
+    if np.ptp(dens["z"]) > 0:
+        ax.tricontourf(dens["east"], dens["north"], dens["z"], levels=12, cmap="Blues")
+    ax.scatter(result.coordinates["east"], result.coordinates["north"], color=PALETTE[1], s=16)
+    a = np.linspace(0, 2*np.pi, 200)
+    ax.plot(np.cos(a), np.sin(a), linewidth=1, color="0.3")
+    ax.set_aspect("equal")
+    tidy(ax, "East", "North", f"{result.projection.capitalize()} lower hemisphere")
+    return fig, ax
+
+
+def quadrat_plot(result, ax=None):
+    fig, ax = axes(ax)
+    ax.bar(np.arange(1, result.n + 1), result.counts, color=PALETTE[0])
+    ax.axhline(result.total / result.n, color="0.4", linewidth=1)
+    tidy(ax, "Quadrat", "Count")
+    return fig, ax
+
+
+def correlogram(result, ax=None):
+    fig, ax = axes(ax)
+    tbl = result.table
+    x = (tbl["lower_distance"] + tbl["upper_distance"]) / 2
+    ax.fill_between(x, tbl["lower"], tbl["upper"], color="0.86")
+    ax.plot(x, tbl["moran_i"], marker="o", color=PALETTE[0])
+    ax.axhline(result.expectation, linewidth=1, color="0.45")
+    tidy(ax, "Distance", "Moran's I")
+    return fig, ax
+
+
+def cla_plot(result, ax=None):
+    fig, ax = axes(ax)
+    tbl = result.table
+    x = (tbl["lower_distance"] + tbl["upper_distance"]) / 2
+    if "low" in tbl:
+        ax.fill_between(x, tbl["low"], tbl["high"], color="0.86")
+        ax.plot(x, tbl["expected"], color=PALETTE[1], label="CSR")
+        ax.legend(frameon=False)
+    ax.plot(x, tbl["count"], marker="o", color=PALETTE[0])
+    tidy(ax, "Pair distance", "Number of pairs")
+    return fig, ax

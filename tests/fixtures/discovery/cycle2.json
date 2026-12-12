@@ -1,0 +1,266 @@
+{
+  "alr": [
+    "additive log ratio",
+    "composition reference denominator"
+  ],
+  "ancova": [
+    "analysis of covariance",
+    "homogeneity of slopes"
+  ],
+  "anova_rm": [
+    "repeated measures anova",
+    "Greenhouse Geisser correction"
+  ],
+  "anova_two_way": [
+    "two way random effects",
+    "unbalanced factorial interaction"
+  ],
+  "ar1_regression": [
+    "Prais Winsten regression",
+    "autocorrelated regression"
+  ],
+  "bookstein": [
+    "Bookstein baseline registration",
+    "orient landmarks to baseline"
+  ],
+  "box_cox": [
+    "Box Cox power transformation",
+    "estimate lambda for normality"
+  ],
+  "box_m": [
+    "Box M covariance homogeneity",
+    "equal covariance matrices"
+  ],
+  "circular_correlation": [
+    "correlation between two angles",
+    "Jammalamadaka Sengupta association"
+  ],
+  "cla": [
+    "correlation length analysis",
+    "spatial pair distance histogram"
+  ],
+  "contingency": [
+    "Fisher exact contingency table",
+    "adjusted residuals in count tables"
+  ],
+  "correlation": [
+    "partial correlation coefficient",
+    "Lovell proportionality"
+  ],
+  "dca": [
+    "detrended correspondence",
+    "gradient length species turnover"
+  ],
+  "detrend": [
+    "remove linear trend",
+    "detrend measurements"
+  ],
+  "disparity": [
+    "morphological disparity rarefaction",
+    "morphospace variance and range"
+  ],
+  "distribution_test": [
+    "Brunner Munzel two sample",
+    "two sample Kolmogorov Smirnov"
+  ],
+  "diversity_test": [
+    "Hutcheson Shannon test",
+    "Brower Simpson comparison"
+  ],
+  "fir_filter": [
+    "Parks McClellan filter",
+    "finite impulse response bandpass"
+  ],
+  "fourier_spectrum": [
+    "multitaper spectrum",
+    "Mann Lees spectrum"
+  ],
+  "friedman": [
+    "Friedman repeated ranks",
+    "Friedman pairwise Wilcoxon"
+  ],
+  "glm": [
+    "Poisson log link regression",
+    "binomial generalized linear model"
+  ],
+  "hotelling": [
+    "paired Hotelling T squared",
+    "multivariate mean difference"
+  ],
+  "ilr": [
+    "isometric log ratio",
+    "Helmert balances composition"
+  ],
+  "incidence_richness": [
+    "Chao2 richness incidence",
+    "quadrat jackknife richness"
+  ],
+  "interpolate_series": [
+    "interpolate regularly spaced series",
+    "sinc Hamming interpolation"
+  ],
+  "kmedoids": [
+    "partitioning around medoids",
+    "PAM silhouette"
+  ],
+  "linear_model": [
+    "multiple linear regression",
+    "polynomial regression"
+  ],
+  "log10": [
+    "base ten logarithm",
+    "log10 transform"
+  ],
+  "manova": [
+    "multivariate analysis of variance",
+    "Wilks lambda Pillai trace"
+  ],
+  "mardia_watson_wheeler": [
+    "Mardia Watson Wheeler",
+    "circular multisample rank test"
+  ],
+  "markov_chain": [
+    "embedded transition matrix",
+    "Markov chain sequences"
+  ],
+  "mixture": [
+    "fit mixture distributions",
+    "Poisson mixture components"
+  ],
+  "moran_correlogram": [
+    "Moran spatial autocorrelation",
+    "spatial correlogram distance classes"
+  ],
+  "multivariate_allometry": [
+    "Jolicoeur multivariate allometry",
+    "allometric coefficients principal component"
+  ],
+  "mv_normality": [
+    "Mardia multivariate normality",
+    "Doornik Hansen omnibus"
+  ],
+  "neighbor_joining": [
+    "neighbor joining tree",
+    "Saitou Nei distance tree"
+  ],
+  "network_stats": [
+    "graph diameter and radius",
+    "network clustering coefficient"
+  ],
+  "nonlinear_fit": [
+    "von Bertalanffy growth curve",
+    "nonlinear Gompertz regression"
+  ],
+  "normality_test": [
+    "Shapiro Wilk normality",
+    "Lilliefors test"
+  ],
+  "one_sample_test": [
+    "Crawford Howell single case",
+    "one sample binomial proportion"
+  ],
+  "outlier_test": [
+    "Rosner generalized ESD",
+    "Dixon Grubbs outlier"
+  ],
+  "paired_test": [
+    "paired sign test",
+    "paired Wilcoxon Monte Carlo"
+  ],
+  "pgls": [
+    "related species regression",
+    "Pagel lambda regression"
+  ],
+  "phylo_rma": [
+    "phylogenetic reduced major axis",
+    "phylogenetic RMA allometry"
+  ],
+  "pic": [
+    "phylogenetically independent contrasts",
+    "Felsenstein contrasts"
+  ],
+  "quadrat_dispersion": [
+    "quadrat dispersion index",
+    "Smith Gill Morisita"
+  ],
+  "read_newick": [
+    "read a Newick tree",
+    "parse tree branch lengths"
+  ],
+  "read_tps": [
+    "read Rohlf landmarks",
+    "import TPS outlines"
+  ],
+  "redfit": [
+    "red noise spectrum",
+    "uneven red noise WOSA"
+  ],
+  "remove_size": [
+    "Burnaby size correction",
+    "Elliott size adjustment"
+  ],
+  "replace_zeros": [
+    "multiplicative zero replacement",
+    "Martin Fernandez compositional zeros"
+  ],
+  "runs_test": [
+    "up down runs test",
+    "randomness of successive runs"
+  ],
+  "sad_fit": [
+    "species abundance distribution",
+    "Preston lognormal abundance"
+  ],
+  "shape_regression": [
+    "common allometric component",
+    "landmark shape regression"
+  ],
+  "she": [
+    "SHE analysis",
+    "cumulative richness entropy evenness"
+  ],
+  "smooth_series": [
+    "Savitzky Golay smoothing",
+    "nonlocal means smoother"
+  ],
+  "smoothing_spline": [
+    "weighted cubic smoothing spline",
+    "spline cross validation"
+  ],
+  "spherical_summary": [
+    "Bingham spherical uniformity",
+    "Schmidt Wulff projection"
+  ],
+  "summary_stats": [
+    "descriptive summary statistics",
+    "bootstrap descriptive confidence intervals"
+  ],
+  "survival": [
+    "kaplan meier log rank",
+    "Tarone Ware survival"
+  ],
+  "taxonomic_distinctness": [
+    "Clarke Warwick taxonomic diversity",
+    "taxonomic distinctness funnel"
+  ],
+  "time_frequency": [
+    "continuous wavelet transform",
+    "evolutive FFT"
+  ],
+  "tps": [
+    "thin plate spline",
+    "landmark bending energy"
+  ],
+  "two_way_anosim": [
+    "two way ANOSIM",
+    "unreplicated crossed rank dissimilarity"
+  ],
+  "two_way_permanova": [
+    "two way PERMANOVA",
+    "reduced model residual permutations"
+  ],
+  "variance_test": [
+    "Fligner Killeen coefficient variation",
+    "Brown Forsythe variance test"
+  ]
+}
