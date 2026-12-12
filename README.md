@@ -1,8 +1,8 @@
 # palaeokit
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24880731.svg)](https://doi.org/10.5281/zenodo.24880731)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25121136.svg)](https://doi.org/10.5281/zenodo.25121136)
 
-> **Status:** Cycle 2 (`v1.1.0` — Core Analytical Parity, 156 operations across 9 domains), built additively on `v1.0.0` ([`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732); project concept DOI [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731)) and developed in the open as a working scientific record. Code is MIT; text, figures and data are CC BY-SA 4.0. Nothing here is peer-reviewed.
+> **Status:** Cycle 2 (`v1.1.0` — Core Analytical Parity, 156 operations across 9 domains) — archived on Zenodo ([`10.5281/zenodo.25121136`](https://doi.org/10.5281/zenodo.25121136); concept DOI [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731)) and developed in the open as a working scientific record. Code is MIT; text, figures and data are CC BY-SA 4.0. Nothing here is peer-reviewed.
 
 Ecology and palaeontology statistics for Python, on data that knows what it is. **`palaeokit`** delivers broad, hardened PAST-class quantitative coverage (**156 operations across 9 domains** plus optional plotting and a root-confined MCP server) as plain Python functions over `numpy` and `scipy`, with **no R and no GUI**. It is designed for working scientists and for AI agents who would otherwise write fragile one-off scripts.
 
@@ -120,4 +120,4 @@ Code is MIT ([`LICENSE`](LICENSE)); text, figures and data are CC BY-SA 4.0 ([`L
 
 ## Citation
 
-Cite `palaeokit 1.1.0` via [`CITATION.cff`](CITATION.cff) and the Zenodo concept DOI [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731) (previous release `v1.0.0`: [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)).
+Cite `palaeokit 1.1.0` via [`CITATION.cff`](CITATION.cff) or Zenodo DOI [`10.5281/zenodo.25121136`](https://doi.org/10.5281/zenodo.25121136) (concept DOI for all versions: [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731); previous release `v1.0.0`: [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)).

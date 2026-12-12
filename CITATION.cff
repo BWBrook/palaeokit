@@ -8,8 +8,12 @@ authors:
     orcid: "https://orcid.org/0000-0002-2491-1517"
     affiliation: "University of Tasmania"
 version: "1.1.0"
-date-released: "2026-12-11"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25121136"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25121136"
+    description: "Version 1.1.0 Zenodo archive"
   - type: doi
     value: "10.5281/zenodo.24880731"
     description: "Concept DOI (all versions)"
