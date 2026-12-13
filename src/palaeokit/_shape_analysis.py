@@ -311,7 +311,8 @@ def shape_regression(x, covariate=None, *, align: bool = True, groups=None):
         raise PalaeoError("matrix_alignment", "Each specimen needs a covariate")
     levels = np.zeros(n, int) if groups is None else np.asarray(group_labels(groups, table, n))
     yc, xc = np.empty_like(y), np.empty_like(size)
-    for group in np.unique(levels):
+    unique_groups = np.unique(levels)
+    for group in unique_groups:
         keep = levels == group
         yc[keep], xc[keep] = y[keep] - y[keep].mean(axis=0), size[keep] - size[keep].mean()
     if xc @ xc <= 0:
@@ -324,7 +325,12 @@ def shape_regression(x, covariate=None, *, align: bool = True, groups=None):
     scores = yc @ direction
     w = yc - np.outer(scores, direction)
     _, singular, load = np.linalg.svd(w, full_matrices=False)
-    keep = singular > np.finfo(float).eps * max(w.shape) * np.linalg.norm(yc)
+    # Within-group centring removes len(unique_groups) row degrees of freedom and
+    # projecting out direction (in row(yc)) removes one more, bounding rank(w).
+    max_rank = max(0, min(n - len(unique_groups) - 1, w.shape[1] - 1))
+    keep = (np.arange(len(singular)) < max_rank) & (
+        singular > 100 * np.finfo(float).eps * max(w.shape) * np.linalg.norm(yc)
+    )
     load = load[keep]
     if len(load):
         load *= np.sign(load[np.arange(len(load)), np.argmax(np.abs(load), axis=1)])[:, None]
