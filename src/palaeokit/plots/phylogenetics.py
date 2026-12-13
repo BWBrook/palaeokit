@@ -3,9 +3,18 @@
 from ._base import PALETTE, axes, tidy
 
 
-def tree(result, ax=None):
-    """Draw cladogram depth when any edge lacks a measured length."""
+def tree(result, ax=None, *, tree_index=0):
+    """Draw a cladogram or a fitted tree with optional support at each node."""
     from matplotlib.collections import LineCollection
+    import json
+    from .._errors import PalaeoError
+    from .._result import Result
+    fit = result if isinstance(result, Result) else None
+    if fit is not None:
+        choices = fit.trees if "trees" in fit else (fit.tree,)
+        if type(tree_index) is not int or not 0 <= tree_index < len(choices):
+            raise PalaeoError("invalid_tree_index", "Choose a fitted tree by zero-based index")
+        result = choices[tree_index]
     fig, ax = axes(ax)
     n = len(result)
     children = [[] for _ in range(len(result.edges)+1)]
@@ -28,6 +37,17 @@ def tree(result, ax=None):
             lines.append([(depth[node], min(ys+[y[node]])), (depth[node], max(ys+[y[node]]))])
             lines.extend([[(depth[node], y[i]), (depth[i], y[i])] for i in group])
     ax.add_collection(LineCollection(lines, colors=PALETTE[0]))
+    if fit is not None:
+        value = next(k for k in ("decay", "percent", "frequency") if k in fit.clades.columns)
+        support = dict(zip(fit.clades.index, fit.clades[value]))
+        leaves = {i: [name] for i, name in enumerate(result.tip_labels)}
+        for node in reversed(range(n, len(children))):
+            leaves[node] = sorted(s for c in children[node] for s in leaves[c])
+            key = json.dumps(leaves[node], ensure_ascii=False, separators=(",", ":"))
+            if key in support:
+                label = f"{support[key]:.3g}" + ("%" if value == "percent" else "")
+                ax.annotate(label, (depth[node], y[node]), xytext=(3, 3),
+                            textcoords="offset points", fontsize=8, color=PALETTE[1])
     ax.autoscale()
     ax.set_yticks(range(n), [result.tip_labels[i] for i in tip_order])
     tidy(ax, "Edges from display origin" if missing else "Branch length from display origin")

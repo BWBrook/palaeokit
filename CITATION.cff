@@ -7,13 +7,8 @@ authors:
     given-names: Barry W.
     orcid: "https://orcid.org/0000-0002-2491-1517"
     affiliation: "University of Tasmania"
-version: "1.1.0"
-date-released: "2026-12-12"
-doi: "10.5281/zenodo.25121136"
+version: "1.2.0"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25121136"
-    description: "Version 1.1.0 Zenodo archive"
   - type: doi
     value: "10.5281/zenodo.24880731"
     description: "Concept DOI (all versions)"
@@ -31,7 +26,7 @@ keywords:
   - python
 abstract: >-
   Native Python (NumPy/SciPy) toolkit for quantitative ecology and palaeontology
-  covering 156 operations across 9 domains including data intake, diversity,
+  covering 199 operations across 9 domains including data intake, diversity,
   ordination, multivariate and univariate statistics, stratigraphy, morphometrics,
   calibration, and phylogenetics. It provides semantic containers, oracle-derived maturity tiers, automatic provenance,
   optional plotting, and a root-confined MCP server.

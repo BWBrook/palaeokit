@@ -1,0 +1,117 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_factors.py",
+  "derivation": "Two noiseless responses generated at known positive widths and amplitudes."
+ },
+ "cases": [
+  {
+   "id": "two-bells",
+   "operation": "species_packing",
+   "steps": [
+    {
+     "op": "species_packing",
+     "id": "out",
+     "args": {
+      "gradient": [
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "abundance": [
+       [
+        0.0010063878837075356,
+        0.05554498269121153
+       ],
+       [
+        0.033326989614726917,
+        0.2196846681170371
+       ],
+       [
+        0.4060058497098381,
+        0.6766764161830635
+       ],
+       [
+        1.8195919791379003,
+        1.6232623367917487
+       ],
+       [
+        3.0,
+        3.032653298563167
+       ],
+       [
+        1.8195919791379003,
+        4.412484512922977
+       ],
+       [
+        0.4060058497098381,
+        5.0
+       ],
+       [
+        0.033326989614726917,
+        4.412484512922977
+       ],
+       [
+        0.0010063878837075356,
+        3.032653298563167
+       ],
+       [
+        1.1179959516236013e-05,
+        1.6232623367917487
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.parameters.optimum",
+     "value": [
+      0,
+      2
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.parameters.tolerance",
+     "value": [
+      1,
+      2
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.parameters.amplitude",
+     "value": [
+      3,
+      5
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.parameters.r_squared",
+     "value": [
+      1,
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  }
+ ]
+}

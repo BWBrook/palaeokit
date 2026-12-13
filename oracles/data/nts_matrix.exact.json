@@ -1,0 +1,181 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_planar.py",
+  "derivation": "Manual interpretation of B, E and L labels, interleaving and lower triangle."
+ },
+ "cases": [
+  {
+   "id": "auto",
+   "operation": "read_nts",
+   "steps": [
+    {
+     "op": "read_nts",
+     "id": "out",
+     "args": {
+      "source": "1 2E 2L 0\nx y\n1 2 a\n3 4 b",
+      "kind": "auto"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.samples",
+     "compare": "exact",
+     "value": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "measurements",
+   "operation": "read_nts",
+   "steps": [
+    {
+     "op": "read_nts",
+     "id": "out",
+     "args": {
+      "source": "1 2B 2L 0\nx y\na 1 2\nb 3 4",
+      "kind": "measurements"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.samples",
+     "compare": "exact",
+     "value": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "distance",
+   "operation": "read_nts",
+   "steps": [
+    {
+     "op": "read_nts",
+     "id": "out",
+     "args": {
+      "source": "2 2L 2 0\na b\n0\n5 0",
+      "kind": "distance"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.samples",
+     "compare": "exact",
+     "value": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       5
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "landmarks",
+   "operation": "read_nts",
+   "steps": [
+    {
+     "op": "read_nts",
+     "id": "out",
+     "args": {
+      "source": "1 2L 6 0 Dim=2\na b\n0 0 1 0 0 1\n1 1 2 1 1 2",
+      "kind": "landmarks"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.samples",
+     "compare": "exact",
+     "value": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

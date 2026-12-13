@@ -1,0 +1,37 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_planar.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "tree",
+   "operation": "read_nts",
+   "steps": [
+    {
+     "op": "read_nts",
+     "id": "out",
+     "args": {
+      "source": "5 3 3 0\n1"
+     }
+    }
+   ],
+   "raises": "unsupported_nts"
+  },
+  {
+   "id": "second",
+   "operation": "read_nts",
+   "steps": [
+    {
+     "op": "read_nts",
+     "id": "out",
+     "args": {
+      "source": "1 1 1 0\n2\n1 1 1 0\n3"
+     }
+    }
+   ],
+   "raises": "invalid_nts"
+  }
+ ]
+}

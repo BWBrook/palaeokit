@@ -27,6 +27,15 @@ def test_geodesic_shape_regression_and_within_group_centring():
         covariate[keep] -= covariate[keep].mean()
     np.testing.assert_allclose(fit.cac, score, atol=1e-14)
     assert fit.r_squared == pytest.approx(np.corrcoef(score, covariate)[0, 1]**2)
+    # Within-group centring plus CAC projection bounds rank(W) <= min(n - g - 1, p - 1),
+    # so BLAS-dependent ~1e-16 nullspace singular values never leak as phantom RSC axes.
+    rng = np.random.default_rng(123)
+    lm3d = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1]], float) + rng.normal(0, 0.05, (6, 5, 3))
+    fit3d = pk.shape_regression(lm3d, np.arange(6, dtype=float))
+    assert len(fit3d.rsc_eigenvalues) == 4 and fit3d.rsc_loadings.shape == (4, 15)
+    assert np.all(fit3d.rsc_eigenvalues > 1e-12)
+    fit3d_g = pk.shape_regression(lm3d, np.arange(6, dtype=float), groups=["a", "a", "a", "b", "b", "b"])
+    assert len(fit3d_g.rsc_eigenvalues) == 3 and fit3d_g.rsc_loadings.shape == (3, 15)
 
 
 def test_torus_roundoff_and_sample_fitted_bounds():

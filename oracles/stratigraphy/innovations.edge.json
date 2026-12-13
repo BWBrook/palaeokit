@@ -1,0 +1,121 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_innovations.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "negative-order",
+   "operation": "arma",
+   "steps": [
+    {
+     "op": "arma",
+     "id": "out",
+     "args": {
+      "x": [
+       -0.5,
+       0.5,
+       0.25,
+       2,
+       2.5,
+       2
+      ],
+      "p": -1
+     }
+    }
+   ],
+   "raises": "invalid_order"
+  },
+  {
+   "id": "pre-event",
+   "operation": "arma_intervention",
+   "steps": [
+    {
+     "op": "arma_intervention",
+     "id": "out",
+     "args": {
+      "x": [
+       -0.5,
+       0.5,
+       0.25,
+       2,
+       2.5,
+       2
+      ],
+      "onset": 1,
+      "kind": "pulse"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "end",
+   "operation": "arma_intervention",
+   "steps": [
+    {
+     "op": "arma_intervention",
+     "id": "out",
+     "args": {
+      "x": [
+       -0.5,
+       0.5,
+       0.25,
+       2,
+       2.5,
+       2
+      ],
+      "onset": 6,
+      "kind": "step"
+     }
+    }
+   ],
+   "raises": "invalid_onset"
+  },
+  {
+   "id": "variance",
+   "operation": "changepoints",
+   "steps": [
+    {
+     "op": "changepoints",
+     "id": "out",
+     "args": {
+      "x": [
+       -0.5,
+       0.5,
+       0.25,
+       2,
+       2.5,
+       2
+      ],
+      "noise_scale": 0
+     }
+    }
+   ],
+   "raises": "invalid_prior"
+  },
+  {
+   "id": "length",
+   "operation": "changepoints",
+   "steps": [
+    {
+     "op": "changepoints",
+     "id": "out",
+     "args": {
+      "x": [
+       -0.5,
+       0.5,
+       0.25,
+       2,
+       2.5,
+       2
+      ],
+      "min_length": 5
+     }
+    }
+   ],
+   "raises": "invalid_length"
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "operation": "unitary_associations",
+ "class": "published",
+ "source": {
+  "monnet": "Monnet (2016) Lille HDR Fig 2C,D,G https://pepite-depot.univ-lille.fr/LIBRE/HDR/2016/HDR2016LIL104_Version_partielle.pdf#page=62. Constructed four-section illustration of the printed relationships, not a transcription of bed thicknesses. Panel C clique sets, D vote 4:2, G merger and five zones.",
+  "past": "Hammer et al., Case 14 https://palaeo-electronica.org/2001_1/past/pastprog/study14tips.html and Hammer PAST 5.4 manual p.285, memberships."
+ },
+ "cases": [
+  {
+   "id": "monnet-fig2-relations",
+   "evidence": "shared-definition",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      "taxa": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "section_ids": [
+       "1",
+       "1",
+       "1",
+       "2",
+       "2",
+       "2",
+       "2",
+       "3",
+       "3",
+       "3",
+       "4",
+       "4",
+       "4"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "unitary_associations",
+     "args": {
+      "x": "@s"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.cliques",
+     "value": [
+      [
+       "1",
+       "3"
+      ],
+      [
+       "1",
+       "6"
+      ],
+      [
+       "2",
+       "5"
+      ],
+      [
+       "3",
+       "5",
+       "7"
+      ],
+      [
+       "4",
+       "7"
+      ],
+      [
+       "8"
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "out.contradictions",
+     "value": [
+      [
+       0,
+       2,
+       4,
+       2
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "out.n_uas",
+     "value": 5,
+     "compare": "exact"
+    },
+    {
+     "path": "out.uas.1",
+     "value": [
+      "1",
+      "3",
+      "8"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "case14-before-and-after",
+   "evidence": "shared-definition",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "s",
+     "args": {
+      "source": {
+       "$file": "benchmarks/past/legacy-data/alveolinid.dat",
+       "sha256": "266c4c6ad29e6f705b6519ff5265bfd887ca85f2a745dca3cd1645e0fb46a910"
+      },
+      "direction": "top_down"
+     }
+    },
+    {
+     "op": "unitary_associations",
+     "id": "a",
+     "args": {
+      "x": "@s"
+     }
+    },
+    {
+     "op": "exclude_horizons",
+     "id": "b",
+     "args": {
+      "x": "@s",
+      "horizons": [
+       "_0_1-4"
+      ],
+      "reason": "sensitivity to reworking"
+     }
+    },
+    {
+     "op": "unitary_associations",
+     "args": {
+      "x": "@b"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "a.uas",
+     "value": [
+      [
+       "aramea",
+       "avellana"
+      ],
+      [
+       "avellana",
+       "pasticillata",
+       "solida"
+      ],
+      [
+       "decipiens",
+       "laxa",
+       "pasticillata",
+       "pisiformis",
+       "solida",
+       "subpyreneica"
+      ],
+      [
+       "decipiens",
+       "dedolia",
+       "globosa",
+       "montanarii",
+       "moussoulensis",
+       "pasticillata",
+       "pisiformis",
+       "solida",
+       "subpyreneica"
+      ],
+      [
+       "decipiens",
+       "dedolia",
+       "globosa",
+       "leupoldi",
+       "montanarii",
+       "moussoulensis",
+       "pisiformis",
+       "solida",
+       "subpyreneica"
+      ],
+      [
+       "aragonensis",
+       "decipiens",
+       "globosa",
+       "leupoldi",
+       "montanarii",
+       "pisiformis",
+       "subpyreneica"
+      ],
+      [
+       "aragonensis",
+       "decipiens",
+       "globosa",
+       "guidonis",
+       "leupoldi",
+       "montanarii"
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "a.identified.1",
+     "value": 1,
+     "compare": "exact"
+    },
+    {
+     "path": "a.identified.5",
+     "value": 1,
+     "compare": "exact"
+    },
+    {
+     "path": "a.n_contradictions",
+     "value": 22,
+     "compare": "exact"
+    },
+    {
+     "path": "out.n_contradictions",
+     "value": 15,
+     "compare": "exact"
+    },
+    {
+     "path": "out.cycles",
+     "value": [],
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

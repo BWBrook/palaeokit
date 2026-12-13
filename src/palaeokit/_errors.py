@@ -52,11 +52,22 @@ def option(value, allowed, name):
     return value
 
 
-LIMITS = {"matrix_bytes": 1024**3, "permutations": 10_000_000}
+LIMITS = {"matrix_bytes": 1024**3, "permutations": 10_000_000,
+          "exhaustive_taxa": 10, "search_nodes": 5_000_000, "retained_trees": 10_000,
+          "cliques": 10_000, "mcmc_steps": 5_000_000, "annealing_trials": 2_000_000,
+          "work_units": 500_000_000}
+
+
+def guard_work(requested, key, what):
+    """Check an integer cost before allocation or as enumeration advances."""
+    if requested > LIMITS[key]:
+        raise PalaeoError("resource_limit", f"{what} exceeds the {key} budget",
+                          hint=f"Reduce the problem size or deliberately raise pk.limits({key}=...).",
+                          limit=LIMITS[key], requested=int(requested), budget=key)
 
 
 def limits(**changes):
-    """Return the resource limits, after applying any changes (matrix_bytes, permutations)."""
+    """Return the resource limits, after applying any changes (memory, permutations and specialist work)."""
     for key, value in changes.items():
         if key not in LIMITS or not isinstance(value, int) or isinstance(value, bool) or value < 1:
             raise PalaeoError("invalid_option", f"Unknown or invalid limit {key}={value!r}; limits are {sorted(LIMITS)}")

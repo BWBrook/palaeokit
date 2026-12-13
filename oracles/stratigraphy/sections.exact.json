@@ -1,0 +1,1163 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_sections.py",
+  "derivation": "Enumerate all subsets satisfying every edge. Compare maximal members and ordered pair beds. Paired first and last heights read by inspection including ties, missing endpoints and zero."
+ },
+ "cases": [
+  {
+   "id": "bottom_up",
+   "operation": "sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "section_ids": [
+       "x",
+       "x",
+       "x"
+      ],
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.levels",
+     "compare": "exact",
+     "value": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "path": "s.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "events-bottom_up",
+   "operation": "sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "e",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        1,
+        2
+       ]
+      ],
+      "section_ids": [
+       "x"
+      ],
+      "layout": "events",
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "e.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forward-bottom_up",
+   "operation": "convert_sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "section_ids": [
+       "x",
+       "x",
+       "x"
+      ],
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "convert_sections",
+     "id": "out",
+     "args": {
+      "x": "@s"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reverse-bottom_up",
+   "operation": "convert_sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "e",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        1,
+        2
+       ]
+      ],
+      "section_ids": [
+       "x"
+      ],
+      "layout": "events",
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "convert_sections",
+     "id": "out",
+     "args": {
+      "x": "@e"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exclude-bottom_up",
+   "operation": "exclude_horizons",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "section_ids": [
+       "x",
+       "x",
+       "x"
+      ],
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "exclude_horizons",
+     "id": "out",
+     "args": {
+      "x": "@s",
+      "horizons": [
+       "h2"
+      ],
+      "reason": "mixing"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "path": "out.horizons",
+     "compare": "exact",
+     "value": [
+      "h1",
+      "h3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-0-bottom_up",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "bottom_up",
+      "source": ". A B\n_0_x-1 1 0\n_1_y-1 0 1\n_0_z-1 1 1",
+      "format": "past"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "bottom_up"
+    }
+   ]
+  },
+  {
+   "id": "biograph-1-bottom_up",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "bottom_up",
+      "source": "SAMPLES\nX 1 1\nX 2 1 2",
+      "format": "biograph",
+      "dictionary": "1 A\n2 B\n"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "bottom_up"
+    }
+   ]
+  },
+  {
+   "id": "biograph-2-bottom_up",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "bottom_up",
+      "source": "DATUM\nX A 0 1\nX B ? 1",
+      "format": "biograph"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       null,
+       1
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "bottom_up"
+    }
+   ]
+  },
+  {
+   "id": "rasc-3-bottom_up",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "bottom_up",
+      "source": "X 1 2-3 4\n",
+      "format": "rasc",
+      "dictionary": "1 FAD A\n2 LAD A\n3 FAD B\n4 LAD B\n",
+      "depths": "X 0 1 2\n"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "bottom_up"
+    }
+   ]
+  },
+  {
+   "id": "conop-4-bottom_up",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "bottom_up",
+      "source": "1 1 1 0 1 1\n1 2 1 1 2 2\n2 1 1 1 2 1\n2 2 1 2 3 2",
+      "format": "conop",
+      "events": "1 'aa' 'A'\n2 'bb' 'B'\n",
+      "sites": "1 'x' 1 'Well X' 1\n"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "bottom_up"
+    }
+   ]
+  },
+  {
+   "id": "top_down",
+   "operation": "sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "section_ids": [
+       "x",
+       "x",
+       "x"
+      ],
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "top_down"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.levels",
+     "compare": "exact",
+     "value": [
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "path": "s.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "events-top_down",
+   "operation": "sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "e",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        1,
+        2
+       ]
+      ],
+      "section_ids": [
+       "x"
+      ],
+      "layout": "events",
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "top_down"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "e.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forward-top_down",
+   "operation": "convert_sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "section_ids": [
+       "x",
+       "x",
+       "x"
+      ],
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "top_down"
+     }
+    },
+    {
+     "op": "convert_sections",
+     "id": "out",
+     "args": {
+      "x": "@s"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reverse-top_down",
+   "operation": "convert_sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "e",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        1,
+        2
+       ]
+      ],
+      "section_ids": [
+       "x"
+      ],
+      "layout": "events",
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "top_down"
+     }
+    },
+    {
+     "op": "convert_sections",
+     "id": "out",
+     "args": {
+      "x": "@e"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exclude-top_down",
+   "operation": "exclude_horizons",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "section_ids": [
+       "x",
+       "x",
+       "x"
+      ],
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "top_down"
+     }
+    },
+    {
+     "op": "exclude_horizons",
+     "id": "out",
+     "args": {
+      "x": "@s",
+      "horizons": [
+       "h2"
+      ],
+      "reason": "mixing"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "out.horizons",
+     "compare": "exact",
+     "value": [
+      "h1",
+      "h3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-0-top_down",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "top_down",
+      "source": ". A B\n_0_x-1 1 0\n_1_y-1 0 1\n_0_z-1 1 1",
+      "format": "past"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "top_down"
+    }
+   ]
+  },
+  {
+   "id": "biograph-1-top_down",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "top_down",
+      "source": "SAMPLES\nX 1 1\nX 2 1 2",
+      "format": "biograph",
+      "dictionary": "1 A\n2 B\n"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "top_down"
+    }
+   ]
+  },
+  {
+   "id": "biograph-2-top_down",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "top_down",
+      "source": "DATUM\nX A 0 1\nX B ? 1",
+      "format": "biograph"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       null,
+       1
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "top_down"
+    }
+   ]
+  },
+  {
+   "id": "rasc-3-top_down",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "top_down",
+      "source": "X 4 2-3 1\n",
+      "format": "rasc",
+      "dictionary": "1 FAD A\n2 LAD A\n3 FAD B\n4 LAD B\n",
+      "depths": "X 2 1 0\n"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "top_down"
+    }
+   ]
+  },
+  {
+   "id": "conop-4-top_down",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "direction": "top_down",
+      "source": "1 1 1 0 1 1\n1 2 1 1 2 2\n2 1 1 1 2 1\n2 2 1 2 3 2",
+      "format": "conop",
+      "events": "1 'aa' 'A'\n2 'bb' 'B'\n",
+      "sites": "1 'x' 1 'Well X' 1\n"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       0,
+       1,
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "path": "out.taxa",
+     "compare": "exact",
+     "value": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "path": "out.direction",
+     "compare": "exact",
+     "value": "top_down"
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "operation": "unitary_associations",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e"
+      ],
+      "section_ids": [
+       "X",
+       "X",
+       "X",
+       "X"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "unitary_associations",
+     "id": "out",
+     "args": {
+      "x": "@s"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.cliques",
+     "compare": "exact",
+     "value": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d"
+      ],
+      [
+       "d",
+       "e"
+      ]
+     ]
+    },
+    {
+     "path": "out.uas",
+     "compare": "exact",
+     "value": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d"
+      ],
+      [
+       "d",
+       "e"
+      ]
+     ]
+    },
+    {
+     "path": "out.identified",
+     "compare": "exact",
+     "value": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "out.n_cycles",
+     "compare": "exact",
+     "value": 0
+    }
+   ]
+  }
+ ]
+}

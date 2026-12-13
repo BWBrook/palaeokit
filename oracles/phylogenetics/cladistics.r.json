@@ -1,0 +1,547 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle3_cladistics_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "ape": "5.8.1",
+      "phangorn": "2.12.1",
+      "stats": "4.6.2",
+      "jsonlite": "2.0.0"
+    },
+    "note": "Exhaustive five-tip scores, ape consensus and excluded-clade optima. Independent phangorn bootstrap votes on five tips and Case 6. Legacy files by SHA-256. Ratchet and Sankoff on its Fitch optimum."
+  },
+  "cases": [
+    {
+      "id": "five-tips",
+      "steps": [
+        {
+          "id": "x",
+          "op": "characters",
+          "args": {
+            "values": [
+              [0, 0, 0],
+              [0, 0, 1],
+              [1, 0, 0],
+              [1, 1, 1],
+              [1, 1, 1]
+            ],
+            "taxa": ["a", "b", "c", "d", "e"]
+          }
+        },
+        {
+          "id": "f",
+          "op": "parsimony",
+          "args": {
+            "x": "@x"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "f.best_length",
+          "value": 4,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "f.n_trees",
+          "value": 2,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "f.ci",
+          "value": 0.75,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "f.ri",
+          "value": 0.66666666666666663,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "parsimony"
+    },
+    {
+      "id": "ape-strict",
+      "steps": [
+        {
+          "id": "x",
+          "op": "characters",
+          "args": {
+            "values": [
+              [0, 0, 0],
+              [0, 0, 1],
+              [1, 0, 0],
+              [1, 1, 1],
+              [1, 1, 1]
+            ],
+            "taxa": ["a", "b", "c", "d", "e"]
+          }
+        },
+        {
+          "id": "f",
+          "op": "parsimony",
+          "args": {
+            "x": "@x"
+          }
+        },
+        {
+          "id": "c",
+          "op": "consensus",
+          "args": {
+            "fit": "@f",
+            "rule": "strict"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "c.accepted",
+          "value": [
+            ["d", "e"],
+            ["b", "c", "d", "e"]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic",
+          "compare": "exact"
+        }
+      ],
+      "operation": "consensus"
+    },
+    {
+      "id": "ape-majority",
+      "steps": [
+        {
+          "id": "x",
+          "op": "characters",
+          "args": {
+            "values": [
+              [0, 0, 0],
+              [0, 0, 1],
+              [1, 0, 0],
+              [1, 1, 1],
+              [1, 1, 1]
+            ],
+            "taxa": ["a", "b", "c", "d", "e"]
+          }
+        },
+        {
+          "id": "f",
+          "op": "parsimony",
+          "args": {
+            "x": "@x"
+          }
+        },
+        {
+          "id": "c",
+          "op": "consensus",
+          "args": {
+            "fit": "@f",
+            "rule": "majority"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "c.accepted",
+          "value": [
+            ["d", "e"],
+            ["b", "c", "d", "e"]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic",
+          "compare": "exact"
+        }
+      ],
+      "operation": "consensus"
+    },
+    {
+      "id": "constrained-length",
+      "steps": [
+        {
+          "id": "x",
+          "op": "characters",
+          "args": {
+            "values": [
+              [0, 0, 0],
+              [0, 0, 1],
+              [1, 0, 0],
+              [1, 1, 1],
+              [1, 1, 1]
+            ],
+            "taxa": ["a", "b", "c", "d", "e"]
+          }
+        },
+        {
+          "id": "f",
+          "op": "parsimony",
+          "args": {
+            "x": "@x"
+          }
+        },
+        {
+          "id": "b",
+          "op": "bremer_support",
+          "args": {
+            "fit": "@f"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "b.members",
+          "value": [
+            ["d", "e"],
+            ["b", "d", "e"],
+            ["c", "d", "e"]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic",
+          "compare": "exact"
+        },
+        {
+          "path": "b.clades.decay",
+          "value": [1, 0, 0],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "bremer_support"
+    },
+    {
+      "id": "resampled-invariant",
+      "steps": [
+        {
+          "id": "m",
+          "op": "characters",
+          "args": {
+            "values": [
+              [0, 1],
+              [0, 1],
+              [0, 1],
+              [1, 0],
+              [1, 0]
+            ],
+            "taxa": ["a", "b", "c", "d", "e"]
+          }
+        },
+        {
+          "id": "b",
+          "op": "character_bootstrap",
+          "args": {
+            "x": "@m",
+            "replicates": 12,
+            "seed": 21
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "b.members",
+          "value": [
+            ["d", "e"],
+            ["b", "c", "d", "e"]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic",
+          "compare": "exact"
+        },
+        {
+          "path": "b.clades.percent",
+          "value": [100, 100],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "character_bootstrap"
+    },
+    {
+      "id": "five-tip-votes",
+      "steps": [
+        {
+          "id": "x",
+          "op": "characters",
+          "args": {
+            "values": [
+              [0, 0, 0, 0],
+              [0, 0, 0, 1],
+              [1, 0, 0, 0],
+              [1, 1, 1, 1],
+              [1, 1, 1, 1]
+            ],
+            "taxa": ["a", "b", "c", "d", "e"]
+          }
+        },
+        {
+          "id": "b",
+          "op": "character_bootstrap",
+          "args": {
+            "x": "@x",
+            "model": "matrix",
+            "replicates": 2048,
+            "seed": 911
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "b.clades",
+          "value": 35.97412109375,
+          "rtol": 0,
+          "atol": 5.9771654230382696,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"c\",\"d\",\"e\"]",
+          "column": "percent",
+          "r_votes": 2947,
+          "r_replicates": 8192,
+          "combined_se_percent": 1.185667459607654
+        },
+        {
+          "path": "b.clades",
+          "value": 93.71337890625,
+          "rtol": 0,
+          "atol": 3.047089402448167,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"d\",\"e\"]",
+          "column": "percent",
+          "r_votes": 7677,
+          "r_replicates": 8192,
+          "combined_se_percent": 0.59965225548963341
+        },
+        {
+          "path": "b.clades",
+          "value": 36.56005859375,
+          "rtol": 0,
+          "atol": 5.9978403698008442,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"b\",\"d\",\"e\"]",
+          "column": "percent",
+          "r_votes": 2995,
+          "r_replicates": 8192,
+          "combined_se_percent": 1.1898024489601688
+        }
+      ],
+      "operation": "character_bootstrap"
+    },
+    {
+      "id": "paradoxididae",
+      "steps": [
+        {
+          "id": "x",
+          "op": "read_characters",
+          "args": {
+            "source": {
+              "$file": "benchmarks/past/legacy-data/paradoxididae.nex",
+              "sha256": "95326ccc641722b99c6db63bf0ab247d2936b5ed6c1362a37268b9681ca319a6"
+            },
+            "outgroup": "Elrathia"
+          }
+        },
+        {
+          "id": "f",
+          "op": "parsimony",
+          "args": {
+            "x": "@x",
+            "model": "fitch",
+            "seed": 7,
+            "method": "branch_and_bound",
+            "replicates": 3
+          }
+        },
+        {
+          "id": "w",
+          "op": "parsimony",
+          "args": {
+            "x": "@x",
+            "model": "wagner"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "f.best_length",
+          "value": 42,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "f.ci",
+          "value": 0.7857142857142857,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "f.ri",
+          "value": 0.7857142857142857,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "w.best_length",
+          "value": 48,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "parsimony"
+    },
+    {
+      "id": "case6-votes",
+      "steps": [
+        {
+          "id": "x",
+          "op": "read_characters",
+          "args": {
+            "source": {
+              "$file": "benchmarks/past/legacy-data/paradoxididae.nex",
+              "sha256": "95326ccc641722b99c6db63bf0ab247d2936b5ed6c1362a37268b9681ca319a6"
+            },
+            "outgroup": "Elrathia"
+          }
+        },
+        {
+          "id": "b",
+          "op": "character_bootstrap",
+          "args": {
+            "x": "@x",
+            "model": "fitch",
+            "replicates": 384,
+            "seed": 911
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "b.clades",
+          "value": 87.5,
+          "rtol": 0,
+          "atol": 9.4560201118655804,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"Centropleura\",\"Clarella\"]",
+          "column": "percent",
+          "r_votes": 1792,
+          "r_replicates": 2048,
+          "combined_se_percent": 1.8391206890397829
+        },
+        {
+          "path": "b.clades",
+          "value": 68.5546875,
+          "rtol": 0,
+          "atol": 13.170163825743865,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"Galahetes\",\"Xystridura\"]",
+          "column": "percent",
+          "r_votes": 1404,
+          "r_replicates": 2048,
+          "combined_se_percent": 2.5819494318154397
+        },
+        {
+          "path": "b.clades",
+          "value": 99.90234375,
+          "rtol": 0,
+          "atol": 1.1288951466054102,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"Anopolenus\",\"Centropleura\",\"Clarella\"]",
+          "column": "percent",
+          "r_votes": 2046,
+          "r_replicates": 2048,
+          "combined_se_percent": 0.17369569598774873
+        },
+        {
+          "path": "b.clades",
+          "value": 56.73828125,
+          "rtol": 0,
+          "atol": 14.036037291256292,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"Anopolenus\",\"Centropleura\",\"Clarella\",\"Paradoxides\"]",
+          "column": "percent",
+          "r_votes": 1162,
+          "r_replicates": 2048,
+          "combined_se_percent": 2.7551241249179252
+        },
+        {
+          "path": "b.clades",
+          "value": 39.453125,
+          "rtol": 0,
+          "atol": 13.850051030315576,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"Anopolenus\",\"Bergeroniellus\",\"Centropleura\",\"Clarella\",\"Paradoxides\"]",
+          "column": "percent",
+          "r_votes": 808,
+          "r_replicates": 2048,
+          "combined_se_percent": 2.7179268727297821
+        },
+        {
+          "path": "b.clades",
+          "value": 22.94921875,
+          "rtol": 0,
+          "atol": 11.952547795967279,
+          "reason": "Five combined binomial SEs plus one vote for discreteness",
+          "row": "[\"Anopolenus\",\"Bergeroniellus\",\"Centropleura\",\"Clarella\",\"Lermontovia\",\"Paradoxides\"]",
+          "column": "percent",
+          "r_votes": 470,
+          "r_replicates": 2048,
+          "combined_se_percent": 2.3384262258601227
+        }
+      ],
+      "operation": "character_bootstrap",
+      "marker_columns": ["D", "E", "F", "P", "Q", "T"],
+      "miss_all_markers": 0.0010033912775533338
+    },
+    {
+      "id": "eutheria",
+      "steps": [
+        {
+          "id": "x",
+          "op": "read_characters",
+          "args": {
+            "source": {
+              "$file": "benchmarks/past/legacy-data/eutheria.nex",
+              "sha256": "6d04183b93b93176d45b498f71d6fed5d56244d63629f316f9a5d2081e66ba83"
+            },
+            "outgroup": "Monotremata"
+          }
+        },
+        {
+          "id": "f",
+          "op": "parsimony",
+          "args": {
+            "x": "@x",
+            "model": "fitch",
+            "seed": 7,
+            "method": "tbr",
+            "replicates": 3
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "f.best_length",
+          "value": 71,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "parsimony"
+    }
+  ]
+}

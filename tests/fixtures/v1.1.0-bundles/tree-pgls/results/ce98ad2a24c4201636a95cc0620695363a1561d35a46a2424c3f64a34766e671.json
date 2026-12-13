@@ -1,0 +1,90 @@
+{
+ "operation": "pic",
+ "contrasts": {
+  "index_name": "node",
+  "index": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "columns": {
+   "x": [
+    -1.1062748282007786,
+    -0.6934760925288564,
+    -0.28284271247461895,
+    -0.17320508075688765,
+    -0.1499999999999999
+   ],
+   "y": [
+    -1.6250632379994308,
+    -1.0854408404799492,
+    -0.35355339059327373,
+    -0.28867513459481314,
+    -0.25
+   ]
+  }
+ },
+ "ancestral_states": {
+  "index_name": "node",
+  "index": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "columns": {
+   "x": [
+    2.796913580246913,
+    1.8272727272727272,
+    1.2,
+    2.35,
+    3.9499999999999997
+   ],
+   "y": [
+    4.756172839506172,
+    3.331818181818182,
+    2.35,
+    4.15,
+    6.45
+   ]
+  }
+ },
+ "standard_deviations": [
+  1.9188064472004938,
+  1.6583123951777,
+  1.4142135623730951,
+  1.7320508075688772,
+  2.0
+ ],
+ "n": 6,
+ "warnings": [],
+ "diagnostics": [],
+ "record": {
+  "id": "ce98ad2a24c4201636a95cc0620695363a1561d35a46a2424c3f64a34766e671",
+  "operation": "pic",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "tree": {
+    "$parent": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60"
+   },
+   "traits": {
+    "$parent": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+   },
+   "unit_lengths": false
+  },
+  "conventions": [
+   "binary rooted tree; contrasts compare the canonical first child minus the second",
+   "ancestral variance accumulates the inverse-variance combination of child variances"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "tree": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60",
+   "traits": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+  }
+ }
+}

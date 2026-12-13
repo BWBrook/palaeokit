@@ -1,0 +1,58 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle3_factors_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "stats": "4.6.2",
+      "jsonlite": "2.0.0"
+    },
+    "note": "stats::nls on the observation scale, independent starts and derivative calculation."
+  },
+  "cases": [
+    {
+      "id": "noisy-gradient",
+      "steps": [
+        {
+          "id": "r",
+          "op": "species_packing",
+          "args": {
+            "gradient": [-3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3],
+            "abundance": [0.20000000000000001, 0.5, 0.29999999999999999, 1, 2, 2.3999999999999999, 2.5, 2.8999999999999999, 1.8, 1.7, 0.69999999999999996, 0.40000000000000002, 0.29999999999999999]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.parameters.optimum",
+          "value": [0.13119401226965333],
+          "rtol": 1.9999999999999999e-06,
+          "atol": 1.9999999999999999e-06,
+          "reason": "Gauss-Newton with symbolic derivatives versus analytic log-parameter LM"
+        },
+        {
+          "path": "r.parameters.amplitude",
+          "value": [2.7304192567688435],
+          "rtol": 1.9999999999999999e-06,
+          "atol": 1.9999999999999999e-06,
+          "reason": "Gauss-Newton with symbolic derivatives versus analytic log-parameter LM"
+        },
+        {
+          "path": "r.parameters.tolerance",
+          "value": [1.2157818817513282],
+          "rtol": 1.9999999999999999e-06,
+          "atol": 1.9999999999999999e-06,
+          "reason": "Gauss-Newton with symbolic derivatives versus analytic log-parameter LM"
+        },
+        {
+          "path": "r.parameters.rss",
+          "value": [0.54420868046592397],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "Least-squares minimum"
+        }
+      ],
+      "operation": "species_packing"
+    }
+  ]
+}

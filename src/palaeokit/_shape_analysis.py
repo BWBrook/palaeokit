@@ -12,6 +12,7 @@ from ._morphometrics import Landmarks, _as_landmarks, _numeric_array, procrustes
 from ._ordination import axis_table
 from ._registry import operation, used_seed
 from ._result import Result, Table
+from ._specialist_data import Characters, state_set
 
 
 def _replicates(number, name="bootstrap"):
@@ -310,7 +311,8 @@ def shape_regression(x, covariate=None, *, align: bool = True, groups=None):
         raise PalaeoError("matrix_alignment", "Each specimen needs a covariate")
     levels = np.zeros(n, int) if groups is None else np.asarray(group_labels(groups, table, n))
     yc, xc = np.empty_like(y), np.empty_like(size)
-    for group in np.unique(levels):
+    unique_groups = np.unique(levels)
+    for group in unique_groups:
         keep = levels == group
         yc[keep], xc[keep] = y[keep] - y[keep].mean(axis=0), size[keep] - size[keep].mean()
     if xc @ xc <= 0:
@@ -323,7 +325,12 @@ def shape_regression(x, covariate=None, *, align: bool = True, groups=None):
     scores = yc @ direction
     w = yc - np.outer(scores, direction)
     _, singular, load = np.linalg.svd(w, full_matrices=False)
-    keep = singular > np.finfo(float).eps * max(w.shape) * np.linalg.norm(yc)
+    # Within-group centring removes len(unique_groups) row degrees of freedom and
+    # projecting out direction (in row(yc)) removes one more, bounding rank(w).
+    max_rank = max(0, min(n - len(unique_groups) - 1, w.shape[1] - 1))
+    keep = (np.arange(len(singular)) < max_rank) & (
+        singular > 100 * np.finfo(float).eps * max(w.shape) * np.linalg.norm(yc)
+    )
     load = load[keep]
     if len(load):
         load *= np.sign(load[np.arange(len(load)), np.argmax(np.abs(load), axis=1)])[:, None]
@@ -352,7 +359,8 @@ def disparity(x, *, data_type: Literal["coordinates", "discrete"] = "coordinates
               draws: int = 99, bootstrap: int = 0, confidence: float = 0.95, seed: int | None = None):
     """Summarise spread in a common morphospace by sums and means of variance, range and pair distances.
 
-    For discrete characters, enter complete unordered numeric character codes. For Landmarks, supply
+    For discrete data, enter complete unordered numeric codes or a Characters matrix with
+    single states, equal weights and no ordered columns, unknowns or gaps. For Landmarks, supply
     already aligned configurations. Rarefaction enumerates small combinations, then samples otherwise.
     Group bootstrap intervals describe the full group or the specified rarefaction size.
     With tied positive PCoA eigenvalues, sums and means of coordinate ranges depend on the
@@ -364,7 +372,20 @@ def disparity(x, *, data_type: Literal["coordinates", "discrete"] = "coordinates
     """
     from scipy.spatial.distance import pdist, squareform
     option(data_type, ("coordinates", "discrete"), "data_type")
-    table = _as_landmarks(x, "disparity") if isinstance(x, Landmarks) else _measure(x, "disparity")
+    if isinstance(x, Characters):
+        if data_type != "discrete":
+            raise PalaeoError("wrong_kind", "Characters requires data_type='discrete'")
+        if any(x.ordered) or len(set(x.weights)) != 1:
+            raise PalaeoError("invalid_characters", "Hamming disparity requires unordered, equally weighted characters")
+        if any(len(state_set(cell)) != 1 for row in x.values for cell in row):
+            raise PalaeoError("invalid_characters", "Supply a complete single-state matrix without gaps or ambiguity")
+        # Hamming uses equality within each character. No numeric or ordinal
+        # interpretation attaches to the codes, even for nonnumeric symbols.
+        codes = [{s: i for i, s in enumerate(alphabet)} for alphabet in x.alphabets]
+        data = [[code[cell] for code, cell in zip(codes, row)] for row in x.values]
+        table = Measurements(data, x.taxa, x.names)
+    else:
+        table = _as_landmarks(x, "disparity") if isinstance(x, Landmarks) else _measure(x, "disparity")
     data = table.values.reshape(len(table.samples), -1)
     n = len(data)
     if n < 2:

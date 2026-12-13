@@ -1,0 +1,545 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_innovations.py",
+  "derivation": "Independent white noise likelihood and closed-form impulse/step examples. Directly integrate each eligible six-observation partition including the normalised conditional location prior."
+ },
+ "cases": [
+  {
+   "id": "white-True",
+   "operation": "arma",
+   "steps": [
+    {
+     "op": "arma",
+     "id": "out",
+     "args": {
+      "x": [
+       1,
+       -1,
+       2,
+       -2,
+       0,
+       3,
+       4
+      ],
+      "p": 0,
+      "q": 0,
+      "include_mean": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.mean",
+     "value": 1.0,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.sigma2",
+     "value": 4.0,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.log_likelihood",
+     "value": -14.784599996352327,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.aic",
+     "value": 33.569199992704654,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.bic",
+     "value": 33.46102029081528,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "stepTrue",
+   "operation": "arma_intervention",
+   "steps": [
+    {
+     "op": "arma_intervention",
+     "id": "out",
+     "args": {
+      "x": [
+       -1,
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       4,
+       6,
+       7,
+       7.5
+      ],
+      "onset": 6,
+      "kind": "step",
+      "p": 0,
+      "include_mean": true,
+      "grid_size": 21
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.magnitude",
+     "value": 4,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.5,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.transfer",
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      6,
+      7,
+      7.5
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "pulseTrue",
+   "operation": "arma_intervention",
+   "steps": [
+    {
+     "op": "arma_intervention",
+     "id": "out",
+     "args": {
+      "x": [
+       -1,
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       4,
+       2,
+       1,
+       0.5
+      ],
+      "onset": 6,
+      "kind": "pulse",
+      "p": 0,
+      "include_mean": true,
+      "grid_size": 21
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.magnitude",
+     "value": 4,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.5,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.transfer",
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      2,
+      1,
+      0.5
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "white-False",
+   "operation": "arma",
+   "steps": [
+    {
+     "op": "arma",
+     "id": "out",
+     "args": {
+      "x": [
+       1,
+       -1,
+       2,
+       -2,
+       0,
+       3,
+       4
+      ],
+      "p": 0,
+      "q": 0,
+      "include_mean": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.mean",
+     "value": 0.0,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.sigma2",
+     "value": 5.0,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.log_likelihood",
+     "value": -15.565602425952061,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.aic",
+     "value": 33.13120485190412,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.bic",
+     "value": 33.07711500095944,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "stepFalse",
+   "operation": "arma_intervention",
+   "steps": [
+    {
+     "op": "arma_intervention",
+     "id": "out",
+     "args": {
+      "x": [
+       -1,
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       4,
+       6,
+       7,
+       7.5
+      ],
+      "onset": 6,
+      "kind": "step",
+      "p": 0,
+      "include_mean": false,
+      "grid_size": 21
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.magnitude",
+     "value": 4,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.5,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.transfer",
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      6,
+      7,
+      7.5
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "pulseFalse",
+   "operation": "arma_intervention",
+   "steps": [
+    {
+     "op": "arma_intervention",
+     "id": "out",
+     "args": {
+      "x": [
+       -1,
+       1,
+       -1,
+       1,
+       -1,
+       1,
+       4,
+       2,
+       1,
+       0.5
+      ],
+      "onset": 6,
+      "kind": "pulse",
+      "p": 0,
+      "include_mean": false,
+      "grid_size": 21
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.magnitude",
+     "value": 4,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.5,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.transfer",
+     "value": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      2,
+      1,
+      0.5
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "conjugate-inferred",
+   "operation": "changepoints",
+   "steps": [
+    {
+     "op": "changepoints",
+     "id": "out",
+     "args": {
+      "x": [
+       -0.5,
+       0.5,
+       0.25,
+       2,
+       2.5,
+       2
+      ],
+      "max_changes": 2,
+      "min_length": 2,
+      "noise": "inferred",
+      "prior_mean": 0.0,
+      "noise_scale": 1.0,
+      "steps": 12500,
+      "burn": 500,
+      "chains": 4,
+      "seed": 883
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.posterior_k",
+     "value": [
+      0.05378953427758295,
+      0.7997539118452497,
+      0.14645655387716747
+     ],
+     "rtol": 0,
+     "atol": 0.05,
+     "reason": "At least 24,000 draws. Five MCSE at reference ESS 2500 and SD .5 (probability) or 1.2 (mean)."
+    },
+    {
+     "path": "out.change_probability",
+     "value": [
+      0.0,
+      0.21409407818534837,
+      0.6875269821420229,
+      0.19104595927221332,
+      0.0
+     ],
+     "rtol": 0,
+     "atol": 0.05,
+     "reason": "At least 24,000 draws. Five MCSE at reference ESS 2500 and SD .5 (probability) or 1.2 (mean)."
+    },
+    {
+     "path": "out.expected",
+     "value": [
+      [
+       0.13458554375116857
+      ],
+      [
+       0.13458554375116857
+      ],
+      [
+       0.38846640094132917
+      ],
+      [
+       1.7106336742913733
+      ],
+      [
+       1.922662883161255
+      ],
+      [
+       1.922662883161255
+      ]
+     ],
+     "rtol": 0,
+     "atol": 0.12,
+     "reason": "At least 24,000 draws. Five MCSE at reference ESS 2500 and SD .5 (probability) or 1.2 (mean)."
+    }
+   ]
+  },
+  {
+   "id": "conjugate-fixed",
+   "operation": "changepoints",
+   "steps": [
+    {
+     "op": "changepoints",
+     "id": "out",
+     "args": {
+      "x": [
+       -0.5,
+       0.5,
+       0.25,
+       2,
+       2.5,
+       2
+      ],
+      "max_changes": 2,
+      "min_length": 1,
+      "noise": "fixed",
+      "prior_mean": 0.0,
+      "noise_scale": 1.0,
+      "steps": 6500,
+      "burn": 500,
+      "chains": 4,
+      "seed": 883
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.posterior_k",
+     "value": [
+      0.17569521742555388,
+      0.4695472769918716,
+      0.3547575055825745
+     ],
+     "rtol": 0,
+     "atol": 0.05,
+     "reason": "At least 24,000 draws. Five MCSE at reference ESS 2500 and SD .5 (probability) or 1.2 (mean)."
+    },
+    {
+     "path": "out.change_probability",
+     "value": [
+      0.2276692318793284,
+      0.21126657860476253,
+      0.4662328327972515,
+      0.1692605406758254,
+      0.10463310419985283
+     ],
+     "rtol": 0,
+     "atol": 0.05,
+     "reason": "At least 24,000 draws. Five MCSE at reference ESS 2500 and SD .5 (probability) or 1.2 (mean)."
+    },
+    {
+     "path": "out.expected",
+     "value": [
+      [
+       0.17922840587294678
+      ],
+      [
+       0.45509761199663656
+      ],
+      [
+       0.6734674996597465
+      ],
+      [
+       1.5247585784888331
+      ],
+      [
+       1.707288169364745
+      ],
+      [
+       1.7063378441204697
+      ]
+     ],
+     "rtol": 0,
+     "atol": 0.12,
+     "reason": "At least 24,000 draws. Five MCSE at reference ESS 2500 and SD .5 (probability) or 1.2 (mean)."
+    }
+   ]
+  }
+ ]
+}

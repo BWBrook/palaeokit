@@ -6,6 +6,23 @@ only. The toolkit runtime and CI need no R: `tests/test_vegan_reference.py`
 compares against the committed JSON.
 
 
+## Reproducing the Cycle 3 comparisons
+
+Run the eight `cycle3_*_oracles.R` files individually from the repository root
+with R 4.6.2 in the environment pinned by [renv.lock](renv.lock). The cladistics
+comparison needs the checked Case 6 files in `benchmarks/past/legacy-data`.
+Only the JSON results and their numerical provenance enter the tests.
+Never start these generators in pytest or CI.
+
+The sources cover tree searches and bootstrap votes (phangorn, ape),
+fixed-root gap indices (strap), ARMA and weighted regression (stats),
+lag correlations (vegan), common and Q-mode factors (psych, GPArotation,
+rioja), two-block PLS (geomorph), planar shapes and landmark readers
+(Momocs, Morpho, geomorph). Cases marked `shared-definition` exercise
+conventions and count for no additional independent class. See
+[conventions](../../docs/conventions.md) for the SCI inequality, bootstrap
+uncertainty and two separate geomorph sliding probes.
+
 ## Reproducing the Cycle 2 comparisons
 
 Run the eight `cycle2_*.R` generators from the repository root in the environment pinned by [`renv.lock`](renv.lock). Their JSON records name the generating R and comparator versions. The new references use R 4.6.2, including its stats, graphics and tools libraries. Tests read these files offline. The generators may use a local library under `references/r/renv/library/b2`.

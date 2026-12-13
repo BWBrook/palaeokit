@@ -13,7 +13,7 @@ from typing import Literal
 import numpy as np
 
 from ._data import Abundance, Counts, as_container, require_nonempty
-from ._errors import PalaeoError, option
+from ._errors import PalaeoError, guard_bytes, option
 from ._registry import operation
 from ._result import Result, Table
 
@@ -76,6 +76,7 @@ def check_size(n, n_taxa):
         raise PalaeoError("resource_limit", "Table exceeds the exact-arithmetic budget of CONISS", samples=n,
                           cells=n * n_taxa, limit_samples=MAX_SAMPLES, limit_cells=MAX_CELLS,
                           hint=f"At most {MAX_SAMPLES} samples and {MAX_CELLS} cells; merge rare taxa or split the sequence.")
+    guard_bytes(8 * n * n_taxa, "CONISS coordinates")
 
 
 def coordinates(values, transform, sample_ids, taxon_ids):

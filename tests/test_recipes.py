@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "recipes/past"))   # both folders hold the same sm
 
 def test_recipe_inventory():
     cases = sorted(int(path.name[4:6]) for path in ROOT.glob("recipes/past/case*.py"))
-    assert cases == [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13], "12 legacy cases: all but 6 (cladistics) and 14 (unitary associations)"
+    assert cases == list(range(1, 15)), "14 legacy PAST cases"
     analyses = sorted(path.stem for path in ROOT.glob("recipes/analyses/[a-z]*.py"))
     assert (ROOT / "recipes/past/_data.py").read_text() == (ROOT / "recipes/analyses/_data.py").read_text()
     assert analyses == ["coed_duon_llanvirn", "dielasma", "fossil_limpets", "lake_selina", "lake_selina_zonation",

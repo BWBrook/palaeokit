@@ -1,0 +1,53 @@
+{
+ "format": "palaeokit-bundle/1",
+ "package": "palaeokit 1.1.0",
+ "steps": [
+  "5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c",
+  "b5e9be8031553721a8b7076797f7da870b65a536995c6365f4e335115f4de843",
+  "170d92f51e246f1163e870bb53e6ec81b090f0425753e8b8b816b718529764ec",
+  "df5845d79394a85b27808cbdf7f72d77dfa27a008e104550c2c44a4587e453d1"
+ ],
+ "outputs": [
+  "5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c",
+  "b5e9be8031553721a8b7076797f7da870b65a536995c6365f4e335115f4de843",
+  "170d92f51e246f1163e870bb53e6ec81b090f0425753e8b8b816b718529764ec",
+  "df5845d79394a85b27808cbdf7f72d77dfa27a008e104550c2c44a4587e453d1"
+ ],
+ "environment": {
+  "python": "3.12.13",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "executable": "python"
+ },
+ "files": {
+  "inputs/be5216332703e85f4e9cf3059348556f81a6de70f5d3d9d61c6a30483673c800.json": {
+   "sha256": "80afb12c89012d9e1f01f5cfdd11353c4c6ca92be85a3e45aae715edac083420",
+   "bytes": 2444
+  },
+  "inputs/6a800d391c717a9ce78c9cc7bcccd49d2b7e89dd52ea6b0a7e06fdc0e6990cb6.json": {
+   "sha256": "04fd814847b9e1c90d1705a4ddae09a377a29c79ea3bb8ef75da87836afa0b9c",
+   "bytes": 1045
+  },
+  "results/5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c.json": {
+   "sha256": "44496f9d4fe2417c764b630fecb5d7e8c8abf51e0642dd7a458d4c2671b7d988",
+   "bytes": 2827
+  },
+  "results/b5e9be8031553721a8b7076797f7da870b65a536995c6365f4e335115f4de843.json": {
+   "sha256": "3ea04afd011ffea26920ee0adf119070045746953a729cc0ea5baebde806fc68",
+   "bytes": 14716
+  },
+  "results/170d92f51e246f1163e870bb53e6ec81b090f0425753e8b8b816b718529764ec.json": {
+   "sha256": "d9f7869878e74be6050c15a42f6d985fc82fce20d39d3d2995e204106de7f002",
+   "bytes": 10396
+  },
+  "results/df5845d79394a85b27808cbdf7f72d77dfa27a008e104550c2c44a4587e453d1.json": {
+   "sha256": "5b1313c34b482d17b86276d302afa223ed00a1fc53cec54c9db9840e7f2039ea",
+   "bytes": 2656
+  },
+  "records.json": {
+   "sha256": "fd31f0cf871d66f8efd71cf814093b4bf3494357436da8cc88c02d3bc9533fe9",
+   "bytes": 3761
+  }
+ }
+}

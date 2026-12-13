@@ -23,8 +23,8 @@ def _builder():
     return module
 
 
-def planned_inventory():
-    block = re.search(r"```inventory\n(.*?)```", (ROOT / "docs/cycle-2-plan.md").read_text(encoding="utf-8"), re.S).group(1)
+def planned_inventory(cycle=3):
+    block = re.search(r"```inventory\n(.*?)```", (ROOT / f"docs/cycle-{cycle}-plan.md").read_text(encoding="utf-8"), re.S).group(1)
     return {line.split(":")[0]: line.split(":")[1].split() for line in block.strip().splitlines()}
 
 
@@ -65,6 +65,10 @@ def test_index_check_rejects_an_uncovered_tuple_or_new_cap_breach(defect, tmp_pa
 
 def test_catalog_matches_the_committed_plan_inventory():
     planned = planned_inventory()
+    previous = planned_inventory(2)
+    assert set(planned) == set(previous)
+    for domain, names in previous.items():
+        assert set(names) <= set(planned[domain])
     catalog = pk.catalog()
     actual = {}
     for name, domain in zip(catalog.index, catalog["domain"]):

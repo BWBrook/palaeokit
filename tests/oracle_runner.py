@@ -90,6 +90,8 @@ def _numeric(value):
 
 def check(expectation, env):
     actual = fetch(env, expectation["path"])
+    if "row" in expectation:
+        actual = actual.row(expectation["row"])[expectation["column"]]
     mode = expectation.get("compare", "close")
     expected = expectation.get("value")
     where = expectation["path"]

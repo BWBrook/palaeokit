@@ -1,0 +1,284 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_parsimony.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "missing-outgroup",
+   "operation": "characters",
+   "steps": [
+    {
+     "op": "characters",
+     "id": "out",
+     "args": {
+      "values": [
+       [
+        1
+       ]
+      ],
+      "taxa": [
+       "X"
+      ],
+      "outgroup": "Y"
+     }
+    }
+   ],
+   "raises": "unknown_outgroup"
+  },
+  {
+   "id": "nchar",
+   "operation": "read_characters",
+   "steps": [
+    {
+     "op": "read_characters",
+     "id": "out",
+     "args": {
+      "source": "xread 2 2\na 0\nb 1;",
+      "format": "tnt"
+     }
+    }
+   ],
+   "raises": "invalid_character_file"
+  },
+  {
+   "id": "polymorphism",
+   "operation": "parsimony",
+   "steps": [
+    {
+     "op": "characters",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        "(01)"
+       ],
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "op": "parsimony",
+     "id": "f",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "polymorphism"
+  },
+  {
+   "id": "typo",
+   "operation": "ancestral_states",
+   "steps": [
+    {
+     "op": "characters",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "op": "parsimony",
+     "id": "f",
+     "args": {
+      "x": "@x"
+     }
+    },
+    {
+     "op": "ancestral_states",
+     "id": "out",
+     "args": {
+      "fit": "@f",
+      "character": "none"
+     }
+    }
+   ],
+   "raises": "unknown_character"
+  },
+  {
+   "id": "need-fit",
+   "operation": "consensus",
+   "steps": [
+    {
+     "op": "characters",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "op": "consensus",
+     "id": "out",
+     "args": {
+      "fit": "@x"
+     }
+    }
+   ],
+   "raises": "invalid_parsimony"
+  },
+  {
+   "id": "bootstrap-count",
+   "operation": "character_bootstrap",
+   "steps": [
+    {
+     "op": "characters",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "op": "character_bootstrap",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "replicates": 0
+     }
+    }
+   ],
+   "raises": "invalid_permutations"
+  },
+  {
+   "id": "heuristic",
+   "operation": "bremer_support",
+   "steps": [
+    {
+     "op": "characters",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0
+       ],
+       [
+        0
+       ],
+       [
+        1
+       ],
+       [
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "op": "parsimony",
+     "id": "f",
+     "args": {
+      "x": "@x",
+      "method": "nni",
+      "seed": 5
+     }
+    },
+    {
+     "op": "bremer_support",
+     "id": "out",
+     "args": {
+      "fit": "@f"
+     }
+    }
+   ],
+   "raises": "exact_fit_required"
+  },
+  {
+   "id": "mismatch",
+   "operation": "stratigraphic_congruence",
+   "steps": [
+    {
+     "op": "read_newick",
+     "id": "t",
+     "args": {
+      "source": "((a,b),(c,d));"
+     }
+    },
+    {
+     "op": "stratigraphic_congruence",
+     "id": "out",
+     "args": {
+      "tree": "@t",
+      "first": {
+       "z": 100
+      }
+     }
+    }
+   ],
+   "raises": "tip_mismatch"
+  }
+ ]
+}

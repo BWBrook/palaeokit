@@ -48,6 +48,7 @@ class Operation:
     module: str
     unreachable: tuple = ()
     text: object = None
+    name_terms: tuple | None = None
 
 
 def _hash_array(array):
@@ -191,11 +192,9 @@ def _ordered_payload(value):
         value = value.tolist()
     if isinstance(value, np.generic):
         value = value.item()
-    if isinstance(value, Fraction):
-        return {"$fraction": [value.numerator, value.denominator]}
     if isinstance(value, dict):
         entries = {str(key): _ordered_payload(item) for key, item in value.items()}
-        if len(entries) == 1 and next(iter(entries)) in {"$float", "$fraction", "$mapping"}:
+        if len(entries) == 1 and next(iter(entries)) in {"$float", "$fraction", "$integer", "$mapping"}:
             return {"$mapping": list(entries.items())}
         return entries
     if isinstance(value, (list, tuple, range)):
@@ -204,7 +203,7 @@ def _ordered_payload(value):
 
 
 def operation(*, domain, summary, keywords=(), conventions=(), variants=(), plot=None, files=(),
-              unreachable=(), text=None):
+              unreachable=(), text=None, name_terms=None):
     """Register a function as a palaeokit operation.
 
     The wrapper resolves arguments, reads file arguments to bytes, records the seed used on stochastic
@@ -218,7 +217,7 @@ def operation(*, domain, summary, keywords=(), conventions=(), variants=(), plot
         stochastic = "seed" in signature.parameters
         info = Operation(function.__name__, None, function, domain, summary, tuple(keywords), tuple(conventions),
                          tuple(variants), plot, stochastic, tuple(files), function.__module__.rsplit(".", 1)[-1],
-                         tuple(unreachable), text)
+                         tuple(unreachable), text, name_terms)
 
         @functools.wraps(function)
         def wrapper(*args, **kwargs):
@@ -346,7 +345,9 @@ def find(query: str, limit: int = 8):
     scored = []
     for name, entry in INDEX.items():
         vocabulary = tokens(f"{name} {entry['summary']} {' '.join(entry['keywords'])} {entry['domain']}")
-        score = sum(3 * (word == name or word in name.split("_")) + (word in vocabulary) +
+        # Generic words in compound names can opt out of the name bonus.
+        terms = entry.get("name_terms", name.split("_"))
+        score = sum(3 * (word == name or word in terms) + (word in vocabulary) +
                     0.5 * any(token.startswith(word[:5]) for token in vocabulary) for word in words)
         for keyword in entry["keywords"]:
             parts = tokens(keyword)
@@ -374,7 +375,7 @@ def describe(name: str):
         "name": name, "signature": f"{name}{inspect.signature(info.kernel)}", "domain": info.domain,
         "maturity": entry.get("maturity", "experimental"), "evidence": tuple(entry.get("evidence", ())),
         "variants": [{"options": dict(zip(entry["parameters"], key)), "evidence": values,
-                      "maturity": "verified" if len(values) >= 2 and entry["edge_checked"] else "cross-checked"}
+                      "maturity": "verified" if len(set(values) - {"definition"}) >= 2 and entry["edge_checked"] else "cross-checked"}
                      for key, values in entry.get("variants", {}).items()],
         "conventions": info.conventions, "stochastic": info.stochastic, "has_plot": info.plot is not None,
         "doc": inspect.getdoc(info.kernel) or info.summary}, headline=("signature", "maturity"))

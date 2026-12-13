@@ -1,0 +1,25 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_planar.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "outline-curves",
+   "operation": "read_tps",
+   "steps": [
+    {
+     "op": "read_tps",
+     "id": "out",
+     "args": {
+      "source": "LM=3\n0 0\n2 0\n1 2\nCURVES=1\nPOINTS=3\n0 1\n1 1.5\n2 1\nID=A\nSCALE=2\n",
+      "kind": "outlines",
+      "include_curves": true
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

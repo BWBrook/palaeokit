@@ -1,0 +1,135 @@
+[
+ {
+  "id": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60",
+  "operation": "read_newick",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "source": {
+    "$input": "e65b4172b9ce8653c38113dff6f1dc6808a038591c015a0c41246357e529cf72"
+   },
+   "rooted": null
+  },
+  "conventions": [
+   "UTF-8 Newick with quoted labels, doubled apostrophes and bracket comments",
+   "a basal bifurcation implies a root; an unmarked basal polytomy is unrooted; missing lengths remain None"
+  ],
+  "inputs": {
+   "source": "e65b4172b9ce8653c38113dff6f1dc6808a038591c015a0c41246357e529cf72"
+  },
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501",
+  "operation": "measurements",
+  "package": "palaeokit 1.1.0",
+  "maturity": "cross-checked",
+  "args": {
+   "x": {
+    "$input": "3e0ce42b1b35e41ba8b9aa43b56502790e1730618b57dac9fe3535ae93d5b7ca"
+   },
+   "samples": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "variables": null,
+   "missing": "none",
+   "positions": null,
+   "metadata": null,
+   "orientation": "samples_by_variables",
+   "id_column": null,
+   "metadata_columns": []
+  },
+  "conventions": [],
+  "inputs": {
+   "x": "3e0ce42b1b35e41ba8b9aa43b56502790e1730618b57dac9fe3535ae93d5b7ca"
+  },
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "ce98ad2a24c4201636a95cc0620695363a1561d35a46a2424c3f64a34766e671",
+  "operation": "pic",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "tree": {
+    "$parent": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60"
+   },
+   "traits": {
+    "$parent": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+   },
+   "unit_lengths": false
+  },
+  "conventions": [
+   "binary rooted tree; contrasts compare the canonical first child minus the second",
+   "ancestral variance accumulates the inverse-variance combination of child variances"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "tree": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60",
+   "traits": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+  }
+ },
+ {
+  "id": "c8fa36f2efe61e135a3fe32b44345a17090d58084df0e081cf413b7393b7411b",
+  "operation": "pgls",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "tree": {
+    "$parent": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60"
+   },
+   "traits": {
+    "$parent": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+   },
+   "x": null,
+   "y": null,
+   "lambda_": "ml",
+   "unit_lengths": false
+  },
+  "conventions": [
+   "Brownian covariance uses shared path length from the crown root; stem length is excluded",
+   "lambda multiplies off-diagonal covariances; the full profile likelihood includes both endpoints",
+   "conditional coefficient standard errors use inverse GLS information times residual SS/(n-2)"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "tree": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60",
+   "traits": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+  }
+ },
+ {
+  "id": "312c680e9f38da7cbe7dbe726798151118136f4287f91d4d8a7c5461034df365",
+  "operation": "phylo_rma",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "tree": {
+    "$parent": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60"
+   },
+   "traits": {
+    "$parent": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+   },
+   "x": null,
+   "y": null,
+   "unit_lengths": false
+  },
+  "conventions": [
+   "signed ratio of GLS-centred Brownian standard deviations through the phylogenetic means"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "tree": "92787c9d74c2513f3bce54bc15cc9775d7cc746026047305775b1387143f9f60",
+   "traits": "0cccdf80ee7992f304c5d6039dcddb0b8cd4f6fb58b04db019d2b3ab2c1d6501"
+  }
+ }
+]

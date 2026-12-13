@@ -86,6 +86,13 @@ Rules:
     `tidy()` from `plots/_base.py`. Multi-panel figures accept `ax=None` only,
     or a sequence of axes, and return `(fig, axes)`.
 
+## Discovery
+
+For a compound name, use `name_terms=("spiral",)` on an operation such as
+`fit_spiral` to reserve the name bonus for the informative part. All words
+stay searchable, including generic verbs. Keep the existing rankings and
+add at least two natural questions to the discovery fixtures.
+
 ## The evidence
 
 The catalog requires at least one independent reference for the default and every declared choice.

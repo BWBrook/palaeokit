@@ -4,12 +4,13 @@ import hashlib
 import json
 import math
 from dataclasses import dataclass, field
+from fractions import Fraction
 
 import numpy as np
 
 from ._errors import Diagnostic, PalaeoError
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 
 class FrozenDict(dict):
@@ -73,6 +74,12 @@ def freeze(value):
 
 def plain(value):
     """JSON-ready copy of a frozen value."""
+    if isinstance(value, int) and value.bit_length() > 2048:
+        # Hex avoids the interpreter's decimal conversion limit (at least
+        # 640 digits) without changing it for any other user of the process.
+        return {"$integer": hex(value)}
+    if isinstance(value, Fraction):
+        return {"$fraction": [plain(value.numerator), plain(value.denominator)]}
     if isinstance(value, np.ndarray):
         if value.dtype.kind in "iubUS" or (value.dtype.kind == "f" and np.isfinite(value).all()):
             return value.tolist()
@@ -93,7 +100,9 @@ def plain(value):
 
 
 def encode_floats(value):
-    """JSON-safe copy in which non-finite floats are tagged, so recorded arguments round-trip exactly."""
+    """Tag non-finite floats and exceptionally large integers for JSON round trips."""
+    if isinstance(value, (int, Fraction)):
+        return plain(value)
     if isinstance(value, float) and not math.isfinite(value):
         return {"$float": "nan" if math.isnan(value) else "inf" if value > 0 else "-inf"}
     if isinstance(value, dict):
@@ -105,6 +114,10 @@ def encode_floats(value):
 
 def decode_floats(value):
     if isinstance(value, dict):
+        if set(value) == {"$integer"}:
+            return int(value["$integer"], 16)
+        if set(value) == {"$fraction"}:
+            return Fraction(*decode_floats(value["$fraction"]))
         if set(value) == {"$float"}:
             return float(value["$float"])
         return {key: decode_floats(item) for key, item in value.items()}
@@ -214,7 +227,17 @@ class Table:
 def _cell(value):
     if isinstance(value, (float, np.floating)):
         return f"{value:.6g}"
-    return str(value)
+    if isinstance(value, int) and value.bit_length() > 2048:
+        return f"<{value.bit_length()}-bit integer>"
+    if isinstance(value, Fraction):
+        return f"{_cell(value.numerator)}/{_cell(value.denominator)}"
+    try:
+        return str(value)
+    except ValueError:
+        # A tuple of replicate scores can also hit the decimal digit limit.
+        if isinstance(value, (tuple, dict)):
+            return str(plain(value))
+        raise
 
 
 def record_digest(data):
@@ -383,7 +406,7 @@ class Result(Provenanced):
                     lines.extend("    " + line for line in value.to_text().splitlines())
             elif isinstance(value, np.ndarray):
                 lines.append(f"  {name}: array{value.shape}" if value.size > 8 else f"  {name}: {np.array2string(value, precision=6)}")
-            elif isinstance(value, (tuple, dict)) and len(str(value)) > 100:
+            elif isinstance(value, (tuple, dict)) and len(_cell(value)) > 100:
                 lines.append(f"  {name}: {type(value).__name__.replace('FrozenDict', 'mapping')} of {len(value)}")
             else:
                 lines.append(f"  {name}: {_cell(value)}")

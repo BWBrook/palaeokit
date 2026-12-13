@@ -57,6 +57,23 @@
         "methods"
       ]
     },
+    "GPArotation": {
+      "Package": "GPArotation",
+      "Version": "2026.8-2",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Depends": [
+        "R (>= 3.5.0)"
+      ],
+      "Imports": [
+        "stats",
+        "grDevices",
+        "graphics",
+        "utils"
+      ],
+      "License": "GPL (>= 2)",
+      "NeedsCompilation": "no"
+    },
     "Matrix": {
       "Package": "Matrix",
       "Version": "1.7-6",
@@ -753,6 +770,14 @@
       "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
       "Repository": "CRAN"
     },
+    "fastmatch": {
+      "Package": "fastmatch",
+      "Version": "1.1-8",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "License": "GPL-2",
+      "NeedsCompilation": "yes"
+    },
     "fields": {
       "Package": "fields",
       "Version": "18.0",
@@ -837,6 +862,18 @@
         "plotly"
       ],
       "License": "GPL (>= 3)",
+      "NeedsCompilation": "no",
+      "Repository": "CRAN"
+    },
+    "geoscale": {
+      "Package": "geoscale",
+      "Version": "2.0.1",
+      "Source": "Repository",
+      "Title": "Geological Time Scale Plotting",
+      "Depends": [
+        "R (>= 2.10)"
+      ],
+      "License": "GPL (>= 2)",
       "NeedsCompilation": "no",
       "Repository": "CRAN"
     },
@@ -1436,6 +1473,21 @@
       "Source": "Repository",
       "Repository": "CRAN"
     },
+    "pbapply": {
+      "Package": "pbapply",
+      "Version": "1.7-5",
+      "Source": "Repository",
+      "Title": "Adding Progress Bar to '*apply' Functions",
+      "Depends": [
+        "R (>= 3.2.0)"
+      ],
+      "Imports": [
+        "parallel"
+      ],
+      "License": "GPL (>= 2)",
+      "NeedsCompilation": "no",
+      "Repository": "CRAN"
+    },
     "permute": {
       "Package": "permute",
       "Version": "0.9-10",
@@ -1469,6 +1521,36 @@
       "Author": "Gavin L. Simpson [aut, cph, cre] (ORCID: <https://orcid.org/0000-0002-9084-8413>), R Core Team [cph], Douglas M. Bates [ctb], Jari Oksanen [ctb]",
       "Maintainer": "Gavin L. Simpson <ucfagls@gmail.com>",
       "Repository": "CRAN"
+    },
+    "phangorn": {
+      "Package": "phangorn",
+      "Version": "2.12.1",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Depends": [
+        "ape (>= 5.8)",
+        "R (>= 4.1.0)"
+      ],
+      "Imports": [
+        "digest",
+        "fastmatch",
+        "generics",
+        "graphics",
+        "grDevices",
+        "igraph (>= 1.0)",
+        "Matrix",
+        "methods",
+        "parallel",
+        "quadprog",
+        "Rcpp",
+        "stats",
+        "utils"
+      ],
+      "LinkingTo": [
+        "Rcpp"
+      ],
+      "License": "GPL (>= 2)",
+      "NeedsCompilation": "yes"
     },
     "phylolm": {
       "Package": "phylolm",
@@ -1697,6 +1779,14 @@
       "Author": "Hadley Wickham [aut, cre] (ORCID: <https://orcid.org/0000-0003-4757-117X>), Lionel Henry [aut], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
       "Repository": "CRAN"
+    },
+    "quadprog": {
+      "Package": "quadprog",
+      "Version": "1.5-8",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "License": "GPL (>= 2)",
+      "NeedsCompilation": "yes"
     },
     "rbibutils": {
       "Package": "rbibutils",
@@ -1997,6 +2087,26 @@
       "Version": "4.6.2",
       "Source": "R",
       "Priority": "base"
+    },
+    "strap": {
+      "Package": "strap",
+      "Version": "1.6-1",
+      "Source": "Repository",
+      "Title": "Stratigraphic Tree Analysis for Palaeontology",
+      "Depends": [
+        "ape",
+        "geoscale"
+      ],
+      "Imports": [
+        "graphics",
+        "grDevices",
+        "pbapply",
+        "stats",
+        "utils"
+      ],
+      "License": "GPL (>= 2)",
+      "NeedsCompilation": "no",
+      "Repository": "CRAN"
     },
     "stringi": {
       "Package": "stringi",

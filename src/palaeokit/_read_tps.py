@@ -8,6 +8,7 @@ import numpy as np
 from ._errors import PalaeoError, option
 from ._morphometrics import landmarks, outlines
 from ._registry import operation
+from ._result import freeze
 
 
 def _records(data):
@@ -83,13 +84,18 @@ def _records(data):
            keywords=("tps file", "landmarks", "Rohlf", "outline", "LM3", "digitising"),
            conventions=("SCALE multiplies raw coordinates unless apply_scale=False; IDs default to IMAGE then file order",
                         "multiple outlines in one specimen receive numbered suffixes"),
-           variants=("kind", "apply_scale"), files=("source",), text=lambda s: "\n" in s or "\r" in s,
+           variants=("kind", "apply_scale", "include_curves"),
+           unreachable=({"kind": "outlines", "include_curves": True},),
+           files=("source",), text=lambda s: "\n" in s or "\r" in s,
            plot="morphometrics:shape_container")
-def read_tps(source, *, kind: Literal["landmarks", "outlines"] = "landmarks", apply_scale: bool = True):
+def read_tps(source, *, kind: Literal["landmarks", "outlines"] = "landmarks", apply_scale: bool = True,
+             include_curves: bool = False):
     """Read TPS text, a file path or bytes containing LM/LM3 or OUTLINES with POINTS blocks.
 
     The shape container retains specimen labels, source image names and scale factors. Landmark
     specimens must agree in number and dimension. Each explicit outline forms a separate closed contour.
+    For planar landmarks, include_curves=True appends the CURVES points in file order. Pass the
+    resulting attrs["curves"] directly to slide_semilandmarks. The default ignores curve points.
 
     >>> import palaeokit as pk
     >>> data = b"LM=3" + bytes([10]) + bytes([10]).join([b"0 0", b"1 0", b"0 1", b"ID=shell"])
@@ -99,10 +105,23 @@ def read_tps(source, *, kind: Literal["landmarks", "outlines"] = "landmarks", ap
     option(kind, ("landmarks", "outlines"), "kind")
     if not isinstance(apply_scale, bool):
         raise PalaeoError("invalid_option", "apply_scale must be True or False")
+    if type(include_curves) is not bool or (include_curves and kind != "landmarks"):
+        raise PalaeoError("invalid_option", "Use Boolean include_curves only for landmarks")
     specimens, arrays, images, scales, sources = [], [], [], [], []
+    layout = None
     for i, block in enumerate(_records(source)):
         name = block.get("ID") or block.get("IMAGE") or str(i + 1)
         parts = [block["LM"]] if kind == "landmarks" and "LM" in block else block.get("POINTS", []) if kind == "outlines" else []
+        if include_curves:
+            curves = block.get("curve_points", [])
+            counts = tuple(map(len, curves))
+            if layout is not None and counts != layout:
+                raise PalaeoError("invalid_tps", "Curve counts and lengths must agree across specimens")
+            layout = counts
+            if curves:
+                if min(counts) < 3 or (parts and parts[0].shape[1] != 2):
+                    raise PalaeoError("invalid_tps", "Each curve needs three or more points in a planar configuration")
+                parts = [np.vstack([*parts, *curves])]
         if not parts or any(len(part) < 3 for part in parts):
             raise PalaeoError("invalid_tps", f"Specimen {name!r} has no complete {kind} configuration")
         for j, coords in enumerate(parts):
@@ -117,4 +136,12 @@ def read_tps(source, *, kind: Literal["landmarks", "outlines"] = "landmarks", ap
         return outlines.operation.kernel(arrays, specimens=specimens, metadata=metadata)
     if any(part.shape != arrays[0].shape for part in arrays):
         raise PalaeoError("invalid_tps", "Landmark counts and dimensions must agree across specimens")
-    return landmarks.operation.kernel(np.stack(arrays), specimens=specimens, metadata=metadata)
+    result = landmarks.operation.kernel(np.stack(arrays), specimens=specimens, metadata=metadata)
+    if layout:
+        start = len(result.columns) - sum(layout)
+        indices = []
+        for count in layout:
+            indices.append(list(range(start, start + count)))
+            start += count
+        result = result._with(attrs=freeze({**result.attrs, "curves": indices}), _digest=None)
+    return result

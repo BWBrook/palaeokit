@@ -126,6 +126,10 @@ def build():
         row = {"module": info.module, "domain": info.domain, "summary": info.summary, "keywords": list(info.keywords),
                "maturity": maturity, "evidence": [c for c in REFERENCE_CLASSES if c in common] + (["edge"] if name in edge else []),
                "stochastic": info.stochastic, "plot": info.plot is not None}
+        if info.name_terms is not None:
+            if not set(info.name_terms).issubset(name.split("_")):
+                raise ValueError(f"Search terms must be parts of {name}")
+            row["name_terms"] = info.name_terms
         if info.variants:
             row["parameters"] = info.variants
             row["variants"] = {k: tuple(c for c in REFERENCE_CLASSES if c in cases[k]) for k in sorted(cases)}

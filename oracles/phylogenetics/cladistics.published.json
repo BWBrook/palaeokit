@@ -1,0 +1,76 @@
+{
+ "class": "published",
+ "source": {
+  "source": "https://palaeo-electronica.org/2001_1/past/pastprog/study6.html and study6tips.html, cladmpr.gif and cladrecon.gif. Four mapped changes including state 3 at two terminal tips."
+ },
+ "cases": [
+  {
+   "id": "trilobite-h",
+   "operation": [
+    "parsimony",
+    "ancestral_states"
+   ],
+   "steps": [
+    {
+     "id": "x",
+     "op": "read_characters",
+     "args": {
+      "source": {
+       "$file": "benchmarks/past/legacy-data/paradoxididae.nex",
+       "sha256": "95326ccc641722b99c6db63bf0ab247d2936b5ed6c1362a37268b9681ca319a6"
+      },
+      "outgroup": "Elrathia"
+     }
+    },
+    {
+     "id": "f",
+     "op": "parsimony",
+     "args": {
+      "x": "@x",
+      "model": "fitch"
+     }
+    },
+    {
+     "id": "h",
+     "op": "ancestral_states",
+     "args": {
+      "fit": "@f",
+      "character": "H"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "f.n_trees",
+     "compare": "exact",
+     "value": 1
+    },
+    {
+     "path": "f.best_length",
+     "compare": "exact",
+     "value": 42
+    },
+    {
+     "path": "h.steps",
+     "compare": "exact",
+     "value": 4
+    },
+    {
+     "path": "h.states.H.6",
+     "compare": "exact",
+     "value": "3"
+    },
+    {
+     "path": "h.states.H.7",
+     "compare": "exact",
+     "value": "3"
+    },
+    {
+     "path": "h.states.H.9",
+     "compare": "exact",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}
