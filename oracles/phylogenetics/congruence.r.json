@@ -1,0 +1,414 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle3_congruence_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "strap": "1.6.1",
+      "geoscale": "2.0.1",
+      "pbapply": "1.7.5",
+      "ape": "5.8.1",
+      "jsonlite": "2.0.0"
+    },
+    "note": "Fixed outgroup a. Only input.tree.results gap indices compared. Raw strap_sci includes ties and favours older internal nodes. See conventions.md."
+  },
+  "cases": [
+    {
+      "id": "fixed-root",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": "(a,((b,c),(d,e)));",
+            "rooted": true
+          }
+        },
+        {
+          "id": "g",
+          "op": "stratigraphic_congruence",
+          "args": {
+            "tree": "@t",
+            "first": {
+              "a": 50,
+              "b": 40,
+              "c": 30,
+              "d": 20,
+              "e": 10
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "g.mig",
+          "value": 50,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.ger",
+          "value": 0.83333333333333337,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.msm_star",
+          "value": 0.80000000000000004,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmin",
+          "value": 40,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmax",
+          "value": 100,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "stratigraphic_congruence",
+      "strap_sci": 0.33333333333333331
+    },
+    {
+      "id": "older-sisters",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": "(a,(b,(c,(d,e))));",
+            "rooted": true
+          }
+        },
+        {
+          "id": "g",
+          "op": "stratigraphic_congruence",
+          "args": {
+            "tree": "@t",
+            "first": {
+              "a": 50,
+              "b": 40,
+              "c": 30,
+              "d": 20,
+              "e": 10
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "g.mig",
+          "value": 40,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.ger",
+          "value": 1,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.msm_star",
+          "value": 1,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmin",
+          "value": 40,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmax",
+          "value": 100,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "stratigraphic_congruence",
+      "strap_sci": 0
+    },
+    {
+      "id": "younger-sisters",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": "(a,(b,(c,(d,e))));",
+            "rooted": true
+          }
+        },
+        {
+          "id": "g",
+          "op": "stratigraphic_congruence",
+          "args": {
+            "tree": "@t",
+            "first": {
+              "a": 10,
+              "b": 20,
+              "c": 30,
+              "d": 40,
+              "e": 50
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "g.mig",
+          "value": 100,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.ger",
+          "value": 0,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.msm_star",
+          "value": 0.40000000000000002,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmin",
+          "value": 40,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmax",
+          "value": 100,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "stratigraphic_congruence",
+      "strap_sci": 1
+    },
+    {
+      "id": "root-tie",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": "(a,(b,(c,(d,e))));",
+            "rooted": true
+          }
+        },
+        {
+          "id": "g",
+          "op": "stratigraphic_congruence",
+          "args": {
+            "tree": "@t",
+            "first": {
+              "a": 50,
+              "b": 50,
+              "c": 30,
+              "d": 20,
+              "e": 10
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "g.mig",
+          "value": 40,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.ger",
+          "value": 1,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.msm_star",
+          "value": 1,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmin",
+          "value": 40,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmax",
+          "value": 90,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "stratigraphic_congruence",
+      "strap_sci": 0.33333333333333331
+    },
+    {
+      "id": "cherry-tie",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": "(a,((b,c),(d,e)));",
+            "rooted": true
+          }
+        },
+        {
+          "id": "g",
+          "op": "stratigraphic_congruence",
+          "args": {
+            "tree": "@t",
+            "first": {
+              "a": 50,
+              "b": 40,
+              "c": 30,
+              "d": 40,
+              "e": 10
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "g.mig",
+          "value": 50,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.ger",
+          "value": 0.75,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.msm_star",
+          "value": 0.80000000000000004,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmin",
+          "value": 40,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmax",
+          "value": 80,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "stratigraphic_congruence",
+      "strap_sci": 0.66666666666666663
+    },
+    {
+      "id": "fractional",
+      "steps": [
+        {
+          "id": "t",
+          "op": "read_newick",
+          "args": {
+            "source": "(a,((b,c),(d,(e,f))));",
+            "rooted": true
+          }
+        },
+        {
+          "id": "g",
+          "op": "stratigraphic_congruence",
+          "args": {
+            "tree": "@t",
+            "first": {
+              "a": 51.299999999999997,
+              "b": 20.699999999999999,
+              "c": 10.5,
+              "d": 40.100000000000001,
+              "e": 30.300000000000001,
+              "f": 5.2000000000000002
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "g.mig",
+          "value": 75.699999999999989,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.ger",
+          "value": 0.7142857142857143,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.msm_star",
+          "value": 0.60898282694848083,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmin",
+          "value": 46.099999999999994,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "g.gmax",
+          "value": 149.69999999999999,
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "stratigraphic_congruence",
+      "strap_sci": 0.25
+    }
+  ]
+}

@@ -471,34 +471,42 @@ def watson_u2(x, y: object = None, *, unit: Literal["degrees", "radians"] = "deg
 # Watson-Williams test of equal mean directions
 
 def equal_kappa_test(theta, labels, levels):
-    """Test of equal von Mises concentrations, ported from R circular's equal.kappa.test (three regimes by Rbar)."""
+    """Three-regime chi-squared test of equal von Mises concentrations (Mardia & Jupp 1999 §7.4; Jammalamadaka & SenGupta 2001 §5.3)."""
     from scipy.stats import chi2
-    ns = np.array([np.sum(labels == level) for level in levels], dtype=float)
-    rbars = np.array([resultant(theta[labels == level])[3] for level in levels])
-    rbar_all = resultant(theta)[3]
-    k, n = len(levels), len(theta)
-    method = None
-    statistic = None
-    if rbar_all < 0.45:
-        argument = np.sqrt(3 / 8) * 2 * rbars
-        if np.all(np.abs(argument) <= 1):
-            g = np.arcsin(argument)
-            w = 4 * (ns - 4) / 3
-            statistic = float(np.sum(w * g**2) - np.sum(w * g) ** 2 / np.sum(w))
-            method = "arcsine-transformed resultant lengths (Rbar < 0.45)"
-    elif rbar_all <= 0.7:
-        g = np.arcsinh((rbars - 1.089) / 0.258)
-        w = (ns - 3) / 0.798
-        statistic = float(np.sum(w * g**2) - np.sum(w * g) ** 2 / np.sum(w))
-        method = "arcsinh-transformed resultant lengths (0.45 <= Rbar <= 0.7)"
-    if statistic is None:
-        rs = rbars * ns
-        v = ns - 1
-        total = n - k
-        d = (np.sum(1 / v) - 1 / total) / (3 * (k - 1))
-        statistic = float((total * math.log((n - rs.sum()) / total) - np.sum(v * np.log((ns - rs) / v))) / (1 + d))
-        method = "Bartlett-type test on circular variances (Rbar > 0.7)"
-    return {"statistic": statistic, "df": k - 1, "p_value": float(chi2.sf(statistic, k - 1)), "method": method}
+    group_sizes = np.array([np.sum(labels == level) for level in levels], dtype=float)
+    group_rbar = np.array([resultant(theta[labels == level])[3] for level in levels], dtype=float)
+    pooled_rbar = resultant(theta)[3]
+    k_groups, n_total = len(levels), len(theta)
+
+    def _weighted_dispersion(transformed, weights):
+        total_w = float(np.sum(weights))
+        mean_g = float(np.sum(weights * transformed)) / total_w
+        return float(np.sum(weights * (transformed - mean_g) ** 2))
+
+    # Regime 1 (low concentration, Rbar < 0.45): arcsine variance-stabilizing transform.
+    if pooled_rbar < 0.45:
+        scaled = np.sqrt(3.0 / 2.0) * group_rbar
+        if np.all(np.abs(scaled) <= 1.0):
+            stat = _weighted_dispersion(np.arcsin(scaled), (4.0 / 3.0) * (group_sizes - 4.0))
+            regime = "arcsine-transformed resultant lengths (Rbar < 0.45)"
+            return {"statistic": stat, "df": k_groups - 1, "p_value": float(chi2.sf(stat, k_groups - 1)), "method": regime}
+
+    # Regime 2 (intermediate concentration, 0.45 <= Rbar <= 0.70): arcsinh variance-stabilizing transform.
+    if 0.45 <= pooled_rbar <= 0.70:
+        stat = _weighted_dispersion(np.arcsinh((group_rbar - 1.089) / 0.258), (group_sizes - 3.0) / 0.798)
+        regime = "arcsinh-transformed resultant lengths (0.45 <= Rbar <= 0.7)"
+        return {"statistic": stat, "df": k_groups - 1, "p_value": float(chi2.sf(stat, k_groups - 1)), "method": regime}
+
+    # Regime 3 (high concentration, Rbar > 0.70, or fallback when arcsine domain is exceeded): Bartlett-type circular-variance test.
+    group_r = group_rbar * group_sizes
+    df_group = group_sizes - 1.0
+    df_pooled = float(n_total - k_groups)
+    bartlett_factor = 1.0 + (float(np.sum(1.0 / df_group)) - 1.0 / df_pooled) / (3.0 * (k_groups - 1))
+    pooled_var = (n_total - float(np.sum(group_r))) / df_pooled
+    group_var = (group_sizes - group_r) / df_group
+    stat = float((df_pooled * math.log(pooled_var) - float(np.sum(df_group * np.log(group_var)))) / bartlett_factor)
+    regime = "Bartlett-type test on circular variances (Rbar > 0.7)"
+    return {"statistic": stat, "df": k_groups - 1, "p_value": float(chi2.sf(stat, k_groups - 1)), "method": regime}
 
 
 @operation(domain="morphometrics", summary="Watson-Williams test of equal mean directions in two or more samples",
@@ -516,7 +524,7 @@ def watson_williams(angles, groups, *, unit: Literal["degrees", "radians"] = "de
     A parametric test for von Mises samples with a common concentration. `angles` holds all values and
     `groups` one label per value (or, when `angles` is a one-variable table, the name of a metadata column). Fields: `statistic` (F), `uncorrected_statistic` (F / g),
     `correction_factor` g, `df`, `p_value`, `kappa` (combined-sample ML estimate), a per-group `table`, and
-    `concentration_test`, a test of equal concentrations (as R circular's equal.kappa.test). The test is unreliable when kappa is
+    `concentration_test`, a three-regime test of equal concentrations (Mardia & Jupp 1999 §7.4; Jammalamadaka & SenGupta 2001 §5.3). The test is unreliable when kappa is
     small (below 2 for two groups, 1 for more; a warning is raised) or concentrations differ (a warning
     when the concentration test gives p < 0.05); then prefer `watson_u2` for two samples.
 

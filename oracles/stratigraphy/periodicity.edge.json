@@ -1,0 +1,249 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_spectral.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "continuous",
+   "operation": "walsh_spectrum",
+   "steps": [
+    {
+     "op": "walsh_spectrum",
+     "id": "out",
+     "args": {
+      "x": [
+       0,
+       1,
+       0.5,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "not_ordinal"
+  },
+  {
+   "id": "empty-windows",
+   "operation": "wwz",
+   "steps": [
+    {
+     "op": "wwz",
+     "id": "out",
+     "args": {
+      "x": [
+       3.0,
+       4.121320343559642,
+       4.0,
+       4.121320343559643,
+       3.0000000000000004,
+       -0.12132034355964239,
+       -2.0,
+       -0.12132034355964283,
+       2.999999999999999,
+       4.121320343559642,
+       4.0,
+       4.1213203435596455,
+       3.000000000000001,
+       -0.12132034355964372,
+       -2.0,
+       -0.1213203435596455
+      ],
+      "frequencies": [
+       1
+      ],
+      "centers": [
+       1000
+      ]
+     }
+    }
+   ],
+   "raises": "no_support"
+  },
+  {
+   "id": "nyquist",
+   "operation": "sinusoidal_regression",
+   "steps": [
+    {
+     "op": "sinusoidal_regression",
+     "id": "out",
+     "args": {
+      "x": [
+       3.0,
+       4.121320343559642,
+       4.0,
+       4.121320343559643,
+       3.0000000000000004,
+       -0.12132034355964239,
+       -2.0,
+       -0.12132034355964283,
+       2.999999999999999,
+       4.121320343559642,
+       4.0,
+       4.1213203435596455,
+       3.000000000000001,
+       -0.12132034355964372,
+       -2.0,
+       -0.1213203435596455
+      ],
+      "periods": [
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "aliased_periods"
+  },
+  {
+   "id": "aliased",
+   "operation": "matching_pursuit",
+   "steps": [
+    {
+     "op": "matching_pursuit",
+     "id": "out",
+     "args": {
+      "x": [
+       3.0,
+       4.121320343559642,
+       4.0,
+       4.121320343559643,
+       3.0000000000000004,
+       -0.12132034355964239,
+       -2.0,
+       -0.12132034355964283,
+       2.999999999999999,
+       4.121320343559642,
+       4.0,
+       4.1213203435596455,
+       3.000000000000001,
+       -0.12132034355964372,
+       -2.0,
+       -0.1213203435596455
+      ],
+      "frequencies": [
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "aliased_periods"
+  },
+  {
+   "id": "window",
+   "operation": "laplace_trend",
+   "steps": [
+    {
+     "op": "laplace_trend",
+     "id": "out",
+     "args": {
+      "x": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "window": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_window"
+  },
+  {
+   "id": "coincident",
+   "operation": "prahl_test",
+   "steps": [
+    {
+     "op": "prahl_test",
+     "id": "out",
+     "args": {
+      "x": [
+       5,
+       5,
+       5,
+       5,
+       5
+      ]
+     }
+    }
+   ],
+   "raises": "zero_span"
+  },
+  {
+   "id": "negative-p",
+   "operation": "event_spectrum",
+   "steps": [
+    {
+     "op": "event_spectrum",
+     "id": "out",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "periods": [
+       -1
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_grid"
+  },
+  {
+   "id": "repeats",
+   "operation": "autoassociation",
+   "steps": [
+    {
+     "op": "autoassociation",
+     "id": "out",
+     "args": {
+      "x": [
+       1,
+       1,
+       2,
+       3
+      ],
+      "no_repeats": true
+     }
+    }
+   ],
+   "raises": "invalid_transition"
+  },
+  {
+   "id": "empty-vector",
+   "operation": "mantel_correlogram",
+   "steps": [
+    {
+     "op": "mantel_correlogram",
+     "id": "out",
+     "args": {
+      "x": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "empty_sample"
+  }
+ ]
+}

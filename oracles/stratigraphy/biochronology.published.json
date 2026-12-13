@@ -1,0 +1,165 @@
+{
+ "operation": "rasc",
+ "class": "published",
+ "source": {
+  "table": "GSC Open File 922 pp. 6\u20137 cumulative matrix and presort table and p. 15, Phi^-1(4.5/6). Constructed sections realise the printed cumulative counts. https://publications.gc.ca/collections/collection_2018/rncan-nrcan/m183-2/M183-2-922-eng.pdf#page=12"
+ },
+ "cases": [
+  {
+   "id": "gsc-presort",
+   "evidence": "shared-definition",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        0,
+        null,
+        1,
+        null,
+        2,
+        null
+       ],
+       [
+        1,
+        null,
+        0,
+        null,
+        2,
+        null
+       ],
+       [
+        1,
+        null,
+        0,
+        null,
+        2,
+        null
+       ],
+       [
+        1,
+        null,
+        0,
+        null,
+        2,
+        null
+       ],
+       [
+        0,
+        null,
+        0,
+        null,
+        1,
+        null
+       ],
+       [
+        1,
+        null,
+        0,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        1,
+        null,
+        1,
+        null
+       ],
+       [
+        null,
+        null,
+        1,
+        null,
+        0,
+        null
+       ]
+      ],
+      "section_ids": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "taxa": [
+       "A",
+       "B",
+       "C"
+      ],
+      "layout": "events",
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "rasc",
+     "id": "r",
+     "args": {
+      "x": "@s"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.scores.FAD A",
+     "compare": "exact",
+     "value": [
+      0,
+      4.5,
+      0
+     ]
+    },
+    {
+     "path": "r.scores.FAD B",
+     "compare": "exact",
+     "value": [
+      1.5,
+      0,
+      1.5
+     ]
+    },
+    {
+     "path": "r.scores.FAD C",
+     "compare": "exact",
+     "value": [
+      5,
+      5.5,
+      0
+     ]
+    },
+    {
+     "path": "r.ranking.index",
+     "compare": "exact",
+     "value": [
+      "FAD B",
+      "FAD A",
+      "FAD C"
+     ]
+    },
+    {
+     "path": "r.ranking.presort",
+     "compare": "exact",
+     "value": [
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "path": "r.direct.FAD A.1",
+     "value": 0.674,
+     "rtol": 0,
+     "atol": 0.0005,
+     "reason": "half unit in final printed place"
+    }
+   ]
+  }
+ ]
+}

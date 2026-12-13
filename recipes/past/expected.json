@@ -286,6 +286,89 @@
    }
   ]
  },
+ "case06_cladistics.py": {
+  "checks": [
+   {
+    "key": "matrix",
+    "equals": [
+     9,
+     24
+    ],
+    "source": "Study 6 inputs, 13!! resolved trees and cladmpr.gif"
+   },
+   {
+    "key": "mpts",
+    "equals": 1,
+    "source": "Study 6 inputs, 13!! resolved trees and cladmpr.gif"
+   },
+   {
+    "key": "length",
+    "equals": 42,
+    "source": "Study 6 inputs, 13!! resolved trees and cladmpr.gif"
+   },
+   {
+    "key": "searched",
+    "equals": 135135,
+    "source": "Study 6 inputs, 13!! resolved trees and cladmpr.gif"
+   },
+   {
+    "key": "same_optimum",
+    "equals": true,
+    "source": "Study 6 inputs, 13!! resolved trees and cladmpr.gif"
+   },
+   {
+    "key": "mammals",
+    "equals": [
+     20,
+     64
+    ],
+    "source": "Study 6 inputs, 13!! resolved trees and cladmpr.gif"
+   },
+   {
+    "key": "wagner",
+    "equals": 48,
+    "source": "phangorn Sankoff score on Fitch tree and independent ratchet, cycle3_cladistics_oracles.R"
+   },
+   {
+    "key": "same_topology",
+    "equals": true,
+    "source": "phangorn Sankoff score on Fitch tree and independent ratchet, cycle3_cladistics_oracles.R"
+   },
+   {
+    "key": "length_tbr",
+    "equals": 71,
+    "source": "phangorn Sankoff score on Fitch tree and independent ratchet, cycle3_cladistics_oracles.R"
+   },
+   {
+    "key": "H_gains",
+    "equals": [
+     "Lermontovia",
+     "Paradoxides"
+    ],
+    "source": "Study 6 suggested history, cladrecon.gif"
+   },
+   {
+    "key": "H_steps",
+    "equals": 4,
+    "source": "Study 6 suggested history, cladrecon.gif"
+   },
+   {
+    "key": "bootstrap",
+    "equals": 50,
+    "source": "Study 6 tips, majority support for both named groups in the seeded exercise"
+   },
+   {
+    "key": "majorities",
+    "equals": true,
+    "source": "Study 6 tips, majority support for both named groups in the seeded exercise"
+   },
+   {
+    "key": "shared",
+    "equals": true,
+    "source": "Study 6 cladconsensus.gif, selected strict clades only"
+   }
+  ]
+ },
  "case07_hirnantian_biogeography.py": {
   "checks": [
    {
@@ -972,6 +1055,154 @@
     "key": "n",
     "equals": 335,
     "source": "composite.dat: 335 samples over the last 1 Myr at 3 kyr spacing"
+   }
+  ]
+ },
+ "case14_alveolinids.py": {
+  "checks": [
+   {
+    "key": "dimensions",
+    "equals": [
+     11,
+     41,
+     15
+    ],
+    "source": "Study 14, input dimensions"
+   },
+   {
+    "key": "weak",
+    "equals": {
+     "2": [
+      "2"
+     ],
+     "6": [
+      "9"
+     ]
+    },
+    "source": "study14tips.html"
+   },
+   {
+    "key": "associations",
+    "equals": [
+     [
+      "aramea",
+      "avellana"
+     ],
+     [
+      "avellana",
+      "pasticillata",
+      "solida"
+     ],
+     [
+      "decipiens",
+      "laxa",
+      "pasticillata",
+      "pisiformis",
+      "solida",
+      "subpyreneica"
+     ],
+     [
+      "decipiens",
+      "dedolia",
+      "globosa",
+      "montanarii",
+      "moussoulensis",
+      "pasticillata",
+      "pisiformis",
+      "solida",
+      "subpyreneica"
+     ],
+     [
+      "decipiens",
+      "dedolia",
+      "globosa",
+      "leupoldi",
+      "montanarii",
+      "moussoulensis",
+      "pisiformis",
+      "solida",
+      "subpyreneica"
+     ],
+     [
+      "aragonensis",
+      "decipiens",
+      "globosa",
+      "leupoldi",
+      "montanarii",
+      "pisiformis",
+      "subpyreneica"
+     ],
+     [
+      "aragonensis",
+      "decipiens",
+      "globosa",
+      "guidonis",
+      "leupoldi",
+      "montanarii"
+     ]
+    ],
+    "source": "PAST 5.4 manual p.285 chart in ascending UA order"
+   },
+   {
+    "key": "cycle",
+    "equals": [
+     [
+      "decipiens",
+      "dedolia",
+      "montanarii",
+      "pasticillata",
+      "pisiformis",
+      "subpyreneica"
+     ],
+     [
+      "dedolia",
+      "leupoldi",
+      "montanarii",
+      "moussoulensis",
+      "subpyreneica"
+     ],
+     [
+      "globosa",
+      "montanarii",
+      "pasticillata",
+      "subpyreneica"
+     ],
+     [
+      "leupoldi",
+      "solida",
+      "subpyreneica"
+     ]
+    ],
+    "source": "Independent subset enumeration with transitive closure on across-section pair counts. Study 14 reports four cliques."
+   },
+   {
+    "key": "contradictions",
+    "equals": [
+     22,
+     15
+    ],
+    "source": "study14tips.html"
+   },
+   {
+    "key": "components",
+    "equals": [
+     1,
+     0
+    ],
+    "source": "study14tips.html and clique graph"
+   },
+   {
+    "key": "difference",
+    "value": [
+     1.167,
+     1,
+     0.6111,
+     0.2222,
+     0.4762,
+     0.4524
+    ],
+    "atol": 0.0005,
+    "source": "PAST 5.4 manual p.285, half last place of least precise D"
    }
   ]
  }

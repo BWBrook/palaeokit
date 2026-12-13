@@ -1,0 +1,83 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_factors.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "flat",
+   "operation": "species_packing",
+   "steps": [
+    {
+     "op": "species_packing",
+     "id": "out",
+     "args": {
+      "gradient": [
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "abundance": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "no_response"
+  },
+  {
+   "id": "negative",
+   "operation": "species_packing",
+   "steps": [
+    {
+     "op": "species_packing",
+     "id": "out",
+     "args": {
+      "gradient": [
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "abundance": [
+       -4,
+       -3,
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_abundance"
+  }
+ ]
+}

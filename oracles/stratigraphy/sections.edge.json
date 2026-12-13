@@ -1,0 +1,201 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_sections.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "reversed",
+   "operation": "sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "out",
+     "args": {
+      "values": [
+       [
+        1,
+        0
+       ]
+      ],
+      "layout": "events",
+      "taxa": [
+       "x"
+      ],
+      "section_ids": [
+       "X"
+      ],
+      "direction": "bottom_up"
+     }
+    }
+   ],
+   "raises": "reversed_range"
+  },
+  {
+   "id": "unknown",
+   "operation": "exclude_horizons",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "section_ids": [
+       "x",
+       "x",
+       "x"
+      ],
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "top_down"
+     }
+    },
+    {
+     "op": "exclude_horizons",
+     "id": "out",
+     "args": {
+      "x": "@s",
+      "horizons": "h4",
+      "reason": "test"
+     }
+    }
+   ],
+   "raises": "unknown_horizon"
+  },
+  {
+   "id": "unpaired",
+   "operation": "convert_sections",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        1,
+        null
+       ]
+      ],
+      "layout": "events",
+      "taxa": [
+       "x"
+      ],
+      "section_ids": [
+       "X"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "convert_sections",
+     "id": "out",
+     "args": {
+      "x": "@s"
+     }
+    }
+   ],
+   "raises": "incomplete_range"
+  },
+  {
+   "id": "companion",
+   "operation": "read_sections",
+   "steps": [
+    {
+     "op": "read_sections",
+     "id": "out",
+     "args": {
+      "source": "X 1 2\n",
+      "format": "rasc",
+      "direction": "top_down"
+     }
+    }
+   ],
+   "raises": "missing_companion"
+  },
+  {
+   "id": "wrong-layout",
+   "operation": "unitary_associations",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "e",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        1,
+        2
+       ]
+      ],
+      "section_ids": [
+       "x"
+      ],
+      "layout": "events",
+      "taxa": [
+       "A",
+       "B"
+      ],
+      "direction": "top_down"
+     }
+    },
+    {
+     "op": "unitary_associations",
+     "id": "out",
+     "args": {
+      "x": "@e"
+     }
+    }
+   ],
+   "raises": "invalid_sections"
+  },
+  {
+   "id": "empty",
+   "operation": "unitary_associations",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "s",
+     "args": {
+      "values": [
+       [
+        0
+       ]
+      ],
+      "section_ids": [
+       "X"
+      ],
+      "taxa": [
+       "a"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "unitary_associations",
+     "id": "out",
+     "args": {
+      "x": "@s"
+     }
+    }
+   ],
+   "raises": "empty_sections"
+  }
+ ]
+}

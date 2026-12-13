@@ -1,0 +1,99 @@
+[
+ {
+  "id": "1ec3e7d8555fcc0d67cc1badd4bc6a09d92613015e483aa54d4c35a119bfa400",
+  "operation": "read_past",
+  "package": "palaeokit 1.1.0",
+  "maturity": "cross-checked",
+  "args": {
+   "source": {
+    "$input": "a39a2ec7ef405623efdac5e5cd2b9be7dd38e5ca98c4fe9efa4dab2cda076f37"
+   },
+   "kind": "counts",
+   "basis": null,
+   "partial": false,
+   "orientation": "samples_by_taxa",
+   "metadata": null,
+   "positions": null,
+   "duplicate_ids": "error"
+  },
+  "conventions": [],
+  "inputs": {
+   "source": "a39a2ec7ef405623efdac5e5cd2b9be7dd38e5ca98c4fe9efa4dab2cda076f37"
+  },
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "8039a435c47639dc2eb78da071f4ca49d37cfc056cf24d71d7e4af9ae2eb4c02",
+  "operation": "dca",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "1ec3e7d8555fcc0d67cc1badd4bc6a09d92613015e483aa54d4c35a119bfa400"
+   },
+   "dimensions": 2,
+   "segments": 26,
+   "rescale": true,
+   "downweight": false
+  },
+  "conventions": [
+   "Hill\u2013Gauch segment detrending and four nonlinear turnover-rescaling cycles",
+   "Oksanen\u2013Minchin smoothing over empty segments; site and species scores share a mass-weighted origin",
+   "eigenvalues are post-rescaling variance ratios; decorana_values are detrended roots; additive_eigenvalues partition inertia"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "1ec3e7d8555fcc0d67cc1badd4bc6a09d92613015e483aa54d4c35a119bfa400"
+  }
+ },
+ {
+  "id": "1ac0a2dec6a9fedcee1c898dd37be1a6402a05dcbbcf4b6b058c55d1e9131ae1",
+  "operation": "glm",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": [
+    0.0,
+    0.2727272727272727,
+    0.5454545454545454,
+    0.8181818181818181,
+    1.0909090909090908,
+    1.3636363636363635,
+    1.6363636363636362,
+    1.909090909090909,
+    2.1818181818181817,
+    2.454545454545454,
+    2.727272727272727,
+    3.0
+   ],
+   "y": [
+    1.0,
+    2.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    7.0,
+    8.0,
+    11.0,
+    13.0,
+    16.0,
+    20.0
+   ],
+   "family": "poisson",
+   "link": "log",
+   "trials": null,
+   "response": "proportion",
+   "max_iter": 100,
+   "tolerance": 1e-09
+  },
+  "conventions": [
+   "Fit an intercept by IRLS. The omnibus test uses an intercept-only null: Gaussian scaled deviance and F, likelihood-ratio G otherwise. Gamma AIC profiles shape by maximum likelihood."
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {}
+ }
+]

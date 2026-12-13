@@ -82,7 +82,7 @@ def archives(wheel, sdist, version):
         wheel_ok = (len(names) == len(set(names)) and set(names) == source_files | metadata_files
                     and not any(stat.S_ISLNK(member.external_attr >> 16) for member in z.infolist()))
     prefix = f"palaeokit-{version}/"
-    docs = {"docs/conventions.md", "docs/adding-operations.md", "docs/cycle-2-plan.md"}
+    docs = {"docs/conventions.md", "docs/adding-operations.md", "docs/cycle-2-plan.md", "docs/cycle-3-plan.md", "CITATION.cff"}
     files = {prefix + s for s in docs | {"PKG-INFO", ".gitignore", "pyproject.toml", "README.md", "LICENSE", "LICENSE-CONTENT", "THIRD_PARTY.md"}}
     files.update(prefix + "src/" + s for s in source_files)
     with tarfile.open(sdist, "r:gz") as t:
@@ -165,7 +165,7 @@ def main():
                                  "installed_modules": json.loads(lines[-1]) if lines and suite.returncode == 0 else {}}
         a = report["artifacts"]
         report["gate_passed"] = (a["wheel_members_match"] and a["sdist_members_match"]
-                                 and a["wheel_bytes"] < 500_000 and a["sdist_bytes"] < 650_000
+                                 and a["wheel_bytes"] < 625_000 and a["sdist_bytes"] < 750_000
                                  and installed == ["numpy", "palaeokit", "scipy"] and max(timings) < 300 and not report["eager_imports"]
                                  and core["version"] == version and Path(core["file"]).resolve().is_relative_to(scratch / "minimal")
                                  and not core["forbidden_imported"] and core["plot_refusal"] == "matplotlib_missing"

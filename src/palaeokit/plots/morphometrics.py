@@ -275,3 +275,19 @@ def cla_plot(result, ax=None):
     ax.plot(x, tbl["count"], marker="o", color=PALETTE[0])
     tidy(ax, "Pair distance", "Number of pairs")
     return fig, ax
+
+
+def spiral(result, ax=None, *, figsize=(5.2,5.2)):
+    """Observed trace, fitted spiral and estimated or supplied centre."""
+    fig, ax = axes(ax,figsize=figsize)
+    angle = np.linspace(0.,2*np.pi*result.turns,min(50000,max(256,int(result.turns*160))))
+    radius = (result.a*np.exp(result.b*angle) if result.model=="logarithmic" else result.a+result.b*angle)
+    bearing = result.start_angle + (angle if result.handedness=="counterclockwise" else -angle)
+    x,y = result.center
+    ax.plot(x+radius*np.cos(bearing),y+radius*np.sin(bearing),lw=1.6,color=PALETTE[0],label="Fitted")
+    ax.scatter(*result.points.T,s=12,color=PALETTE[4],label="Observed")
+    ax.plot(x,y,"+",ms=10,color=PALETTE[1],label="Centre")
+    ax.set_aspect("equal",adjustable="datalim")
+    ax.legend(frameon=False,fontsize=8)
+    tidy(ax,"x","y")
+    return fig,ax

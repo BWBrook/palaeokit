@@ -2,10 +2,11 @@
 
 Short, runnable scripts (at most 40 lines each) that answer a real question with `palaeokit`.
 
-- `past/caseNN_*.py`: 12 of the 14 case studies of Hammer, Harper & Ryan (2001), *PAST:
+- `past/caseNN_*.py` covers all 14 case studies of Hammer, Harper & Ryan (2001), *PAST:
   Paleontological statistics software package for education and data analysis*, Palaeontologia
-  Electronica 4(1). Case 6 (cladistics) and case 14 (unitary associations) are outside Cycle 1;
-  cases 9 and 10 use correspondence analysis where the original used detrended correspondence
+  Electronica 4(1). Case 6 compares resolved cladograms, character reconstructions and clade
+  support. Case 14 compares unitary associations with and without a suspect horizon.
+  Cases 9 and 10 use correspondence analysis where the original used detrended correspondence
   analysis.
 - `analyses/*.py`: the core question of each of the seven worked analyses under `analyses/`.
 

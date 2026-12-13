@@ -1,0 +1,151 @@
+{
+ "operation": "disparity",
+ "table": {
+  "index_name": "group",
+  "index": [
+   "g1",
+   "g2"
+  ],
+  "columns": {
+   "sum_variance": [
+    0.00035877124115384047,
+    0.0005474560637764436
+   ],
+   "mean_variance": [
+    7.17542482307681e-05,
+    0.00010949121275528873
+   ],
+   "sum_range": [
+    0.06312801954332183,
+    0.078114300691251
+   ],
+   "mean_range": [
+    0.012625603908664365,
+    0.0156228601382502
+   ],
+   "sum_distance": [
+    0.08001272733253947,
+    0.09567580245031944
+   ],
+   "mean_distance": [
+    0.02667090911084649,
+    0.03189193415010648
+   ]
+  }
+ },
+ "group_sizes": [
+  3,
+  3
+ ],
+ "rarefied": null,
+ "rarefy_to": null,
+ "bootstrap_low": {
+  "index_name": "group",
+  "index": [
+   "g1",
+   "g2"
+  ],
+  "columns": {
+   "sum_variance": [
+    9.027796614315216e-37,
+    0.0
+   ],
+   "mean_variance": [
+    1.8055593228630432e-37,
+    0.0
+   ],
+   "sum_range": [
+    0.0,
+    0.0
+   ],
+   "mean_range": [
+    0.0,
+    0.0
+   ],
+   "sum_distance": [
+    0.0,
+    0.0
+   ],
+   "mean_distance": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "bootstrap_high": {
+  "index_name": "group",
+  "index": [
+   "g1",
+   "g2"
+  ],
+  "columns": {
+   "sum_variance": [
+    0.00035877124115384047,
+    0.0005474560637764436
+   ],
+   "mean_variance": [
+    7.17542482307681e-05,
+    0.00010949121275528873
+   ],
+   "sum_range": [
+    0.06312801954332183,
+    0.078114300691251
+   ],
+   "mean_range": [
+    0.012625603908664365,
+    0.0156228601382502
+   ],
+   "sum_distance": [
+    0.08001272733253949,
+    0.09567580245031945
+   ],
+   "mean_distance": [
+    0.026670909110846495,
+    0.031891934150106487
+   ]
+  }
+ },
+ "negative_eigenvalues": [],
+ "data_type": "coordinates",
+ "warnings": [],
+ "diagnostics": [],
+ "record": {
+  "id": "df5845d79394a85b27808cbdf7f72d77dfa27a008e104550c2c44a4587e453d1",
+  "operation": "disparity",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$input": "6a800d391c717a9ce78c9cc7bcccd49d2b7e89dd52ea6b0a7e06fdc0e6990cb6"
+   },
+   "data_type": "coordinates",
+   "groups": [
+    "g1",
+    "g1",
+    "g1",
+    "g2",
+    "g2",
+    "g2"
+   ],
+   "rarefy_to": null,
+   "draws": 99,
+   "bootstrap": 49,
+   "confidence": 0.95,
+   "seed": 11
+  },
+  "conventions": [
+   "sample variances use n\u22121; discrete characters use Hamming dissimilarities and their positive PCoA axes",
+   "rarefaction samples specimens without replacement; bootstrap samples with replacement"
+  ],
+  "inputs": {
+   "x": "6a800d391c717a9ce78c9cc7bcccd49d2b7e89dd52ea6b0a7e06fdc0e6990cb6"
+  },
+  "rng": {
+   "seed": 11,
+   "seed_drawn": false,
+   "bit_generator": "PCG64",
+   "numpy": "2.5.4"
+  },
+  "parents": {}
+ }
+}

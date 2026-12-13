@@ -10,12 +10,15 @@ two small example datasets with attribution (below) and fetches the rest.
 
 ## Numerical comparators
 
-The MIT implementations of detrended correspondence analysis, PAM clustering
-and REDFIT use published mathematical methods. Their R comparators, vegan,
-cluster and dplR, are GPL-licensed. The only material taken from these packages
-is their frozen numerical output in `oracles/`. The comparator source code
-stays with the original packages. Each fixture names the generator and package
-version needed to reproduce its measurements.
+All MIT-licensed implementations in `src/palaeokit/` and `scripts/` derive from
+published primary mathematical methods and textbooks (cited in `docs/conventions.md`
+and module docstrings). Many offline CRAN R comparators recorded in
+`references/r/renv.lock`—including `vegan`, `cluster`, `dplR`, `circular`,
+`phangorn`, `strap`, `geomorph`, `Morpho`, `Momocs`, `rioja`, `psych`, and
+`GPArotation`—are GPL-licensed. The only material taken from these packages is
+their frozen numerical reference output in `oracles/`. No comparator source code
+is ported, translated, or bundled here; each oracle fixture records the offline
+generator script and exact package version needed to reproduce its measurements.
 
 ## PAST
 

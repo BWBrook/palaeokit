@@ -1,0 +1,126 @@
+[
+ {
+  "id": "5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c",
+  "operation": "landmarks",
+  "package": "palaeokit 1.1.0",
+  "maturity": "cross-checked",
+  "args": {
+   "x": {
+    "$input": "be5216332703e85f4e9cf3059348556f81a6de70f5d3d9d61c6a30483673c800"
+   },
+   "specimens": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "landmark_names": null,
+   "metadata": null,
+   "dimensions": null
+  },
+  "conventions": [],
+  "inputs": {
+   "x": "be5216332703e85f4e9cf3059348556f81a6de70f5d3d9d61c6a30483673c800"
+  },
+  "rng": null,
+  "parents": {}
+ },
+ {
+  "id": "b5e9be8031553721a8b7076797f7da870b65a536995c6365f4e335115f4de843",
+  "operation": "procrustes",
+  "package": "palaeokit 1.1.0",
+  "maturity": "cross-checked",
+  "args": {
+   "x": {
+    "$parent": "5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c"
+   },
+   "reflection": false,
+   "tolerance": 1e-10,
+   "max_iterations": 1000,
+   "scaling": "partial"
+  },
+  "conventions": [
+   "partial generalised Procrustes superimposition: centre, scale each specimen to unit centroid size, rotate to the consensus, re-estimate the consensus as the mean rescaled to unit size, iterate until the consensus changes by less than `tolerance` (an iterative fit as the PAST manual describes, after Rohlf & Slice 1990)",
+   "reflection=False allows proper rotations only (as R shapes::procGPA); PAST allows mirroring as an option",
+   "procrustes_distance = ||Z_i - M|| between unit-size aligned specimen and unit-size consensus (partial Procrustes distance); rho = 2 asin(distance/2) is the Riemannian shape distance",
+   "tangent coordinates X(I - m m') projected at the consensus m (PAST manual); PCA of the centred tangent coordinates with N - 1 divisor, eigenvector signs fixed so the largest loading is positive",
+   "overall orientation follows the first specimen; compare aligned sets by distances or Gram matrices"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c"
+  }
+ },
+ {
+  "id": "170d92f51e246f1163e870bb53e6ec81b090f0425753e8b8b816b718529764ec",
+  "operation": "shape_regression",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c"
+   },
+   "covariate": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0
+   ],
+   "align": true,
+   "groups": null
+  },
+  "conventions": [
+   "project aligned preshapes into the GPA tangent plane; optional groups centre the covariate and coordinates within groups",
+   "residual shape components are PCs after orthogonal projection off the unit common slope"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "5b68b55265e4a4a4c5d6eee89aae9c0dca0cc7770387282911ce1812dde4897c"
+  }
+ },
+ {
+  "id": "df5845d79394a85b27808cbdf7f72d77dfa27a008e104550c2c44a4587e453d1",
+  "operation": "disparity",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$input": "6a800d391c717a9ce78c9cc7bcccd49d2b7e89dd52ea6b0a7e06fdc0e6990cb6"
+   },
+   "data_type": "coordinates",
+   "groups": [
+    "g1",
+    "g1",
+    "g1",
+    "g2",
+    "g2",
+    "g2"
+   ],
+   "rarefy_to": null,
+   "draws": 99,
+   "bootstrap": 49,
+   "confidence": 0.95,
+   "seed": 11
+  },
+  "conventions": [
+   "sample variances use n\u22121; discrete characters use Hamming dissimilarities and their positive PCoA axes",
+   "rarefaction samples specimens without replacement; bootstrap samples with replacement"
+  ],
+  "inputs": {
+   "x": "6a800d391c717a9ce78c9cc7bcccd49d2b7e89dd52ea6b0a7e06fdc0e6990cb6"
+  },
+  "rng": {
+   "seed": 11,
+   "seed_drawn": false,
+   "bit_generator": "PCG64",
+   "numpy": "2.5.4"
+  },
+  "parents": {}
+ }
+]

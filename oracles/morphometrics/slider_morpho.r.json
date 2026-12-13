@@ -1,0 +1,369 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle3_sliders_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "Morpho": "2.13",
+      "geomorph": "4.1.2",
+      "jsonlite": "2.0.0"
+    },
+    "note": "Morpho::slider2d on equal and opposite offsets from a midpoint, one straight slider. bending gpagen signed normal offsets under 0, 45, 90 degrees of global rotation 0.12309812, 1.7785848e-16, -0.12690173 . Exclude this non-equivariant comparator. procrustes gpagen signed normal offsets under 0, 45, 90 degrees of global rotation 0.17822276, 1.7458194e-16, -0.18513016 . Exclude this non-equivariant comparator. gpagen ProcD=TRUE. First specimen, first slider, absolute chord-fraction errors with GPA target normalised 0.0017229 or raw 3.5334e-06 (norm 0.99373195). Specimen-one alignment and raw initial target, step 1 maximum centred unit Gram error 2.22e-16. Specimen-one alignment and raw initial target, step 9 maximum centred unit Gram error 2.776e-16. Morpho::slider2d on three adjacent sliders, both individual specimens. Opposite shears to convergence (bending), then a distinct arc for one coupled step (bending and Procrustes). The one-step probes deliberately do not converge."
+  },
+  "cases": [
+    {
+      "id": "slider-bending",
+      "steps": [
+        {
+          "id": "s",
+          "op": "slide_semilandmarks",
+          "args": {
+            "x": [
+              [
+                [0, 0],
+                [0.75, 0],
+                [2, 0],
+                [2, 2],
+                [0, 2]
+              ],
+              [
+                [0, 0],
+                [1.25, 0],
+                [2, 0],
+                [2, 2],
+                [0, 2]
+              ],
+              [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [2, 2],
+                [0, 2]
+              ]
+            ],
+            "curves": [0, 1, 2],
+            "method": "bending",
+            "tolerance": 9.9999999999999998e-13
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "s.values",
+          "value": [
+            [
+              [0, 0],
+              [1.0000000000000004, 0],
+              [2, 0],
+              [2, 2],
+              [0, 2]
+            ],
+            [
+              [0, 0],
+              [1.0000000000000004, 0],
+              [2, 0],
+              [2, 2],
+              [0, 2]
+            ],
+            [
+              [0, 0],
+              [1.0000000000000004, 0],
+              [2, 0],
+              [2, 2],
+              [0, 2]
+            ]
+          ],
+          "rtol": 1e-10,
+          "atol": 1e-10,
+          "reason": "Convergence of two independent sequences of tangent updates at unit scale"
+        }
+      ],
+      "operation": "slide_semilandmarks"
+    },
+    {
+      "id": "slider-procrustes",
+      "steps": [
+        {
+          "id": "s",
+          "op": "slide_semilandmarks",
+          "args": {
+            "x": [
+              [
+                [0, 0],
+                [0.75, 0],
+                [2, 0],
+                [2, 2],
+                [0, 2]
+              ],
+              [
+                [0, 0],
+                [1.25, 0],
+                [2, 0],
+                [2, 2],
+                [0, 2]
+              ],
+              [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [2, 2],
+                [0, 2]
+              ]
+            ],
+            "curves": [0, 1, 2],
+            "method": "procrustes",
+            "tolerance": 9.9999999999999998e-13
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "s.values",
+          "value": [
+            [
+              [3.3306690738754696e-16, 0],
+              [0.99999999999838463, 4.4408920985006262e-16],
+              [1.9999999999999998, 1.1102230246251565e-16],
+              [1.9999999999999993, 2.0000000000000018],
+              [4.4408920985006262e-16, 2.0000000000000009]
+            ],
+            [
+              [-1.5543122344752192e-15, -1.1102230246251565e-16],
+              [1.0000000000009861, -2.2204460492503131e-16],
+              [1.9999999999999989, -1.1102230246251565e-16],
+              [1.9999999999999996, 1.9999999999999996],
+              [-1.5543122344752192e-15, 1.9999999999999996]
+            ],
+            [
+              [3.3306690738754696e-16, -1.1102230246251565e-16],
+              [0.99999999999968625, 1.1102230246251565e-16],
+              [2, -1.1102230246251565e-16],
+              [2, 1.9999999999999996],
+              [9.9920072216264089e-16, 2]
+            ]
+          ],
+          "rtol": 1e-10,
+          "atol": 1e-10,
+          "reason": "Convergence of two independent sequences of tangent updates at unit scale"
+        }
+      ],
+      "operation": "slide_semilandmarks"
+    },
+    {
+      "id": "curved-shear-bending",
+      "steps": [
+        {
+          "id": "s",
+          "op": "slide_semilandmarks",
+          "args": {
+            "x": [
+              [
+                [-2, -0.23999999999999999],
+                [2, 0.23999999999999999],
+                [-2.23, 1.95],
+                [2.77, 2.5499999999999998],
+                [-1.29, -1.23],
+                [-0.23999999999999999, -2],
+                [0.70999999999999996, -1.27]
+              ],
+              [
+                [-2, 0.23999999999999999],
+                [2, -0.23999999999999999],
+                [-2.77, 2.5499999999999998],
+                [2.23, 1.95],
+                [-0.70999999999999996, -1.27],
+                [0.23999999999999999, -2],
+                [1.29, -1.23]
+              ]
+            ],
+            "curves": [0, 4, 5, 6, 1],
+            "method": "bending",
+            "max_iter": 100,
+            "tolerance": 9.9999999999999998e-13
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "s.values",
+          "value": [
+            [
+              [-2, -0.23999999999999999],
+              [2, 0.23999999999999999],
+              [-2.23, 1.95],
+              [2.77, 2.5499999999999998],
+              [-1.1499999999999997, -1.3700000000000003],
+              [-0.23999999999999957, -2],
+              [0.85000000000000031, -1.1299999999999997]
+            ],
+            [
+              [-2, 0.23999999999999999],
+              [2, -0.23999999999999999],
+              [-2.77, 2.5499999999999998],
+              [2.23, 1.95],
+              [-0.84999999999999953, -1.1300000000000003],
+              [0.24000000000000052, -2],
+              [1.1500000000000004, -1.3699999999999997]
+            ]
+          ],
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Individual coordinates, allowing numerical differences in the TPS solve"
+        },
+        {
+          "path": "s.attrs.sliding.converged",
+          "value": true,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic",
+          "compare": "exact"
+        }
+      ],
+      "operation": "slide_semilandmarks"
+    },
+    {
+      "id": "curved-one-step-bending",
+      "steps": [
+        {
+          "id": "s",
+          "op": "slide_semilandmarks",
+          "args": {
+            "x": [
+              [
+                [-3, 0],
+                [3, 0],
+                [-2, 2.7999999999999998],
+                [1.76, 2.3199999999999998],
+                [-0.88, -1.5600000000000001],
+                [0, -2],
+                [1.1200000000000001, -1.5600000000000001]
+              ],
+              [
+                [-3, 0],
+                [3, 0],
+                [-2, 2.2000000000000002],
+                [2.2400000000000002, 2.6800000000000002],
+                [-1.1200000000000001, -1.4399999999999999],
+                [0, -2],
+                [0.88, -1.4399999999999999]
+              ]
+            ],
+            "curves": [0, 4, 5, 6, 1],
+            "method": "bending",
+            "max_iter": 1,
+            "tolerance": 9.9999999999999998e-13
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "s.values",
+          "value": [
+            [
+              [-3, 0],
+              [3, 0],
+              [-2, 2.7999999999999998],
+              [1.76, 2.3199999999999998],
+              [-0.90382531757906892, -1.5441164549472874],
+              [0.17496319921479878, -2],
+              [1.1799712987154058, -1.5200191341897296]
+            ],
+            [
+              [-3, 0],
+              [3, 0],
+              [-2, 2.2000000000000002],
+              [2.2400000000000002, 2.6800000000000002],
+              [-1.0961746824209309, -1.4558835450527128],
+              [-0.1749631992147983, -2],
+              [0.82002870128459449, -1.4799808658102702]
+            ]
+          ],
+          "rtol": 0,
+          "atol": 5.0000000000000003e-10,
+          "reason": "Individual coordinates, allowing numerical differences in the TPS solve"
+        },
+        {
+          "path": "s.attrs.sliding.converged",
+          "value": false,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic",
+          "compare": "exact"
+        }
+      ],
+      "operation": "slide_semilandmarks"
+    },
+    {
+      "id": "curved-one-step-procrustes",
+      "steps": [
+        {
+          "id": "s",
+          "op": "slide_semilandmarks",
+          "args": {
+            "x": [
+              [
+                [-3, 0],
+                [3, 0],
+                [-2, 2.7999999999999998],
+                [1.76, 2.3199999999999998],
+                [-0.88, -1.5600000000000001],
+                [0, -2],
+                [1.1200000000000001, -1.5600000000000001]
+              ],
+              [
+                [-3, 0],
+                [3, 0],
+                [-2, 2.2000000000000002],
+                [2.2400000000000002, 2.6800000000000002],
+                [-1.1200000000000001, -1.4399999999999999],
+                [0, -2],
+                [0.88, -1.4399999999999999]
+              ]
+            ],
+            "curves": [0, 4, 5, 6, 1],
+            "method": "procrustes",
+            "max_iter": 1,
+            "tolerance": 9.9999999999999998e-13
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "s.values",
+          "value": [
+            [
+              [-3.0000000000000004, 1.5646599708239098e-16],
+              [3.0000000000000004, -1.9867417945741602e-16],
+              [-1.9999999999999998, 2.8000000000000003],
+              [1.76, 2.3199999999999994],
+              [-0.99076923076923074, -1.4861538461538462],
+              [2.3087706671814827e-16, -2],
+              [1.0646153846153847, -1.5969230769230764]
+            ],
+            [
+              [-3.0000000000000004, 9.6499598336822232e-17],
+              [3.0000000000000004, -5.4291415961797194e-17],
+              [-2.0000000000000004, 2.2000000000000006],
+              [2.2400000000000007, 2.6800000000000006],
+              [-1.0092307692307694, -1.5138461538461538],
+              [-2.1326606119243834e-17, -1.9999999999999998],
+              [0.9353846153846157, -1.4030769230769231]
+            ]
+          ],
+          "rtol": 0,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Individual coordinates, allowing numerical differences in the TPS solve"
+        },
+        {
+          "path": "s.attrs.sliding.converged",
+          "value": false,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic",
+          "compare": "exact"
+        }
+      ],
+      "operation": "slide_semilandmarks"
+    }
+  ]
+}

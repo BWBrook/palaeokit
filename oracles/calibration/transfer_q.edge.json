@@ -1,0 +1,127 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_factors.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "one-fold",
+   "operation": "imbrie_kipp",
+   "steps": [
+    {
+     "op": "imbrie_kipp",
+     "id": "out",
+     "args": {
+      "training": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        12
+       ],
+       [
+        12,
+        5
+       ],
+       [
+        7,
+        24
+       ],
+       [
+        24,
+        7
+       ],
+       [
+        8,
+        15
+       ],
+       [
+        15,
+        8
+       ],
+       [
+        9,
+        40
+       ],
+       [
+        40,
+        9
+       ]
+      ],
+      "environment": [
+       2.0,
+       5.2,
+       4.0,
+       4.720000000000001,
+       5.100591715976331,
+       3.8579881656804735,
+       4.8991999999999996,
+       3.376,
+       5.197231833910035,
+       4.228373702422145,
+       4.7459845330160615,
+       3.0862581796549673
+      ],
+      "factors": 2,
+      "validation": "kfold",
+      "folds": 1
+     }
+    }
+   ],
+   "raises": "invalid_folds"
+  },
+  {
+   "id": "rank",
+   "operation": "imbrie_kipp",
+   "steps": [
+    {
+     "op": "imbrie_kipp",
+     "id": "out",
+     "args": {
+      "training": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "environment": [
+       2.0,
+       5.2,
+       4.0,
+       4.720000000000001
+      ],
+      "factors": 2
+     }
+    }
+   ],
+   "raises": "rank_deficient"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "id": "4aae2106122ebcd6ef3ae09d2060fbe13b6ca9e5aaf4a364d8ad11eb4f76758e",
+  "operation": "redfit",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$input": "deca62f173d1fa696ee5ceed461d0c6cc422b10a081efea621c607f6b1502835"
+   },
+   "t": {
+    "$input": "b997d5ac9bf68bb5898ff653bd2a10e26f8697bbee37d0f26b3819f227f9fcc5"
+   },
+   "data": null,
+   "segments": 3,
+   "oversample": 1,
+   "window": "rectangular",
+   "time_type": "time",
+   "rho": null,
+   "confidence": 0.95,
+   "simulations": 49,
+   "seed": 20261212
+  },
+  "conventions": [
+   "age runs from older to younger; intercept and slope removed per approximately 50%-overlapping segment",
+   "REDFIT mean-interval Nyquist grid including DC and Harris effective degrees of freedom. The interior Hann samples (j+1)/(m+1); hann_dplr samples j/m, as measured in dplR 1.9.0",
+   "segment AR(1) least squares and finite-sample correction; area-matched theoretical spectrum",
+   "simulations=0 reports the raw spectrum; positive simulations correct sampling-window bias"
+  ],
+  "inputs": {
+   "x": "deca62f173d1fa696ee5ceed461d0c6cc422b10a081efea621c607f6b1502835",
+   "t": "b997d5ac9bf68bb5898ff653bd2a10e26f8697bbee37d0f26b3819f227f9fcc5"
+  },
+  "rng": {
+   "seed": 20261212,
+   "seed_drawn": false,
+   "bit_generator": "PCG64",
+   "numpy": "2.5.4"
+  },
+  "parents": {}
+ },
+ {
+  "id": "79811d4efdf37c6094ffa97648946732645ccf6ad33007df6a7d6a0e9b006a0a",
+  "operation": "time_frequency",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$input": "39329fb932b550091b945cd01ce017c045de738653b7a8673aa86c881a8e8c54"
+   },
+   "t": null,
+   "data": null,
+   "method": "cwt",
+   "wavelet": "morlet",
+   "scales": null,
+   "window": 16,
+   "rho": null,
+   "confidence": 0.95,
+   "bandpass": null
+  },
+  "conventions": [
+   "CWT power in squared input units; local AR(1) chi-square significance",
+   "Torrence\u2013Compo zero padding, family-specific Fourier periods and cones, sample-variance AR(1) background"
+  ],
+  "inputs": {
+   "x": "39329fb932b550091b945cd01ce017c045de738653b7a8673aa86c881a8e8c54"
+  },
+  "rng": null,
+  "parents": {}
+ }
+]

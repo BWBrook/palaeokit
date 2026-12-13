@@ -1,0 +1,74 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_sieves.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "pan",
+   "operation": "grain_size",
+   "steps": [
+    {
+     "op": "grain_size",
+     "id": "out",
+     "args": {
+      "sieves": [
+       0,
+       1,
+       2
+      ],
+      "weights": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "open_sieve_tail"
+  },
+  {
+   "id": "coarse",
+   "operation": "grain_size",
+   "steps": [
+    {
+     "op": "grain_size",
+     "id": "out",
+     "args": {
+      "sieves": [
+       1,
+       2
+      ],
+      "weights": [
+       3,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "open_sieve_tail"
+  },
+  {
+   "id": "debt",
+   "operation": "grain_size",
+   "steps": [
+    {
+     "op": "grain_size",
+     "id": "out",
+     "args": {
+      "sieves": [
+       1,
+       2,
+       4
+      ],
+      "weights": [
+       -1,
+       4
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_weights"
+  }
+ ]
+}

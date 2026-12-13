@@ -1,0 +1,82 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/cycle3_sliders_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "geomorph": "4.1.2",
+      "jsonlite": "2.0.0"
+    },
+    "note": "geomorph::readland.nts on labelled planar and spatial matrices."
+  },
+  "cases": [
+    {
+      "id": "landmarks-2",
+      "steps": [
+        {
+          "id": "lm",
+          "op": "read_nts",
+          "args": {
+            "source": "1 2L 6 0 Dim=2\nA B\n0 0 1 0 0 1\n0 0 1 0 0 2"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "lm.values",
+          "value": [
+            [
+              [0, 0],
+              [1, 0],
+              [0, 1]
+            ],
+            [
+              [0, 0],
+              [1, 0],
+              [0, 2]
+            ]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "read_nts"
+    },
+    {
+      "id": "landmarks-3",
+      "steps": [
+        {
+          "id": "lm",
+          "op": "read_nts",
+          "args": {
+            "source": "1 2L 12 0 Dim=3\nA B\n0 0 0 1 0 0 0 1 0 0 0 1\n1 1 1 2 1 1 1 2 1 1 1 2"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "lm.values",
+          "value": [
+            [
+              [0, 0, 0],
+              [1, 0, 0],
+              [0, 1, 0],
+              [0, 0, 1]
+            ],
+            [
+              [1, 1, 1],
+              [2, 1, 1],
+              [1, 2, 1],
+              [1, 1, 2]
+            ]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        }
+      ],
+      "operation": "read_nts"
+    }
+  ]
+}

@@ -25,6 +25,8 @@ R calculations from a common generator count once. Pure invariance checks carry 
 Deterministic paths retain a null seed. Stochastic paths record the seed used for replay.
 
 
+The [Cycle 3 ledger](#cycle-3--section-records-and-unitary-associations) follows the two historical baselines. It also covers the specialist readers, search and sampling limits, validation folds and deliberate comparator differences.
+
 ## Cycle 2 additions and comparator choices
 
 The sections below give the conventions for v1.1.0. The [v1.0.0 ledger](#v100-baseline-conventions) records the defaults used by archived bundles. Opt-in extensions are identified here. The [Cycle 2 inventory](cycle-2-plan.md) lists the operations by domain.
@@ -96,7 +98,7 @@ The analytical calibration fixtures exercise WA's four missing combinations and 
 
 ## v1.0.0 baseline conventions
 
-The entries from here to the end record v1.0.0 defaults and capabilities. The sections above specify the 1.1.0 extensions to those methods.
+The entries up to the Cycle 3 ledger record v1.0.0 defaults and capabilities. The sections above specify the 1.1.0 extensions to those methods.
 
 ## Data, transforms and dissimilarities
 
@@ -915,7 +917,7 @@ No discrepancy is open. Every difference below is deliberate.
 | Watson's U² (one sample) | PAST 5.4 offers only the one-sample fit to a von Mises distribution, with critical values from Lockhart & Stephens (1985). circular `watson.test(dist="vonmises")` uses the same statistic with the Best-Fisher κ and prints a bracket. | Same statistic at the exact ML κ. The p-value comes from a parametric bootstrap: draws from the fitted von Mises distribution, with μ and κ re-estimated each time. | The R oracle recomputes U² from circular's exported `pvonmises` at the exact κ: 0.069080 against circular's 0.0684 with the approximate κ. For that sample the table bracket is p > 0.10, and both the palaeokit and R bootstraps give p ≈ 0.22. |
 | Watson's U² (two samples) | circular `watson.two.test`: a bracket p. Its tie handling depends on input order. | Statistic n₁n₂/N² Σ t_k(d_k − d̄)² over distinct pooled values, which is identical to circular without ties. Permutation p: exact enumeration when C(N, n₁) ≤ 20,000, otherwise seeded Monte Carlo. | An order-free tie rule (diagnostic `tied_angles`). The R cases contain no ties. Exact p is checked against full enumeration in R (1716 and 462 splits), and Monte Carlo p against an R simulation. |
 | Watson-Williams | circular: F = g(n − k)(ΣR_j − R)/((k − 1)(n − ΣR_j)) with g = 1 + 3/(8κ) and the Best-Fisher κ of the combined sample. PAST (two samples): Mardia's (1972) correction, which depends on Rbar. | circular's form with the exact ML κ of the combined sample (the estimate under H0). `uncorrected_statistic` = F/g. | The kappa-free part is compared with circular's F divided by its own g. In the `circular-ww-two` case palaeokit gives F = 40.394 and circular 40.395. PAST's correction is not reproduced. |
-| Concentration check | circular `equal.kappa.test`, which `watson.williams.test` runs and warns on at p < 0.05. Low-κ warning below 2 (two groups) or 1. | The same test, reported as `concentration_test`, with warnings `unequal_concentration` and `low_concentration`. It is skipped (diagnostic) when a group has fewer than 5 angles, because the transformed weights 4(n − 4)/3 and (n − 3)/0.798 are then not positive. | Matches circular's statistic and p in three regimes: Rbar < 0.45, 0.45 to 0.7, and > 0.7. |
+| Concentration check | `circular::equal.kappa.test` (GPL-2 offline numerical comparator), which `watson.williams.test` runs and warns on at p < 0.05. Low-κ warning below 2 (two groups) or 1. | Clean-room implementation of the three-regime equal-concentration test of Mardia & Jupp (1999, §7.4) and Jammalamadaka & SenGupta (2001, §5.3), reported as `concentration_test`, with warnings `unequal_concentration` and `low_concentration`. It is skipped (diagnostic) when a group has fewer than 5 angles, because the transformed weights 4(n − 4)/3 and (n − 3)/0.798 are then not positive. | Matches the offline `circular::equal.kappa.test` comparator's statistic and p-value across all three regimes: Rbar < 0.45, 0.45 to 0.7, and > 0.7. |
 | Minimum sizes | circular warns. | Refused (`insufficient_angles`): summary and Rayleigh need n ≥ 2, Rao n ≥ 4, one-sample U² n ≥ 5, and each two-sample group n ≥ 2. Watson-Williams needs at least two groups of two. | Below these sizes the statistic is undefined or degenerate. |
 
 ### Landmarks and Procrustes
@@ -1027,3 +1029,694 @@ it are withheld. Each component's `n`, `n_predicted` and `n_withheld` report its
 
 The caller declares the number of components. `component_performance` reports apparent and
 cross-validated statistics and the percentage change in RMSEP per component.
+
+## Cycle 3 • Section records and unitary associations
+
+`Sections` groups consecutive rows. `direction` describes row order within
+each block. All heights increase upwards, including paired FAD, LAD columns.
+Negate positive-down depths first. A zero is an observed height. A null is
+an unobserved endpoint. Converting incidence to events uses the first and
+last observed height and preserves ties. The reverse conversion needs both
+endpoints for each observed taxon and fills ranges at the union of endpoint
+heights. It marks the output inferred. It loses barren levels, within-range
+absences, original IDs and non-endpoint samples. Exclusion keeps original
+heights, records a reason and removes a section if all its samples go.
+
+### Supported text profiles
+
+Pass paths, bytes or multiline UTF-8. Every file gets a separate input
+hash. Explicit keyword companions replace PAST's directory search. PAST 5.4
+pp. 14–16 name the families without specifying every vendor dialect.
+These are the accepted exchange subsets. No claim of full archival coverage.
+
+* PAST legacy whitespace tables start with a dot and taxon names. Each
+  sample starts with its full colour-prefixed ID, e.g. `_0_1-4`. The modern
+  tab form uses a colon, two header rows and colour, symbol and name fields.
+  Each contiguous colour run forms a new section, including recycled colours.
+  Section IDs come from unique common prefixes before the last hyphen when
+  possible, otherwise from one-based run numbers. Cells are binary.
+* BioGraph uses a standalone `SAMPLES` header followed by rows of section,
+  horizon and present taxon codes, or `DATUM` followed by section, taxon,
+  FAD and LAD (dot or question mark for missing). Optional `dictionary=`
+  supplies DCT codes and names. In this delimited subset plain names without
+  codes are numbered from one. Quote text containing spaces.
+* RASC follows the coded sequences in [GSC Open File 922, p. 39](https://publications.gc.ca/collections/collection_2018/rncan-nrcan/m183-2/M183-2-922-eng.pdf#page=44).
+  Each DAT row gives the well ID then event numbers joined with hyphens at
+  ties. Each DEP row (`depths=`) gives the same ID then one height per
+  distinct level. DIC (`dictionary=`) uses the same numbered layout as DCT.
+  Prefix event names with FAD or LAD to pair them. A bare name occupies
+  the first slot only. This is a whitespace profile without punch-card
+  continuations or implicit depth direction.
+* [CONOP9 Quick Reference, 2003](https://paperzz.com/doc/7442507/quickreference.pdf)
+  DAT gives taxon number, type (1 FAD or 2 LAD), section number, height,
+  increasing level number, allowed move (same as type) and optionally one
+  or two unit weights. EVT (`events=`) gives number, nickname, name.
+  SCT (`sites=`) gives number, abbreviation, fence order, name and inclusion
+  flag 1. Only these standard unweighted range endpoints are representable.
+
+### Guex (1991), steps 1–9
+
+Fill occurrence ranges within sections and remove proper subsets locally
+before tallying taxon superpositions, at most once per section and ordered
+pair. Co-occurrence takes priority. Opposed orders imply virtual overlap.
+Enumerate all maximal cliques by pivoted Bron–Kerbosch, retaining the full
+list as `maximal_cliques`. Candidates for ordering (`cliques`) must contain
+a globally maximal range-through horizon. Clique indices are zero-based
+in lexical membership order. UAs and horizons in charts use geological
+order with UA 1 oldest. Compare named sets across implementations.
+
+Following [Monnet (2016), Fig. 2 and discussion](https://pepite-depot.univ-lille.fr/LIBRE/HDR/2016/HDR2016LIL104_Version_partielle.pdf#page=62),
+sum distinct supporting taxon arcs plus their section frequencies in each
+direction. Each pair with two positive totals contributes one contradiction.
+Equal votes leave the pair unordered. Preserve the graph votes and Tarjan
+components before any deletion. For each cyclic component remove its
+weakest fractional majority, breaking ties by smaller supporting total,
+then named clique order. Repeat until acyclic. PAST pp. 283–285 leave
+details of weakness, path merging and tie handling open. We retain counts
+and predecessor lists for longest paths and one representative path.
+Merge off-path cliques into feasible positions of greatest Jaccard similarity
+to that path, preferring earlier levels. Reinstate separated virtual pairs
+and reversals of residual superpositions by extending both ranges to meet
+at the intervening midpoint rounded down. Fill intervals and compact
+adjacent subsets until maximal. Report adjacent D as the sum of the two
+directional proportions lost. Correlate original nonempty samples by set
+containment. Reproducibility codes are 2 for a unique identification, 1 for
+a possible assignment and 0 for no evidence. Null endpoints mark barren beds.
+
+The Case 14 target is the PAST 5.4 p. 285 chart. Its third UA includes
+*subpyreneica* (six species), consistent with range-through repair. The
+earlier 2001 illustration has five there. The [2001 numerical exercise](https://palaeo-electronica.org/2001_1/past/pastprog/study14tips.html)
+checks reproducibility, cycle and contradiction counts. The Monnet check
+uses four constructed sections encoding the illustrated graph relationships
+and tests the printed cliques, opposing votes and merger. It does not claim
+to reconstruct every drawn sample.
+
+## Cycle 3 • Cladistics
+
+`Characters` preserves distinct missing (?), gap (-), uncertain ({01}) and
+polymorphic ((01)) cells. Commas separate longer state symbols within sets.
+Specify alphabets if order differs from numeric 0 through max or lexical
+symbol order. `gap="extra_state"` appends a terminal state to each affected
+alphabet. Otherwise a gap permits any state, like ?. Actual polymorphism
+requires explicit recoding before analysis. NEXUS reads one discrete
+STANDARD DATA or CHARACTERS matrix with labelled rows, NTAX and NCHAR,
+MISSING, GAP, SYMBOLS and optional interleaving in taxon order. CHARLABELS
+override A, B, ... . NEXUS state symbols are folded to uppercase unless
+RESPECTCASE is present. Plain TNT xread uses NCHAR then NTAX, one taxon per
+line and bracketed polymorphism. Supply character types and weights to
+the reader. No external commands, molecular ambiguity translation or
+step-matrix programs are interpreted.
+
+`disparity(data_type="discrete")` also accepts a Characters matrix.
+Hamming comparisons require complete, unordered, equally weighted single
+states. Missing data, gaps (including extra-state gaps), uncertainty and
+polymorphism all require a prior scientific recoding decision.
+
+### Parsimony and support
+
+Fitch (1971) costs one per change. Wagner (Farris 1970) costs absolute
+differences in alphabet indices. Matrix mode honours individual order flags.
+Supply whole weights as integers. They remain exact through hashing,
+resampling, search and constrained subtraction. Whole-valued floats
+canonicalise to integers. Refuse nonfinite floats and values at or above
+the consecutive-integer limit of the input precision (at most 2⁵³).
+Other floats use their short decimal representations. Python `Fraction`
+inputs retain their numerator and denominator. A common denominator
+puts all costs on one integer scale. JSON encodes integers wider than
+2,048 bits as tagged hexadecimal to avoid decimal conversion limits.
+Binary threshold decomposition applies to ordered interval states. Disjoint
+ordered alternatives use Sankoff minimisation. The per-site table uses
+unweighted steps on the first retained topology. Ensemble indices use
+weights. Farris (1989) CI is sum(m)/sum(s), RI is sum(g-s)/sum(g-m), RC is
+their product and informative CI retains sites where g exceeds m. Here s
+is the realised cost. Unordered m and g are observed richness minus one
+and the count outside the modal state. Ordered m spans the observed states.
+Ordered g sums distances to a median, equivalently the sum of minority counts
+across all binary thresholds. Alternating low and high leaves attains this
+bound. This corrects the unordered-only approximation noted on PAST p. 138.
+Unconstrained tips drop out. For nontrivial uncertainty enumerate the extrema
+on the remaining tips, subject to the exact budgets. Zero denominators
+give null.
+
+Fix the outgroup (first row if unspecified) and insert labelled leaves on
+every edge of the rooted ingroup, including the stem. The tree set comprises
+resolved unrooted topologies displayed with an outgroup root. Retain all
+resolutions of zero-change branches, including distinct placements of
+identical tips. Missing lengths in the Tree mean topology only. Exhaustive
+g1 is population central skewness of lengths over all (2n−5)!! trees.
+Branch-and-bound uses partial-tree length as a lower bound by the triangle
+inequality. Equality stays in the search. Exact search and constrained
+Bremer fail on budget exhaustion. The latter excludes each nontrivial split,
+assigning zero to those absent from at least one shortest tree.
+Report the difference in the original weight units. Scores at or above
+2⁵³ retain their integer or rational values. Use named table columns to
+retrieve these scores, since the floating matrix view omits object columns.
+
+Seeded heuristic replicates start with random greedy additions and then
+apply steepest descent to complete trees. NNI exchanges incident subtrees,
+SPR permits either component to change attachment, TBR both. Randomise tied
+improvements and retain unique best topologies plus adjacent terminal ties.
+No exhaustive walk of plateaus is implied. Move-limit truncation is separate
+from heuristic status. Strict consensus requires unanimity, majority more
+than half. Each character bootstrap replicate draws as many columns as
+the input with replacement, multiplying original weights by multiplicity.
+One majority-rule consensus per replicate votes on each clade. The ingroup
+always votes 100%. Clade keys encode sorted names as JSON arrays.
+
+ACCTRAN uses a bottom-up conditional cost table and a top-down pass through
+all globally optimal choices. Prefer an admissible outgroup state among root
+ties, then maximise the current edge change among conditional optima,
+breaking remaining ties in alphabet order. Ambiguity refers to the full
+optimal set before this trace. Reconstructions ignore weights on a fixed
+tree, including zero-weight sites. The 2001 Case 6 recipe tests the pictured
+H history, strict mammal clades and bootstrap majorities. The latter are a
+small seeded demonstration. Number of heuristic ties is search-dependent.
+
+For independent bootstrap checks, enumerate all 4⁴ draws on a conflicting
+quartet and compare named clades on five tips and Case 6 to phangorn.
+For each clade use five combined Monte Carlo standard errors plus one
+vote, with SE = √[p(1−p)(1/B_R + 1/B_python)] for the R proportion p.
+On the Case 6 matrix the split containing Anopolenus, Centropleura and
+Clarella received 2,046 of 2,048 phangorn votes (99.90%). Six columns
+(D, E, F, P, Q, T) distinguish these three from all other taxa. The
+chance of missing all six is (18/24)²⁴ ≈ 0.001003. This calculation
+concerns column inclusion alone. Other characters and ties can affect
+the tree vote. The unseeded 100-replicate NNI illustration in the 2001
+PAST 1.x `cladboot.gif` (50, 64, 38, 37, 37, 32%) cannot be reproduced
+by these searches. Its percentages are unsuitable as numerical targets.
+
+### Fossil fit
+
+On a rooted binary tree use larger ages for older appearances. Date each
+node by its oldest descendant. MIG sums parent minus child ages. SCI is the
+fraction of nonroot internal nodes no older than their sister. Minimum
+ghost time is the age span and maximum is summed age deficits from the
+oldest tip. GER is (maximum − MIG)/(maximum − minimum) and MSM* is
+minimum/MIG. See [Pol et al., stratigraphic fit](https://doi.org/10.1111/j.1096-0031.2003.00002.x).
+The optional permutation test compares the lower tail of MIG over exchangeable
+age allocations, with ties included and the standard Monte Carlo correction.
+Exact enumeration visits each distinct assignment of the age multiset once.
+Apply the common square-root-epsilon tie tolerance to MIG divided by maximum
+ghost time so a change of time units leaves the tail unchanged.
+
+With outgroup a fixed on `(a,((b,c),(d,e)));` and first appearances
+50, 40, 30, 20, 10, strap 1.6-1 and palaeokit give MIG 50, GMin 40,
+GMax 100, GER 5/6 and MSM* 4/5. SCI is 1/3 in strap and 2/3 here.
+The ladder `(a,(b,(c,(d,e))));` gives 0 in strap and 1 here, reversing
+when the ages reverse. A tie between a and the oldest ingroup tip gives
+1/3 in strap. Tied sister cherries on the first tree count twice. These
+probes support an older-or-equal internal node test in strap, including
+terminal sisters. We retain the younger-or-equal test above. See
+`phylogenetics/congruence.r.json` for raw SCI and tested gap indices.
+
+## Cycle 3 • Composite event scales and geological correlations
+
+### RASC, CASC and graphic correlation
+
+Follow [Agterberg & Gradstein (1999)](https://doi.org/10.1016/S0012-8252(99)00007-0)
+and the numerical development in [GSC Open File 922, pp. 6–20](https://publications.gc.ca/collections/collection_2018/rncan-nrcan/m183-2/M183-2-922-eng.pdf#page=11).
+Use observed firsts, lasts or both. A tied pair gives half a vote in each
+direction. Exclude events below the well threshold, then presort on the
+fraction of other observed events outranked, counting a tie as half and
+multiplying by the number of other events. Apply the ranking pair threshold
+and absolute vote tolerance. Break each cyclic component at its weakest
+absolute lead, then by relative lead and name. Modified Hay interchanges
+rows and columns until no retained majority is reversed. Earliest/latest
+ranks bound placements under the retained partial order.
+
+Restore votes for scaling with its separate threshold. Distance units
+are standard deviations of a difference. For each pair with support r and
+earlier fraction p, compute z = Φ⁻¹(p), censoring at ±1.645 by default.
+Weight uncensored direct distances by r exp(−z²)/(2πp(1−p)). Pool with
+differences through each third event, weighting those by inverse summed
+variances. The interval SE is a working independence approximation.
+If no estimate survives, mark the fallback and omit its SE. Use the clipped
+direct bound if available, otherwise a connected least-squares embedding
+with low weight for censored links. Disconnected scales fail. Repeatedly
+swap negative adjacent contrasts and accumulate distances from zero.
+Coincident events can retain zero separation. PAST's additional options
+and the original GSC normality tests are outside this scale definition.
+
+CASC fits each well's height on scaled position with intercept, using
+OLS or reduced major axis. Unusable wells have status codes. The Shaw
+(1964) line of correlation takes explicitly ordered (reference, local)
+ties for piecewise interpolation, with linear end extrapolation flagged.
+Two automatic straight-line options use common events. Project heights
+back to the reference axis and extend the union of observed ranges.
+
+### Composite orders
+
+[Alroy (1994)](https://doi.org/10.1017/S0094837300012677) requires each
+FAE observed at or below an LAE to precede that LAE. Minimise additional
+implied statements. Alternate earliest feasible last-event scores with
+latest first-event ranks. For up to 16 taxa solve the criterion exactly
+by subset DP. After a prefix of firsts, every last still open incurs one
+more incidence when the next first is added. Close each last as soon as
+its required firsts have occurred. Count tied optimal first orders. Larger
+problems retain the deterministic iterative solution with a diagnostic.
+These are rank scores for the parsimony objective, without likelihood fitting.
+
+CONOP follows Kemple, Sadler & Strauss (1989) and the [CONOP course notes,
+p. 26](https://www.paleosoc.org/assets/docs/extended-CONOP-COURSE-NOTES.pdf#page=26).
+Honour all observed FAD-before-LAD relationships including co-occurrences.
+For each proposed order, a within-well dynamic program minimises outward
+extensions over nondecreasing occupied event levels, ignoring absent taxa.
+Charge distance in distinct levels, event midranks (half weight at each
+boundary of a crossed interval) or local height. Propose moving a random
+event to another uniformly chosen admissible gap. Accept improvements and
+ties, otherwise accept with probability exp(−increase/temperature).
+Geometric cooling, best and current penalties and accepted versus feasible
+proposals are reported separately. A complete schedule does not certify
+global optimality. Unobserved placements remain null.
+
+### Sequence slotting
+
+Minimise the sum of distances between consecutive rows in an interleaving,
+preserving each original order. See [Gordon, Clark & Thompson, eqs. 2–7](https://www.geos.ed.ac.uk/~thompson/assets/Gordon.pdf#page=4)
+and [Clark (1985)](https://doi.org/10.1016/0098-3004(85)90089-5).
+Use commensurate variables. Delta = 2 CPL/(APL+BPL) − 1, where APL and
+BPL measure the original paths, following [Hounslow et al., supplement](https://kclpure.kcl.ac.uk/ws/files/66204638/revised_manuscript_with_figs_and_the_SI.pdf#page=81).
+Reject infeasible paths, tied minima (16 machine epsilons relative) and
+a zero denominator. Prefix states retain two sequence identities so that
+neighbour restrictions survive traceback. Each constraint is a record with
+a named `type` and the indicated one-based indices.
+
+| PAST p. 292 | type | keys | meaning |
+|---|---|---|---|
+| 1 | near_neighbors | a,b | at most one intervening row |
+| 2 | adjacent | a,b | consecutive in either order |
+| 3 | a_before_b | a,b | A earlier |
+| 4 | a_after_b | a,b | B earlier |
+| 5 | a_b_a | a,b | consecutive A[a], B[b], A[a+1] |
+| 6 | b_a_b | a,b | consecutive B[b], A[a], B[b+1] |
+| 7, 8 | start_a, start_b | | first sequence |
+| 9, 10 | end_a, end_b | | final sequence |
+| 11 | no_b_between_a | a | forbid B before the next A after A[a] |
+| 12 | no_a_between_b | b | forbid A before the next B after B[b] |
+
+The code 1 distance is our explicit convention. PAST names the relation
+without defining its radius. The oracle enumerates interleavings for all
+twelve meanings. Tests also check the printed prefix cells from Gordon,
+Clark & Thompson p. 357 on a constructed unit-spaced path, and the reduction
+of adjacency to four precedences on p. 358. The well logs in their figure
+are not a source of measured CPL values for these checks.
+
+## Cycle 3 • Stationary noise, interventions and abrupt changes
+
+### Exact Gaussian ARMA and `arma_intervention`
+
+Use 1 − Σ φᵢBⁱ for AR and 1 + Σ θᵢBⁱ for MA. Report the unconditional
+mean, zero if excluded. Constrain both sets of reflection coefficients
+by a hyperbolic tangent (raw search box ±6) and check polynomial root
+moduli after fitting. Optimise the exact stationary likelihood, conditional
+on the selected orders, with a scalar grid and local refinement in one
+dimension and bounded quasi-Newton searches otherwise. Multiple starts
+for mixed models reduce local optimum risk. Check the convergence and
+near-unit-root diagnostics. ARMA orders are limited to 16 in total.
+For mixed fits, `min_root_distance` is the minimum complex-plane distance
+between an AR and an MA root. Below 0.05, `redundant_factors` flags
+potential cancellation and weak identification. This is a diagnostic
+threshold. Opposite roots can have equal moduli and remain far apart.
+
+In the companion representation the first column contains AR coefficients,
+the superdiagonal ones and the shock loading is (1, θ₁, …) with zero
+padding. The initial covariance solves the discrete Lyapunov equation.
+Apply the same Kalman innovations filter to data and the constant, profiling
+the mean by GLS. Divide each innovation by the square root of its prediction
+variance for unit noise. Estimate innovation variance by mean squared
+filtered residual. Count that variance in AIC and BIC. Ljung–Box uses
+demeaned innovation residuals and lag − p − q degrees of freedom.
+
+[Box & Tiao (1975)](https://doi.org/10.1080/01621459.1975.10480264)
+intervention starts at the specified zero-based onset. Estimate all noise
+parameters only on earlier observations. Filter the complete centred series
+and each response r[t] = δ r[t−1] + indicator[t] on a closed uniform grid
+from zero through one. Minimise residual sum of squares over δ after fitting
+the response coefficient through the origin. This coefficient is magnitude,
+which can differ from the asymptotic level shift. Flag a profile spanning
+less than one conditional deviance unit. The conditional standard error
+omits noise estimation and decay selection. As on PAST p. 239, no effect
+p-value is assigned.
+
+### Shared changepoints and detailed balance
+
+Following [Gallagher et al. (2011), §§3–4.1](https://perso.ens-lyon.fr/thomas.bodin/Publi/Gallagher_EPSL11.pdf#page=4),
+share breaks across columns while estimating channel means by segment.
+Our discrete formulation conditions on observed order. A break at g leaves
+g rows to its left, regardless of physical gap width. By default
+`prior_mean=None` and `noise_scale=None` use each channel's empirical
+mean and population SD. This empirical-Bayes choice makes partition
+probabilities invariant to translation and positive rescaling per channel.
+Constant channels use unit scale with a `constant_channel` diagnostic.
+Either parameter may be set separately in physical units, as a scalar or
+one value per channel. The result records the resolved priors. Sampling
+uses centred, scaled coordinates and restores signal, bands and noise
+variances to observation units.
+Gaussian errors are independent through time and across channels. Within
+each channel all segments share variance v. Fix v to noise_scale² or use
+inverse gamma(shape, scale = noise_scale²), with density proportional to
+v^(−shape−1) exp(−scale/v). Under `noise="fixed"` with `noise_scale=None`,
+the fixed SD is the whole-series empirical SD (which includes any step signal
+and therefore overstates within-segment noise unless an explicit `noise_scale`
+is supplied). Independent segment means conditional on v
+have normal priors centred at prior_mean with variance v/κ, where κ is
+mean_precision. K is uniform on 0 through max_changes. Given K, each
+legal gap set has mass 1/C(n − (K+1)m + K, K) for minimum length m.
+On pure white noise the posterior over K is sensitive to `mean_precision`
+(default 0.25 can place moderate mass on K > 0); treat the per-gap
+change-probability profile as the primary diagnostic summary alongside `posterior_k`.
+
+For length l and sum T after subtracting the prior centre, the conditional
+mean shifts by T/(κ+l), with conditional SD s = √(v/(κ+l)). Integrating
+out this mean contributes √(κ/(κ+l)) exp(−E/(2v)), omitting factors common
+across partitions, where E = sum of centred squares − T²/(κ+l). The
+partition sampler collapses over segment means. When inferring variance,
+each sweep first draws v by Gibbs with shape + n/2 and scale + Σ E/2.
+At this v the log acceptance ratio is the change in summed log marginal
+likelihood plus the log partition prior ratio and reverse-to-forward log
+proposal odds. After the partition update, draw means from their
+conditional normals for retained samples only.
+
+* In the interior birth and death probabilities are each 1/4. At a boundary
+  the available direction gets 1/2. Choose among all legal birth sites or
+  existing cuts uniformly. With S legal sites, a birth includes reverse to
+  forward odds d(K+1) S / [b(K)(K+1)]. A death uses the reciprocal computed
+  at the proposed smaller partition. An unavailable move stays put.
+* To see the equivalent reversible jump, rotate the standardised parent z and independent
+  standard normal u to (z+u)/√2 and (z−u)/√2 per channel. This map is its
+  own inverse. In physical coordinates the absolute Jacobian is the product
+  of daughter SDs divided by the parent SD, multiplied across channels.
+  The log ratio contains the change in log joint target, log proposal odds,
+  minus the auxiliary normal log density for a birth, plus log Jacobian.
+  Reverse the terms for death. The conditional normal and auxiliary factors
+  cancel the Jacobian by conservation of squared norm. Thus no auxiliary
+  draw or Jacobian enters the implemented acceptance step. Tests check
+  this cancellation, boundary probability flow and small-sample partition
+  probabilities against a dense covariance calculation.
+* The remaining half relocates one break or, with probability 0.4 when
+  possible, two adjacent breaks jointly inside the same flanking limits.
+  Uniform sampling on the compressed minimum-spacing grid is symmetric.
+  Paired moves help resolve two nearby boundaries bracketing a sharp step.
+
+Steps include burn-in for each independent PCG64 subsequence. Return
+pointwise equal-tailed bands for latent means, posterior counts and gap
+occupancy. ESS uses paired positive monotone autocorrelations and split
+R-hat compares half-chain means and within-chain variance. Inspect K and
+the strongest gap separately. A constant trace yields null R-hat and
+zero reported ESS, with a caution. No finite run guarantees convergence.
+The 150-row, three-channel, four-break experiments follow the paper's
+design using new data. One uses the published noise SDs 8, 3 and 5 (Fig. 2),
+checking mean and variance recovery within four sampling standard errors.
+The paper's 80% example posterior mass is specific to its original sample,
+priors and proposals.
+
+
+### Periods and events
+
+- Fixed harmonic regression (PAST 5.4 p. 181) fits one intercept and all cosine
+  and sine pairs by SVD. Requested periods need positive residual df and a
+  full-rank design. With u measured from the first sample, phase is in radians
+  in A cos(2πfu − phase). AIC includes the residual variance and counts fixed
+  periods as known. Matching pursuit greedily projects successive residuals,
+  allowing revisits. An explicit dictionary stays discrete. Otherwise screen
+  a regular frequency grid (one cycle per span to mean-spacing Nyquist),
+  then refine in the best bracket. Count searched periods in descriptive AIC,
+  omit the post-selection F test and return the loss path. The search need
+  not find a global joint optimum.
+- [Foster (1996)](https://articles.adsabs.harvard.edu/pdf/1996AJ....112.1709F)
+  uses local intercept, cos and sin of θ = 2πf(t−τ), weights exp(−cθ²),
+  effective n = (Σw)²/Σw² and Z = (n_eff−3) Var_w(fit)/(2 Var_w(residual)).
+  Return the local semi-amplitude, positions and support alongside Z. The
+  default c=1/72 follows PAST p. 224. Our reconstruction of Foster's
+  401-point example uses c=.0125 and a chosen initial phase. It checks
+  the definition only. Mask n_eff ≤ 3, rank loss and zero
+  local variance. A residual-to-signal ratio ≤ 1e−26 means infinite power.
+  The grid is linear by default. Uneven sampling has no universal Nyquist.
+- Walsh (PAST p. 220) recodes integer x to 2x−1 **before** padding with zeros.
+  Divide Hadamard coefficients by padded length N, order by sign changes
+  and pair counts 2j−1 and 2j by cyclic sign changes. DC and Nyquist stand
+  alone. Squared coefficients sum to padded mean square.
+- Point tests sort the times. Laplace U centres the mean in a known
+  observation window or extends the sample range by half a mean wait on
+  each side (the origin convention on p. 235 is ambiguous). Prahl M uses
+  n−1 internal waits and the α=.189, β=.2427 normal approximation. Report
+  two-sided normal and optional separate simulated tails, conditional on
+  count. Simulate uniform event times for a fixed window, uniform interior
+  points given estimated endpoints otherwise. Exponential waits normalised
+  by their mean give the Prahl null. Coincident events are retained with
+  a diagnostic. Inference presumes continuous observations.
+- The Lutz circular spectrum (PAST pp. 225–226) uses a fixed interval
+  from the earliest to the latest event. At every trial period P retain
+  both endpoints and all events in the last incomplete turn. Apply no
+  wrap correction, endpoint shift, trimming or partial-turn subtraction.
+  Report the mean phasor magnitude and phase time in [0,P), undefined at
+  zero magnitude. An incomplete turn can itself favour some phases.
+  Simulated gamma gaps condition on the same span and count via Dirichlet
+  normalisation and use the identical period grid and wrapping rule.
+  Shape 1 gives exponential gaps. Distinguish the
+  pointwise 95% line from the simultaneous maximum and its plus-one tail.
+  Simulations in all three functions are opt-in.
+- For Davis autoassociation compare complete pairs at each positive lag.
+  Estimate the without-replacement null from distinct participating
+  positions. Apply Yates' correction to absolute departures, floored at
+  zero. The approximate two-sided tests share observations. The exact
+  transition option instead counts the upper tail over all distinct
+  fixed-count sequences without adjacent repeats. No across-lag correction.
+- [Hammer (2007)](https://doi.org/10.1016/j.palaeo.2006.08.009) and
+  PAST p. 231 motivate the mean-similarity correlogram. To specify the
+  otherwise ambiguous window and scaling, use all lags and the symmetric,
+  pair-count weighted transform. At frequency k/n in sample units this is
+  (Σᵢⱼ Sᵢⱼ cos(2πk(i−j)/n))/n. Omit DC. For inner products this equals
+  the sum of column Fourier powers divided by n. Cosine normalises rows
+  first. Use 1−Bray–Curtis or negative Euclidean/user distance. Indefinite
+  similarities can give signed estimates. No experimental scalogram.
+  For positive lag k, `mantel_r` is the Pearson correlation of the
+  distinct off-diagonal similarities Sᵢⱼ with the indicator j−i=k (i<j).
+  A positive value means greater similarity within that lag. Compare
+  `vegan::mantel.correlog` on max(S)−S with half-integer class boundaries
+  and no cutoff. The table uses NaN at lag zero. Constant similarities
+  give undefined correlations and a `constant_pairs` diagnostic.
+
+
+### Sieve statistics
+
+Use consecutive **boundaries** and retained mass per interval. Diameters
+increase from fine to coarse. Phi = −log₂(diameter in mm) can run either
+way with explicit boundaries. For example, `[0, 1, 2, None]` with
+`unit="phi", pan=4` closes the fine tail at 4 phi. The `upper` argument
+is the coarse bound (largest diameter, smallest phi). For PAST-style retained masses the last,
+empty upper sieve closes the coarse tail. An occupied largest sieve needs
+an upper bound. At a missing fine boundary or zero diameter specify a pan
+bound in the input units, e.g. 2⁻¹⁰ mm for exactly 10 phi. PAST p. 300
+rounds this to .001 mm. No extrapolation beyond measured or supplied limits.
+
+Accumulate percent coarser from large to small diameter and interpolate
+linearly in phi. At a plateau take the coarser end. The [Blott & Pye (2001)
+Table II](https://doi.org/10.1002/esp.261) graphic summaries use Folk & Ward
+inclusive sorting, skewness and kurtosis with 6.6 and 2.44 denominators.
+Use population moments at bin midpoints (phi for log moments, diameter
+for arithmetic µm), taking the square root for sorting and retaining
+Pearson kurtosis. For geometric µm, back-transform the phi mean, use
+2^σ as a multiplicative sorting factor, reverse skew and retain kurtosis.
+A single occupied midpoint has zero variance and undefined standardised
+moments. Graphic estimates still assume a uniform within-bin phi density.
+
+Report graphic descriptors on the phi scale and the 15 [Folk texture
+classes](https://pubs.usgs.gov/of/1996/0120/report.pdf#page=62). Split
+at 2 and .0625 mm. Use gravel thresholds 0.01, 5, 30 and 80 percent and
+sand fractions of .1, .5 and .9 in non-gravel as appropriate, assigning
+equalities to the higher group. The Mablethorpe example in Fig. 2 tests
+published aggregate texture and size class. Its coarse grouped masses
+cannot reproduce the fine-resolution published moments.
+
+
+### Factors, transfer and unimodal responses
+
+**Rotation.** For each row divide the unrotated loadings by their length
+(Kaiser normalisation), omitting zero rows from rotation. Maximise the sum
+over columns of Σl⁴ − γ(Σl²)²/n by cyclic plane rotations. γ is 1 for
+varimax, 0 for quartimax. Apply the orthogonal matrix to the original
+loadings. Order by descending rotated sums of squares with the largest
+absolute loading positive. Signs and bases within degenerate subspaces
+remain conventional. Rotation may attain a local maximum.
+
+**CABFAC.** Unit-length rows make the uncentred row Gram matrix the cosine
+matrix. In X = U S Vᵀ retain k columns, rotate sample loadings U S R and
+taxon vectors V R together (Klovan & Imbrie 1971). Sample scores are the
+Q-mode loadings and squared norms are communalities. The unrotated
+eigenvalues sum to n. Refuse a dimension cutoff through a tied block.
+
+**Imbrie–Kipp REGRESS.** Fit the environment by OLS with intercept,
+all k sample loadings, and optionally all squares and pairwise products
+(PAST p. 119). With all taxon axes retained, unit norm identifies the
+last square with one minus the other squares. Remove just this structural
+dependence. Refuse other rank deficiencies. Report conditioning and
+observed-on-predicted reduced major axis, where defined. Use complete
+assemblages. Align taxa by exact ID, remove unrepresented training taxa,
+project unit vectors on the shared part and withhold unmatched samples.
+Estimate this basis, rotation and regression anew after each exclusion.
+Leave-one-out or user-defined folds avoid reuse of held-out responses.
+An integer k-fold count denotes cyclic assignment in input order. Choose
+appropriate fold labels for the sampling design. Squared correlation,
+observed minus predicted bias and RMSEP follow the calibration definitions
+above. Validation assesses a prechosen model. It does not account for
+searching over factor counts.
+
+**Common factors.** Standardise complete measurements using sample SD.
+Principal axes replace the diagonal of the correlation matrix by squared
+multiple correlations and iterate to maximum absolute communality change
+below tolerance. Refuse a Heywood solution. ML profiles common loadings
+from the eigensystem whitened by trial uniquenesses (Jöreskog 1967).
+Minimise the residual sum of λ−log λ−1 over diagonal uniquenesses in
+[.005,1], flagging boundary fits. Report regression scores Z R⁻¹ L and
+the Bartlett-corrected asymptotic ML test with ((p−k)²−p−k)/2 df where
+positive. The full-rank, positive definite correlation requirement
+precludes automatic smoothing or mean imputation. The offline principal
+axis comparison uses psych, ML uses stats, orthogonal rotations use stats
+and GPArotation with explicit Kaiser normalisation.
+
+**Two-block PLS.** Align exact sample IDs, centre (optionally divide by
+sample SD), take the SVD of AᵀB/(n−1) and project each block. Axis shares
+use squared singular values. PAST p. 122 squared covariance percent uses
+100 times the mean squared cross-correlation. The global RV statistic
+is the Frobenius cosine of AAᵀ and BBᵀ. Relabel the second block by
+whole rows, with the standard exact/Monte Carlo upper-tail convention.
+This adds a global permutation test to the Rohlf & Corti analysis.
+`geomorph::two.b.pls` checks singular values and paired score correlations
+in both scalings. RV and squared covariance use separate shared-definition
+checks. No agreement of permutation p-values is implied.
+
+**Species packing.** Following PAST p. 190, fit each taxon's abundance
+on its supplied scale to A exp(−(x−μ)²/(2σ²)) by unweighted nonlinear
+least squares. Initialise location and width from abundance-weighted
+moments and height from the observed maximum. Levenberg–Marquardt uses
+log height and log width. R² is 1−RSS/TSS without clipping. Report
+extrapolated optima and refuse unidentifiable responses. The external
+stats::nls check uses symbolic derivatives, starts at the observed peak
+with width one quarter of the gradient range and verifies convergence.
+
+
+The additional rioja 1.0-7 comparison sets IKFA's case-sensitive
+**nFact** to the intended retained dimension before rotation and **IsPoly**
+to the requested degree. Taking the first two columns of a larger rotated
+fit estimates a different subspace. Predictions use the last column of
+each two-factor model. The comparator rejected a single-row quadratic
+query, so each held-out sample is evaluated in a prediction batch with
+three fossil rows. Only the corresponding training subset enters the fit.
+
+### Planar coordinates and file boundaries
+
+- `read_tps` retains the v1.1.0 landmark coordinates and hashes by default.
+  Use `include_curves=True` to append planar CURVES blocks after the LM
+  points in file order, with the same SCALE treatment. Each chain needs
+  at least three points and specimens must share the layout. Pass the
+  zero-based chains in `attrs["curves"]` directly to `slide_semilandmarks`.
+- [Rohlf's NTSYSpc 2.2 guide, pp. 23–26](https://www.appliedbiostat.com/ntsyspc/downloads/GetStartedGuide22.pdf)
+  defines rectangular type 1 and dissimilarity type 2. Read one matrix
+  from UTF-8, ignoring whole-line comments beginning with a double quote,
+  apostrophe or hash. Accept space or comma separation, L lists before
+  data (rows then columns), B/E inline row labels and a declared numeric
+  missing code or dot. Symmetric data take one label list and the lower
+  triangle **including** its diagonal. A complete square rectangular
+  table needs explicit distance kind. Dim=2/3 denotes interleaved
+  landmarks. Retain coordinate labels as metadata. Missing observations
+  are permitted only for measurements. Extra matrices and trees are refused.
+- Give homologous starts for contours. Traverse counterclockwise, reversing
+  around the first vertex as necessary. [Haines & Crampton (2000),
+  Appendix pp. 780–782](https://www.math.ucdavis.edu/~saito/data/morphometrics/haines-crampton_fourier_morphometrics.pdf#page=16)
+  define the circular tangent through each triple. Optional smoothing uses
+  cyclic 1:2:1 weights divided by four. Between vertices interpolate angle
+  quadratically in fractional arc length t. Determine the coefficient of
+  t(1−t) by zero integrated normal displacement in the chord frame, then
+  recover arc length by matching the parallel integral. Use 24-point
+  Gauss–Legendre quadrature. For normalised arc s in [0,2π), integrate
+  the Fourier series of θ(s)−s via its piecewise constant second derivative
+  and first-derivative jumps. Drop DC (orientation) and the first harmonic
+  (closure). Return the paper's complex coefficient a+ib as two real
+  arrays and the corresponding real pair (2a,−2b). Power is 4(a²+b²).
+  Keep modes 2 through 24 by default. A selected mode k sets its coefficient
+  real and positive. Among k equivalent origins prefer the lexicographically
+  greatest ordered coefficient pairs rounded to 11 decimal places. No
+  interspecimen matching is undertaken. Negligible reference modes fail.
+- Eigenshapes use linear arc interpolation at a user-controlled resolution
+  (default 128), each incoming chord, unwrapped angles minus the first
+  angle and 2πj/m at zero-based j (PAST p. 278). Centre columns, use
+  covariance PCA, and give the largest absolute loading positive sign.
+  Duplicate profiles have no resolved shape variation.
+- Polar Fourier uses the area centroid where all edges are visible.
+  Otherwise intersect inward edge half-planes and use the mean of the
+  resulting kernel vertices, reporting the change. A supplied origin
+  must work as given. Require strict positive angular increments for
+  every edge and a single winding. Intersect rays at equal angles from
+  the first vertex, normalise by mean radius, and report cosine, sine and
+  squared amplitude without DC or Nyquist. Momocs agrees on the common
+  test case of equally spaced vertex bearings with known origin.
+- For [sliding semilandmarks](https://doi.org/10.4404/hystrix-24.1-6292)
+  give zero-based indices or names in curve order. Adjacent triples give
+  unit tangents along the neighbour chord. Off-curve points, specified
+  anchors and open endpoints remain fixed in the original frame. Each
+  closed chain needs a fixed phase anchor. Re-centre, scale and properly
+  rotate to a given reference or the current GPA mean. With the reference
+  and alignment held fixed for a step, minimise the quadratic energy of
+  the difference by solving the simultaneous tangent-restricted normal
+  equations. Use identity for Procrustes distance and the leading block
+  of the reference TPS inverse (r² log r² kernel) for bending. Use a
+  least-norm solution for redundant directions. With a mean reference
+  there is no external origin along a curve. For each slider subtract
+  the across-specimen mean signed step in centroid-size units, then apply
+  the remaining displacements along each specimen's own oriented chord.
+  This removes common drift and preserves tangency. A supplied fixed
+  reference retains the full solution. Halve unsafe steps until
+  chord order, non-reversal of edges and intersection checks pass.
+  This is planar tangent sliding, with no imposed projection onto straight
+  polygon edges. Inspect the last change in unit centroid coordinates,
+  discarded common displacement, backtracking, convergence and before/after
+  energies in `attrs["sliding"]`. Stop on the largest accepted displacement
+  at or below tolerance. A geometry-blocked large step prevents convergence.
+  Undo alignment and scale on the displacements, leaving fixed points
+  untouched. Original units and pose survive. Relocating a digitised point
+  can change the centroid size computed over all landmarks, so report both
+  sizes. Rescaling the entire output would displace the anchors.
+  An updated reference can change the energy between iterations.
+- **Comparator difference.** In a symmetric midpoint test, the single
+  slider has a horizontal tangent and four fixed anchors. Its normal
+  displacement must vanish. Morpho 2.13 and both package criteria recover
+  the midpoint. A geomorph 4.1.2 gpagen probe gave normal offsets about
+  .1782 (Procrustes) and .1231 (bending) for a length-two chord. Rotating
+  the inputs 45 degrees made these offsets vanish even after mapping back
+  to the same chord frame. The numerical output violates rotation
+  equivariance in this example, so it cannot serve as tangent truth.
+  The reproducible probe for this horizontal-chord (uᵧ=0) artefact is in
+  `references/r/cycle3_sliders_oracles.R`. No inference about comparator
+  internals is needed. Its NTS reader is checked separately.
+- **Reference scale.** With unit partial-GPA configurations Yᵢ the
+  arithmetic mean Ȳ has Frobenius norm cos ρ < 1 for distinct shapes.
+  The first `geomorph::gpagen(ProcD=TRUE)` update is consistent with
+  targeting Ȳ. Here the GPA target is μ̂ = Ȳ/‖Ȳ‖F. Projecting that radial
+  difference onto a chord can change the Procrustes shift. On six
+  specimens with straight sliding edges, using Ȳ (norm 0.993732)
+  reduced the first specimen's first slider error from 0.00172 to
+  0.00000353 chord lengths at step one. Centring and scaling once,
+  rotating initially to specimen one and then to the previous target,
+  and dividing each subsequent mean by its centroid size without moving
+  its origin gave maximum centred unit Gram errors below 3×10⁻¹⁶
+  across all specimens at steps one and nine.
+  This comparison isolates the raw update, before removing common drift.
+  Reference scale cancels from the bending solve because the TPS metric
+  annihilates affine terms. Morpho checks individual curved specimens with
+  three contiguous sliders, both for a single update and for the converged
+  bending solution on opposite shears. On those symmetric fixtures the
+  across-specimen mean-shift gauge correction is zero, so the Morpho oracle
+  verifies the coupled tangent-sliding step while the default mean-reference
+  gauge constraint on asymmetric curves has no external comparator. General iterative trajectories can
+  differ when packages update their reference or specimens differently.
+- Spiral growth (PAST p. 191) uses increasing angle in radians from the
+  fitted inner endpoint, irrespective of input order or handedness.
+  Regress log radius or radius on angle with an intercept. At an unknown
+  centre minimise radial RSS over five deterministic starts (centroid,
+  bounding box and three algebraic circle fits), bounded to three trace
+  spans from the centroid in each direction. Require a converged interior
+  fit and consistent signed increments below π. This is a local estimate.
+  Return a as the fitted initial radius and b as the outward rate,
+  Raup W = exp(2πb) for a logarithmic spiral or increment 2πb per turn
+  for Archimedes. R² uses observed radii in the original units.

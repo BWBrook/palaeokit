@@ -1,0 +1,546 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_sieves.py",
+  "derivation": "Uniform density in phi with four point masses at the midpoints for moments. Separate asymmetric reference uses a Bernoulli indicator of size shift 1.5 phi."
+ },
+ "cases": [
+  {
+   "id": "uniform-mm",
+   "operation": "grain_size",
+   "steps": [
+    {
+     "op": "grain_size",
+     "id": "out",
+     "args": {
+      "sieves": [
+       0.125,
+       0.25,
+       0.5,
+       1,
+       2
+      ],
+      "weights": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "unit": "mm"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.moments_phi.mean",
+     "value": [
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.sorting",
+     "value": [
+      1.118033988749895
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.kurtosis",
+     "value": [
+      1.64
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_um.sorting",
+     "value": [
+      2.1705098786509676
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.skewness",
+     "value": [
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.arithmetic_um.mean",
+     "value": [
+      703.125
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.mean",
+     "value": [
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.sorting",
+     "value": [
+      1.2254545454545454
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.skewness",
+     "value": [
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.kurtosis",
+     "value": [
+      0.7377049180327869
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_um.mean",
+     "value": [
+      500
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_um.sorting",
+     "value": [
+      2.3382910992054495
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.descriptors.kurtosis",
+     "compare": "exact",
+     "value": [
+      "platykurtic"
+     ]
+    },
+    {
+     "path": "out.fractions.texture",
+     "compare": "exact",
+     "value": [
+      "sand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uniform-um",
+   "operation": "grain_size",
+   "steps": [
+    {
+     "op": "grain_size",
+     "id": "out",
+     "args": {
+      "sieves": [
+       125,
+       250,
+       500,
+       1000,
+       2000
+      ],
+      "weights": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "unit": "um"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.moments_phi.mean",
+     "value": [
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.sorting",
+     "value": [
+      1.118033988749895
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.kurtosis",
+     "value": [
+      1.64
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_um.sorting",
+     "value": [
+      2.1705098786509676
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.skewness",
+     "value": [
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.arithmetic_um.mean",
+     "value": [
+      703.125
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.mean",
+     "value": [
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.sorting",
+     "value": [
+      1.2254545454545454
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.skewness",
+     "value": [
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.kurtosis",
+     "value": [
+      0.7377049180327869
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_um.mean",
+     "value": [
+      500
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_um.sorting",
+     "value": [
+      2.3382910992054495
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.descriptors.kurtosis",
+     "compare": "exact",
+     "value": [
+      "platykurtic"
+     ]
+    },
+    {
+     "path": "out.fractions.texture",
+     "compare": "exact",
+     "value": [
+      "sand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uniform-phi",
+   "operation": "grain_size",
+   "steps": [
+    {
+     "op": "grain_size",
+     "id": "out",
+     "args": {
+      "sieves": [
+       -1,
+       0,
+       1,
+       2,
+       3
+      ],
+      "weights": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "unit": "phi"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.moments_phi.mean",
+     "value": [
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.sorting",
+     "value": [
+      1.118033988749895
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.kurtosis",
+     "value": [
+      1.64
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_um.sorting",
+     "value": [
+      2.1705098786509676
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.skewness",
+     "value": [
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.arithmetic_um.mean",
+     "value": [
+      703.125
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.mean",
+     "value": [
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.sorting",
+     "value": [
+      1.2254545454545454
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.skewness",
+     "value": [
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_phi.kurtosis",
+     "value": [
+      0.7377049180327869
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_um.mean",
+     "value": [
+      500
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.folk_ward_um.sorting",
+     "value": [
+      2.3382910992054495
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.descriptors.kurtosis",
+     "compare": "exact",
+     "value": [
+      "platykurtic"
+     ]
+    },
+    {
+     "path": "out.fractions.texture",
+     "compare": "exact",
+     "value": [
+      "sand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unequal",
+   "operation": "grain_size",
+   "steps": [
+    {
+     "op": "grain_size",
+     "id": "out",
+     "args": {
+      "sieves": [
+       0,
+       2,
+       3
+      ],
+      "unit": "phi",
+      "weights": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.percentiles_phi.p50",
+     "value": [
+      2.25
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.percentiles_phi.p16",
+     "value": [
+      0.96
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.percentiles_phi.p84",
+     "value": [
+      2.76
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.mean",
+     "value": [
+      2
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.skewness",
+     "value": [
+      -0.7071067811865475
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_phi.kurtosis",
+     "value": [
+      1.5
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.moments_um.skewness",
+     "value": [
+      0.7071067811865475
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  }
+ ]
+}

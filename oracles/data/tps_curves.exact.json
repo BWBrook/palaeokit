@@ -1,0 +1,129 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_planar.py",
+  "derivation": "Append three raw planar points after landmark 2. The declared scale doubles every coordinate."
+ },
+ "cases": [
+  {
+   "id": "curve-points-False",
+   "operation": "read_tps",
+   "steps": [
+    {
+     "op": "read_tps",
+     "id": "out",
+     "args": {
+      "source": "LM=3\n0 0\n2 0\n1 2\nCURVES=1\nPOINTS=3\n0 1\n1 1.5\n2 1\nID=A\nSCALE=2\n",
+      "apply_scale": false,
+      "include_curves": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1.5
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "path": "out.attrs.curves",
+     "compare": "exact",
+     "value": [
+      [
+       3,
+       4,
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "curve-points-True",
+   "operation": "read_tps",
+   "steps": [
+    {
+     "op": "read_tps",
+     "id": "out",
+     "args": {
+      "source": "LM=3\n0 0\n2 0\n1 2\nCURVES=1\nPOINTS=3\n0 1\n1 1.5\n2 1\nID=A\nSCALE=2\n",
+      "apply_scale": true,
+      "include_curves": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.values",
+     "compare": "exact",
+     "value": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        3.0
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "path": "out.attrs.curves",
+     "compare": "exact",
+     "value": [
+      [
+       3,
+       4,
+       5
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

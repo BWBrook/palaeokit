@@ -34,6 +34,9 @@ def _encode(payload):
     """A JSON-ready, type-tagged copy of a leaf input."""
     from ._data import Container, Positions
     from ._tree import Tree
+    from ._specialist_data import Characters, Sections
+    if isinstance(payload, (Characters, Sections)):
+        return {"type": payload.kind, "state": payload.to_dict()}
     if isinstance(payload, Tree):
         return {"type": "tree", "state": payload.to_dict()}
     if isinstance(payload, (bytes, bytearray)):
@@ -82,10 +85,7 @@ def _decode_payload(value):
     if isinstance(value, dict):
         if set(value) == {"$mapping"}:
             return {key: _decode_payload(item) for key, item in value["$mapping"]}
-        if set(value) == {"$fraction"}:
-            from fractions import Fraction
-            return Fraction(*value["$fraction"])
-        if set(value) != {"$float"}:
+        if set(value) not in ({"$float"}, {"$integer"}, {"$fraction"}):
             return {key: _decode_payload(item) for key, item in value.items()}
     return decode_floats(value)
 
@@ -93,6 +93,9 @@ def _decode_payload(value):
 def _decode(item):
     from ._data import KINDS, Positions, _rebuild
     kind = item["type"]
+    if kind in ("characters", "sections"):
+        from ._specialist_data import Characters, Sections
+        return (Characters if kind == "characters" else Sections).from_dict(item["state"])
     if kind == "tree":
         from ._tree import Tree
         return Tree.from_dict(item["state"])

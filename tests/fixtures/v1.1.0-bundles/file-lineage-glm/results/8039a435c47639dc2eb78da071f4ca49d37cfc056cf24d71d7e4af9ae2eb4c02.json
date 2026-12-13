@@ -1,0 +1,201 @@
+{
+ "operation": "dca",
+ "scores": {
+  "index_name": "sample",
+  "index": [
+   "_0_hyalo",
+   "_0_crino",
+   "_0_fenes",
+   "_0_praso",
+   "_0_Rbryo",
+   "_0_Talin",
+   "_0_Marro",
+   "_1_Basil",
+   "_0_Ortho",
+   "_0_Nucul",
+   "_0_Gastr",
+   "_0_Rostr",
+   "_0_Macro",
+   "_3_Sower",
+   "_0_Oxopl",
+   "_0_Tripl",
+   "_0_Horde",
+   "_0_Salop",
+   "_0_Dalma",
+   "_0_Glypt",
+   "_0_Hespe",
+   "_0_Schiz",
+   "_0_Pseud"
+  ],
+  "columns": {
+   "DCA1": [
+    1.1685056389167245,
+    1.3665572630460026,
+    0.01689887635296694,
+    1.2005533493437217,
+    0.7862916315214883,
+    -0.33471408558828264,
+    -0.6783536697662654,
+    1.5920099275846415,
+    1.6402784410164393,
+    0.01689887635296694,
+    -0.5613279687822291,
+    1.2719302193536302,
+    -0.021887627888343975,
+    -0.5138570023915703,
+    -1.3506534710932416,
+    1.5933745585859205,
+    0.4010721326184614,
+    -0.9005251683022503,
+    0.8007624400556117,
+    0.9552469621137636,
+    0.9369939580319588,
+    1.6402784410164393,
+    1.6402784410164393
+   ],
+   "DCA2": [
+    -0.39506265824106207,
+    0.1547889421095604,
+    -0.09199090230634549,
+    -0.29519553011913585,
+    0.25580172256347244,
+    -0.06003700673738599,
+    -0.008324068921290673,
+    -0.4529344406446869,
+    -0.48541494087139847,
+    -0.09199090230634549,
+    -0.0637709552631619,
+    0.005421322094058656,
+    0.1400925516800824,
+    0.06581426387105782,
+    0.18594766152622622,
+    -0.2957337676222039,
+    -0.012291293123529445,
+    0.048205852557692275,
+    0.42803400953494897,
+    2.723411961406448,
+    1.3731078798804424,
+    -0.48541494087139847,
+    -0.48541494087139847
+   ]
+  }
+ },
+ "species_scores": {
+  "index_name": "taxon",
+  "index": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ],
+  "columns": {
+   "DCA1": [
+    -1.4765721836079395,
+    -1.3506534710932416,
+    -0.7953793707503017,
+    0.01689887635296694,
+    -0.5613279687822291,
+    1.6402784410164393,
+    0.9552469621137636,
+    1.1243357342807325,
+    0.7260834302837278,
+    0.9770942753129996
+   ],
+   "DCA2": [
+    0.17875103551520544,
+    0.18594766152622622,
+    0.047122817420580554,
+    -0.09199090230634549,
+    -0.0637709552631619,
+    -0.48541494087139847,
+    2.723411961406448,
+    1.601077964869742,
+    1.1594925521576172,
+    1.7394417202448103
+   ]
+  }
+ },
+ "eigenvalues": [
+  0.47411497411791503,
+  0.19542377577085174
+ ],
+ "decorana_values": [
+  0.5240341538244017,
+  0.05471591438228669
+ ],
+ "additive_eigenvalues": [
+  0.4741149741179148,
+  0.1433487693073787
+ ],
+ "gradient_lengths": [
+  2.990931912109681,
+  3.2088269022778464
+ ],
+ "total_inertia": 0.7837246845152822,
+ "taxon_weights": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "segments": 26,
+ "rescale": true,
+ "downweight": false,
+ "metadata": null,
+ "warnings": [
+  {
+   "code": "identical_samples",
+   "message": "2 distinct count profiles occur in more than one record (4 records); check for duplicated entries (repeats can also be coincidences of rounding or of small counts)",
+   "details": {
+    "groups": [
+     [
+      "_0_fenes",
+      "_0_Nucul"
+     ],
+     [
+      "_0_Schiz",
+      "_0_Pseud"
+     ]
+    ]
+   }
+  }
+ ],
+ "diagnostics": [],
+ "record": {
+  "id": "8039a435c47639dc2eb78da071f4ca49d37cfc056cf24d71d7e4af9ae2eb4c02",
+  "operation": "dca",
+  "package": "palaeokit 1.1.0",
+  "maturity": "verified",
+  "args": {
+   "x": {
+    "$parent": "1ec3e7d8555fcc0d67cc1badd4bc6a09d92613015e483aa54d4c35a119bfa400"
+   },
+   "dimensions": 2,
+   "segments": 26,
+   "rescale": true,
+   "downweight": false
+  },
+  "conventions": [
+   "Hill\u2013Gauch segment detrending and four nonlinear turnover-rescaling cycles",
+   "Oksanen\u2013Minchin smoothing over empty segments; site and species scores share a mass-weighted origin",
+   "eigenvalues are post-rescaling variance ratios; decorana_values are detrended roots; additive_eigenvalues partition inertia"
+  ],
+  "inputs": {},
+  "rng": null,
+  "parents": {
+   "x": "1ec3e7d8555fcc0d67cc1badd4bc6a09d92613015e483aa54d4c35a119bfa400"
+  }
+ }
+}

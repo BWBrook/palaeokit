@@ -1,0 +1,258 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "scripts/reference_biochronology.py",
+  "kind": "adversarial inputs"
+ },
+ "cases": [
+  {
+   "id": "tie",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       1,
+       2
+      ],
+      "b": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "ambiguous_slotting"
+  },
+  {
+   "id": "impossible",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       1,
+       3
+      ],
+      "b": [
+       2,
+       4
+      ],
+      "constraints": [
+       {
+        "type": "start_a"
+       },
+       {
+        "type": "start_b"
+       }
+      ]
+     }
+    }
+   ],
+   "raises": "infeasible_constraints"
+  },
+  {
+   "id": "unpaired",
+   "operation": "conop",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        null
+       ]
+      ],
+      "taxa": [
+       "a"
+      ],
+      "section_ids": [
+       "A"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "conop",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "seed": 10
+     }
+    }
+   ],
+   "raises": "incomplete_range"
+  },
+  {
+   "id": "absent",
+   "operation": "appearance_event_ordination",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        null,
+        null
+       ]
+      ],
+      "taxa": [
+       "a"
+      ],
+      "section_ids": [
+       "A"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "appearance_event_ordination",
+     "id": "out",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "raises": "absent_taxon"
+  },
+  {
+   "id": "sparse",
+   "operation": "rasc",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "rasc",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "well_threshold": 3
+     }
+    }
+   ],
+   "raises": "insufficient_events"
+  },
+  {
+   "id": "need-ranks",
+   "operation": "casc",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "casc",
+     "id": "out",
+     "args": {
+      "fit": "@x"
+     }
+    }
+   ],
+   "raises": "invalid_ranking"
+  },
+  {
+   "id": "reversal",
+   "operation": "graphic_correlation",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "graphic_correlation",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "reference": "A",
+      "section": "B",
+      "anchors": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_anchors"
+  }
+ ]
+}

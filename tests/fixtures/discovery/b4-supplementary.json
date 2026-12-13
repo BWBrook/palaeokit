@@ -1,0 +1,12 @@
+{
+  "arma_intervention": ["Box Jenkins intervention analysis"],
+  "parsimony": ["maximum parsimony cladogram"],
+  "character_bootstrap": ["bootstrap character matrix clades"],
+  "stratigraphic_congruence": ["fossil stratigraphic congruence"],
+  "unitary_associations": ["unitary associations fossil sections"],
+  "casc": ["correlate wells ranking and scaling"],
+  "changepoints": ["Bayesian multiple changepoints"],
+  "slide_semilandmarks": ["slide semilandmarks bending energy"],
+  "grain_size": ["grain size sediment sorting"],
+  "two_block_pls": ["two block partial least squares"]
+}

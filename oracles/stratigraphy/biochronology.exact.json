@@ -1,0 +1,1814 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_biochronology.py",
+  "derivation": "All order-preserving interleavings, all 720 event permutations and all weakly increasing local placements. Normal quantile by stdlib NormalDist. Lines through known pairs of exact coordinates."
+ },
+ "cases": [
+  {
+   "id": "rule-1-near_neighbors",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "near_neighbors",
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 27.186589594999823,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.6775036788958757,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-2-adjacent",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "adjacent",
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 27.683978669002464,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.7081942514874267,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-3-a_before_b",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "a_before_b",
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 27.186589594999823,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.6775036788958757,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-4-a_after_b",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "a_after_b",
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "B1",
+      "B2",
+      "A1",
+      "A2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 31.217264393982024,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.9262098205801241,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-5-a_b_a",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "a_b_a",
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 27.683978669002464,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.7081942514874267,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-6-b_a_b",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "b_a_b",
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "B1",
+      "A1",
+      "B2",
+      "A2",
+      "B3",
+      "A3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 32.642884107438285,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 1.0141753340798094,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-7-start_a",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "start_a"
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 27.186589594999823,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.6775036788958757,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-8-start_b",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "start_b"
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "B1",
+      "B2",
+      "A1",
+      "A2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 31.217264393982024,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.9262098205801241,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-9-end_a",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "end_a"
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "B3",
+      "A3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 31.88013991349183,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.967111461396162,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-10-end_b",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "end_b"
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 27.186589594999823,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.6775036788958757,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-11-no_b_between_a",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "no_b_between_a",
+        "a": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "B1",
+      "B2",
+      "A1",
+      "A2",
+      "A3",
+      "B3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 31.217264393982024,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.9262098205801241,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "rule-12-no_a_between_b",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       [
+        1,
+        8
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "b": [
+       [
+        6,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        9,
+        11
+       ]
+      ],
+      "constraints": [
+       {
+        "type": "no_a_between_b",
+        "b": 2
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "B3",
+      "A3"
+     ]
+    },
+    {
+     "path": "out.cpl",
+     "value": 31.88013991349183,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.delta",
+     "value": 0.967111461396162,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "linear",
+   "operation": "sequence_slotting",
+   "steps": [
+    {
+     "op": "sequence_slotting",
+     "id": "out",
+     "args": {
+      "a": [
+       0,
+       2
+      ],
+      "b": [
+       1,
+       3
+      ],
+      "metric": "cityblock"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "A1",
+      "B1",
+      "A2",
+      "B2"
+     ]
+    },
+    {
+     "path": "out.delta",
+     "compare": "exact",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "placement-level",
+   "operation": "conop",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        5,
+        12,
+        8,
+        12
+       ],
+       [
+        4,
+        9,
+        0,
+        1,
+        5,
+        7
+       ],
+       [
+        0,
+        3,
+        2,
+        4,
+        8,
+        9
+       ]
+      ],
+      "taxa": [
+       "u",
+       "v",
+       "w"
+      ],
+      "section_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "conop",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "steps": 20,
+      "trials": 25,
+      "seed": 181,
+      "penalty": "level"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.best_penalty",
+     "compare": "exact",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "placement-event",
+   "operation": "conop",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        5,
+        12,
+        8,
+        12
+       ],
+       [
+        4,
+        9,
+        0,
+        1,
+        5,
+        7
+       ],
+       [
+        0,
+        3,
+        2,
+        4,
+        8,
+        9
+       ]
+      ],
+      "taxa": [
+       "u",
+       "v",
+       "w"
+      ],
+      "section_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "conop",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "steps": 20,
+      "trials": 25,
+      "seed": 181,
+      "penalty": "event"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.best_penalty",
+     "compare": "exact",
+     "value": 10.5
+    }
+   ]
+  },
+  {
+   "id": "placement-interval",
+   "operation": "conop",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        5,
+        12,
+        8,
+        12
+       ],
+       [
+        4,
+        9,
+        0,
+        1,
+        5,
+        7
+       ],
+       [
+        0,
+        3,
+        2,
+        4,
+        8,
+        9
+       ]
+      ],
+      "taxa": [
+       "u",
+       "v",
+       "w"
+      ],
+      "section_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "conop",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "steps": 20,
+      "trials": 25,
+      "seed": 181,
+      "penalty": "interval"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.best_penalty",
+     "compare": "exact",
+     "value": 26.0
+    }
+   ]
+  },
+  {
+   "id": "aeo-independent",
+   "operation": "appearance_event_ordination",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "section_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ],
+      "direction": "bottom_up"
+     }
+    },
+    {
+     "op": "appearance_event_ordination",
+     "id": "out",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.extra",
+     "compare": "exact",
+     "value": 3
+    },
+    {
+     "path": "out.optimal_first_orders",
+     "compare": "exact",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "aeo-overlap",
+   "operation": "appearance_event_ordination",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        5,
+        12,
+        8,
+        12
+       ],
+       [
+        4,
+        9,
+        0,
+        1,
+        5,
+        7
+       ],
+       [
+        0,
+        3,
+        2,
+        4,
+        8,
+        9
+       ]
+      ],
+      "taxa": [
+       "u",
+       "v",
+       "w"
+      ],
+      "section_ids": [
+       "A",
+       "B",
+       "C"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "appearance_event_ordination",
+     "id": "out",
+     "args": {
+      "x": "@x"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.extra",
+     "compare": "exact",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "fad",
+   "operation": "rasc",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b"
+      ],
+      "section_ids": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "rasc",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "events": "fad"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "FAD a",
+      "FAD b"
+     ]
+    },
+    {
+     "path": "out.scale",
+     "value": [
+      0,
+      0.6744897501960817
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "lad",
+   "operation": "rasc",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        4,
+        5,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b"
+      ],
+      "section_ids": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "rasc",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "events": "lad"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.order",
+     "compare": "exact",
+     "value": [
+      "LAD a",
+      "LAD b"
+     ]
+    },
+    {
+     "path": "out.scale",
+     "value": [
+      0,
+      0.6744897501960817
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "unanimous",
+   "operation": "rasc",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "rasc",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "cutoff": 1.5
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.scale",
+     "compare": "exact",
+     "value": [
+      0,
+      1.5
+     ]
+    },
+    {
+     "path": "r.scaling.fallback",
+     "compare": "exact",
+     "value": [
+      false,
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "straight-linear",
+   "operation": "casc",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "rasc",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "cutoff": 1.5
+     }
+    },
+    {
+     "op": "casc",
+     "id": "out",
+     "args": {
+      "fit": "@r",
+      "method": "linear"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.lines.slope",
+     "value": [
+      2,
+      4
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.lines.intercept",
+     "value": [
+      0,
+      10
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "straight-rma",
+   "operation": "casc",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "rasc",
+     "id": "r",
+     "args": {
+      "x": "@x",
+      "cutoff": 1.5
+     }
+    },
+    {
+     "op": "casc",
+     "id": "out",
+     "args": {
+      "fit": "@r",
+      "method": "rma"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.lines.slope",
+     "value": [
+      2,
+      4
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.lines.intercept",
+     "value": [
+      0,
+      10
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "shaw-anchors",
+   "operation": "graphic_correlation",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "graphic_correlation",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "reference": "A",
+      "section": "B",
+      "method": "anchors",
+      "anchors": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        16
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.composite",
+     "value": [
+      0,
+      3
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.events.projected",
+     "value": [
+      0,
+      3
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "shaw-linear",
+   "operation": "graphic_correlation",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "graphic_correlation",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "reference": "A",
+      "section": "B",
+      "method": "linear"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.composite",
+     "value": [
+      0,
+      3
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.events.projected",
+     "value": [
+      0,
+      3
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "shaw-rma",
+   "operation": "graphic_correlation",
+   "steps": [
+    {
+     "op": "sections",
+     "id": "x",
+     "args": {
+      "values": [
+       [
+        0,
+        3
+       ],
+       [
+        10,
+        16
+       ]
+      ],
+      "taxa": [
+       "u"
+      ],
+      "section_ids": [
+       "A",
+       "B"
+      ],
+      "direction": "bottom_up",
+      "layout": "events"
+     }
+    },
+    {
+     "op": "graphic_correlation",
+     "id": "out",
+     "args": {
+      "x": "@x",
+      "reference": "A",
+      "section": "B",
+      "method": "rma"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.composite",
+     "value": [
+      0,
+      3
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.events.projected",
+     "value": [
+      0,
+      3
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  }
+ ]
+}

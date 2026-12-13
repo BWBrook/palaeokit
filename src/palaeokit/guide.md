@@ -9,10 +9,11 @@ Ecology and palaeontology statistics on data that knows what it is. `import pala
 ## Declare what the numbers are (once)
 - `pk.counts(x)` exact integer specimens; `pk.abundance(x, basis="percent"|"proportion"|"quantity")`;
   `pk.occurrences(x)` presence/absence; `pk.measurements(x)` continuous variables.
-- File readers include `read_past`, `read_table`, `neotoma_extract`, `read_tps` for shapes and `read_newick` for trees.
+- Read tables with `read_past`, `read_table`, `neotoma_extract` or `read_nts`, shapes with `read_tps` and trees with `read_newick`.
 - Rows are samples; pass `orientation="taxa_by_samples"` otherwise. Order: `positions=depths` or `.set_positions(...)`.
-- Match tree tips to measurement sample IDs. Landmark tensors carry XY or XYZ coordinates. Declare a flat XYZ table with `dimensions=3`.
-
+- Match tips to sample IDs. For flat XYZ landmark rows set `dimensions=3`.
+- `trees = pk.parsimony(pk.read_characters("taxa.nex", outgroup="A"))` keeps resolved ties. Pass `trees` to `pk.consensus`.
+- `pk.unitary_associations(pk.read_sections("beds.dat", direction="top_down"))` reports cycles before repair.
 ## Compose
 ```python
 c = pk.read_past("counts.dat", kind="counts").exclude(empty=True, reason="barren levels")
@@ -23,8 +24,7 @@ t = pk.permanova(d, groups, permutations=9999)        # exact enumeration or rec
 z = pk.coniss(c.set_positions(depth, name="depth"), transform="relative_abundance"); z.plot()
 ```
 - Bivariate: `pk.rma(x, y, transform="log10", confidence=0.95, null_magnitude=1.0)` or `pk.rma("L", "W", data=m)`.
-- Groups: a sequence of labels or the name of a metadata column (`pk.join_metadata(c, table)`).
-
+- Groups can be labels or a metadata column name (`pk.join_metadata(c, table)`).
 ## Read a result
 - `r.summary()`, fields as attributes (`r.p_value`, `r.scores`), `r.keys()`, `r.to_dict()`, tables via `.to_frame()`.
 - `r.warnings` need a decision from you; `r.diagnostics` are context. Report both.

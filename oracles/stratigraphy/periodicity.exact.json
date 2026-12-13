@@ -1,0 +1,1115 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "scripts/reference_spectral.py",
+  "derivation": "Explicit Hadamard tables sorted by transitions, orthogonal sinusoidal projections, exact centroid and deficit, unit circle phasors, admissible orders by brute force, alternating spectra from parity."
+ },
+ "cases": [
+  {
+   "id": "sylvester-0",
+   "operation": "walsh_spectrum",
+   "steps": [
+    {
+     "op": "walsh_spectrum",
+     "id": "out",
+     "args": {
+      "x": [
+       1,
+       0,
+       1,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.coefficients",
+     "compare": "exact",
+     "value": [
+      -0.125,
+      0.125,
+      0.125,
+      -0.125,
+      -0.125,
+      0.125,
+      0.625,
+      0.375
+     ]
+    },
+    {
+     "path": "out.power",
+     "compare": "exact",
+     "value": [
+      0.015625,
+      0.03125,
+      0.03125,
+      0.40625,
+      0.140625
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sylvester-1",
+   "operation": "walsh_spectrum",
+   "steps": [
+    {
+     "op": "walsh_spectrum",
+     "id": "out",
+     "args": {
+      "x": [
+       2,
+       1,
+       3,
+       4,
+       5,
+       6,
+       3,
+       2,
+       0
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.coefficients",
+     "compare": "exact",
+     "value": [
+      2.6875,
+      2.8125,
+      -0.6875,
+      -0.8125,
+      -1.3125,
+      -1.1875,
+      0.3125,
+      0.1875,
+      -0.0625,
+      0.0625,
+      0.5625,
+      0.4375,
+      -0.0625,
+      0.0625,
+      0.0625,
+      -0.0625
+     ]
+    },
+    {
+     "path": "out.power",
+     "compare": "exact",
+     "value": [
+      7.22265625,
+      8.3828125,
+      2.3828125,
+      1.5078125,
+      0.0390625,
+      0.3203125,
+      0.1953125,
+      0.0078125,
+      0.00390625
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sylvester-2",
+   "operation": "walsh_spectrum",
+   "steps": [
+    {
+     "op": "walsh_spectrum",
+     "id": "out",
+     "args": {
+      "x": [
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.coefficients",
+     "compare": "exact",
+     "value": [
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "path": "out.power",
+     "compare": "exact",
+     "value": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "local-projection",
+   "operation": "wwz",
+   "steps": [
+    {
+     "op": "wwz",
+     "id": "out",
+     "args": {
+      "x": [
+       3,
+       2,
+       1,
+       2,
+       3,
+       2,
+       1,
+       2,
+       3,
+       2,
+       1,
+       2,
+       3,
+       2,
+       1,
+       2
+      ],
+      "frequencies": [
+       0.25
+      ],
+      "centers": [
+       1,
+       8,
+       16
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.amplitude",
+     "value": [
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.intercept",
+     "value": [
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.cosine",
+     "value": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.sine",
+     "value": [
+      [
+       0,
+       1,
+       1
+      ]
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "sine-and-cosine",
+   "operation": "sinusoidal_regression",
+   "steps": [
+    {
+     "op": "sinusoidal_regression",
+     "id": "out",
+     "args": {
+      "x": [
+       3.0,
+       4.121320343559642,
+       4.0,
+       4.121320343559643,
+       3.0000000000000004,
+       -0.12132034355964239,
+       -2.0,
+       -0.12132034355964283,
+       2.999999999999999,
+       4.121320343559642,
+       4.0,
+       4.1213203435596455,
+       3.000000000000001,
+       -0.12132034355964372,
+       -2.0,
+       -0.1213203435596455
+      ],
+      "periods": [
+       4,
+       8
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.harmonics.cosine",
+     "value": [
+      1,
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.harmonics.sine",
+     "value": [
+      0,
+      3
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.intercept",
+     "value": 2,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.rss",
+     "value": 0,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "orthogonal-dictionary",
+   "operation": "matching_pursuit",
+   "steps": [
+    {
+     "op": "matching_pursuit",
+     "id": "out",
+     "args": {
+      "x": [
+       3.0,
+       4.121320343559642,
+       4.0,
+       4.121320343559643,
+       3.0000000000000004,
+       -0.12132034355964239,
+       -2.0,
+       -0.12132034355964283,
+       2.999999999999999,
+       4.121320343559642,
+       4.0,
+       4.1213203435596455,
+       3.000000000000001,
+       -0.12132034355964372,
+       -2.0,
+       -0.1213203435596455
+      ],
+      "frequencies": [
+       0.125,
+       0.25,
+       0.375
+      ],
+      "terms": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.harmonics.amplitude",
+     "value": [
+      3,
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.harmonics.period",
+     "value": [
+      8,
+      4
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.rss_path",
+     "value": [
+      8,
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "event-mean",
+   "operation": "laplace_trend",
+   "steps": [
+    {
+     "op": "laplace_trend",
+     "id": "out",
+     "args": {
+      "x": [
+       2,
+       8,
+       1,
+       3
+      ],
+      "window": [
+       0,
+       8
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.statistic",
+     "value": -0.4330127018922193,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.p_value",
+     "value": 0.6650055421020291,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "exp-deficit",
+   "operation": "prahl_test",
+   "steps": [
+    {
+     "op": "prahl_test",
+     "id": "out",
+     "args": {
+      "x": [
+       0,
+       0.5,
+       1,
+       3,
+       4
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.m",
+     "value": 0.25,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.mean_wait",
+     "value": 1,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "quarter-turn",
+   "operation": "event_spectrum",
+   "steps": [
+    {
+     "op": "event_spectrum",
+     "id": "out",
+     "args": {
+      "x": [
+       1,
+       5,
+       9,
+       13,
+       17
+      ],
+      "periods": [
+       2,
+       4,
+       8
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.magnitude",
+     "value": [
+      1,
+      1,
+      0.2
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.phase",
+     "value": [
+      1,
+      1,
+      1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "transition-orders",
+   "operation": "autoassociation",
+   "steps": [
+    {
+     "op": "autoassociation",
+     "id": "out",
+     "args": {
+      "x": [
+       "A",
+       "B",
+       "A",
+       "C",
+       "A",
+       "B"
+      ],
+      "no_repeats": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.permutations",
+     "compare": "exact",
+     "value": 10
+    },
+    {
+     "path": "out.lags.expected",
+     "value": [
+      0.0,
+      0.55,
+      0.19999999999999998
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.lags.p_value",
+     "value": [
+      1.0,
+      0.8,
+      1.0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "matches",
+   "operation": "autoassociation",
+   "steps": [
+    {
+     "op": "autoassociation",
+     "id": "out",
+     "args": {
+      "x": [
+       "A",
+       "B",
+       "A",
+       "C",
+       "A",
+       "B"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.lags.association",
+     "value": [
+      0.0,
+      0.5,
+      0.0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.random_baseline",
+     "value": 0.26666666666666666,
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "alternating-inner_product",
+   "operation": "mantel_correlogram",
+   "steps": [
+    {
+     "op": "mantel_correlogram",
+     "id": "out",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "metric": "inner_product"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.correlogram.similarity",
+     "value": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.mantel_r",
+     "value": [
+      -0.5,
+      0.6030226891555273,
+      -0.4037864265436242,
+      0.4714045207910316,
+      -0.3,
+      0.32025630761017426,
+      -0.16666666666666669
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.periodogram.power",
+     "value": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "alternating-cosine",
+   "operation": "mantel_correlogram",
+   "steps": [
+    {
+     "op": "mantel_correlogram",
+     "id": "out",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "metric": "cosine"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.correlogram.similarity",
+     "value": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.mantel_r",
+     "value": [
+      -0.5,
+      0.6030226891555273,
+      -0.4037864265436242,
+      0.4714045207910316,
+      -0.3,
+      0.32025630761017426,
+      -0.16666666666666669
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.periodogram.power",
+     "value": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "alternating-euclidean",
+   "operation": "mantel_correlogram",
+   "steps": [
+    {
+     "op": "mantel_correlogram",
+     "id": "out",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "metric": "euclidean"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.correlogram.similarity",
+     "value": [
+      0,
+      -1.4142135623730951,
+      0,
+      -1.4142135623730951,
+      0,
+      -1.4142135623730951,
+      0,
+      -1.4142135623730951
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.mantel_r",
+     "value": [
+      -0.5,
+      0.6030226891555273,
+      -0.4037864265436242,
+      0.4714045207910316,
+      -0.3,
+      0.32025630761017426,
+      -0.16666666666666669
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.periodogram.power",
+     "value": [
+      0,
+      0,
+      0,
+      5.656854249492381
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "alternating-bray_curtis",
+   "operation": "mantel_correlogram",
+   "steps": [
+    {
+     "op": "mantel_correlogram",
+     "id": "out",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "metric": "bray_curtis"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.correlogram.similarity",
+     "value": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.mantel_r",
+     "value": [
+      -0.5,
+      0.6030226891555273,
+      -0.4037864265436242,
+      0.4714045207910316,
+      -0.3,
+      0.32025630761017426,
+      -0.16666666666666669
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.periodogram.power",
+     "value": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  },
+  {
+   "id": "alternating-distance",
+   "operation": "mantel_correlogram",
+   "steps": [
+    {
+     "op": "mantel_correlogram",
+     "id": "out",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      ],
+      "metric": "distance"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "out.correlogram.similarity",
+     "value": [
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      -1
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.mantel_r",
+     "value": [
+      -0.5,
+      0.6030226891555273,
+      -0.4037864265436242,
+      0.4714045207910316,
+      -0.3,
+      0.32025630761017426,
+      -0.16666666666666669
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    },
+    {
+     "path": "out.periodogram.power",
+     "value": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "atol": 1e-12,
+     "rtol": 1e-12,
+     "reason": "round-off in double precision"
+    }
+   ]
+  }
+ ]
+}

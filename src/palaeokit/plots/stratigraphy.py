@@ -211,3 +211,95 @@ def transitions(result, ax=None):
     fig.colorbar(image,ax=ax,label="Transition probability")
     tidy(ax,"Next state","Current state")
     return fig, ax
+
+
+def association_chart(result, ax=None, *, view="ranges", figsize=(7, 4.5)):
+    """Show stratigraphic ranges or observed section support, oldest at bottom."""
+    fig, ax = axes(ax, figsize=figsize)
+    if view == "ranges":
+        table = result.ranges
+        for i, (lo, hi) in enumerate(zip(table["first"], table["last"])):
+            if lo is not None:
+                ax.plot([i, i], [lo, hi], "o-", ms=4, lw=2.5, color=PALETTE[0])
+        ax.set_xticks(range(len(table)), table.index, rotation=65, ha="right")
+        tidy(ax, "Taxon", "Unitary association" if result.operation == "unitary_associations" else "Composite rank")
+    elif view == "correlation":
+        if result.operation == "unitary_associations":
+            table = result.reproducibility
+            ax.imshow(table.values, origin="lower", aspect="auto", cmap="Blues", vmin=0, vmax=2,
+                      extent=(0.5, len(table.names)+.5, .5, len(table)+.5), interpolation="nearest")
+            ax.set_xticks(range(1, len(table.names)+1), table.names, rotation=60)
+            tidy(ax, "Section", "Unitary association", "Dark = unique, pale = possible")
+        else:
+            table = result.placements
+            for j, name in enumerate(table.names):
+                y = np.asarray(table[name], dtype=float)
+                use = np.isfinite(y)
+                ax.plot(1 + np.flatnonzero(use), y[use], ".-", label=name, color=PALETTE[j % len(PALETTE)])
+            ax.legend(frameon=False, fontsize=8)
+            tidy(ax, "Composite rank", "Adjusted local height")
+    else:
+        raise PalaeoError("invalid_option", "Choose ranges or correlation")
+    return fig, ax
+
+
+def break_posterior(result, ax=None, *, view="signal", channel=0, figsize=(7, 4)):
+    """Posterior latent signal for one channel, gap probabilities or count distribution."""
+    fig, ax = axes(ax, figsize=figsize)
+    t = result.positions
+    if view == "signal":
+        if type(channel) is not int or not 0 <= channel < len(result.labels):
+            raise PalaeoError("invalid_channel", "Select a zero-based channel index")
+        ax.fill_between(t, result.lower[:, channel], result.upper[:, channel], color=PALETTE[0], alpha=.19,
+                        label=f"{result.credible:.0%} credible interval")
+        ax.plot(t, result.observations[:, channel], ".", ms=3, color=PALETTE[4], label="Observed")
+        ax.plot(t, result.expected[:, channel], color=PALETTE[0], label="Posterior mean")
+        ax.legend(frameon=False, fontsize=8)
+        tidy(ax, "Position", result.labels[channel])
+    elif view == "locations":
+        ax.vlines((t[1:]+t[:-1])/2, 0, result.change_probability, color=PALETTE[0])
+        ax.set_ylim(0, 1)
+        tidy(ax, "Gap midpoint", "Change probability")
+    elif view == "count":
+        ax.bar(range(len(result.posterior_k)), result.posterior_k, color=PALETTE[0])
+        tidy(ax, "Number of changes", "Posterior probability")
+    else:
+        raise PalaeoError("invalid_option", "Choose signal, locations or count")
+    return fig, ax
+
+
+def wwz_map(result, ax=None, *, view="power", figsize=(7, 4.5)):
+    """Show supported local projections. White cells lack local support."""
+    fig, ax = axes(ax, figsize=figsize)
+    labels = {"power": "WWZ", "amplitude": "Semi-amplitude", "effective_n": "Effective observations"}
+    if view not in labels:
+        raise PalaeoError("invalid_option", "Choose power, amplitude or effective_n")
+    z = getattr(result, view)
+    title = labels[view]
+    if np.isinf(z).any():
+        finite = z[np.isfinite(z)]
+        z = np.where(np.isinf(z), 1.05*finite.max() if len(finite) else 1., z)
+        title += " (∞ capped)"
+    artist = ax.pcolormesh(result.centers, result.frequencies, z, shading="auto", cmap="viridis")
+    fig.colorbar(artist, ax=ax, label=title)
+    unit = result.unit or "unit"
+    tidy(ax, f"Position ({unit})", f"Cycles per {unit}")
+    return fig, ax
+
+
+def grain_curve(result, ax=None, *, unit="phi", figsize=(6, 4)):
+    """Cumulative mass coarser than each boundary, coarse to fine."""
+    if unit not in ("phi","um"):
+        raise PalaeoError("invalid_option","Choose phi or um")
+    fig, ax = axes(ax,figsize=figsize)
+    x = result.phi if unit=="phi" else result.diameter_um
+    for j, name in enumerate(result.samples):
+        ax.plot(x,result.cumulative_percent[:,j],"o-",ms=3,label=name,color=PALETTE[j%len(PALETTE)])
+    if unit=="um":
+        ax.set_xscale("log",base=2)
+    ax.set_xlim(x[0],x[-1])
+    ax.set_ylim(0,100)
+    if len(result.samples)>1:
+        ax.legend(frameon=False)
+    tidy(ax,"Grain size (φ)" if unit=="phi" else "Diameter (µm)","Mass coarser (%)")
+    return fig, ax
